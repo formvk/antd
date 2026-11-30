@@ -6,7 +6,8 @@ import type { ISchema } from '@formvk/schema'
 import cls from 'classnames'
 import type { HTMLAttributes } from 'react'
 
-import { isComponentOf, SortableContainer, SortableElement, usePrefixCls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
+import { getArrayItemSchema, isComponentOf, SortableContainer, SortableElement, usePrefixCls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import { useStyle } from './style'
 
@@ -45,7 +46,15 @@ const useAddition = () => {
   }, null)
 }
 
-const InternalArrayItems: ReactFC<HTMLAttributes<HTMLDivElement>> = observer(props => {
+export interface IArrayItemsProps extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
+   * @default 'first'
+   */
+  itemSchemaMode?: ArrayItemSchemaMode
+}
+
+const InternalArrayItems: ReactFC<IArrayItemsProps> = observer(({ itemSchemaMode, ...props }) => {
   const field = useField<ArrayField>()
   const prefixCls = usePrefixCls('formvk-array-items')
   const [wrapSSR, hashId] = useStyle(prefixCls)
@@ -66,7 +75,7 @@ const InternalArrayItems: ReactFC<HTMLAttributes<HTMLDivElement>> = observer(pro
           }}
         >
           {dataSource?.map((_, index) => {
-            const items = Array.isArray(schema.items) ? schema.items[index] || schema.items[0] : schema.items
+            const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
             return (
               // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
               <ArrayBaseItem key={field.getRecordKey(index)} index={index} record={() => field.value?.[index]}>

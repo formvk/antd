@@ -7,6 +7,17 @@ import type { TabsProps } from 'antd/es/tabs'
 import { useState } from 'react'
 import type { FC, PropsWithChildren } from 'react'
 
+import type { ArrayItemSchemaMode } from '../../shared'
+import { getArrayItemSchema } from '../../shared'
+
+export interface IArrayTabsProps extends TabsProps {
+  /**
+   * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
+   * @default 'first'
+   */
+  itemSchemaMode?: ArrayItemSchemaMode
+}
+
 interface IFeedbackBadgeProps {
   index: number
 }
@@ -26,7 +37,7 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
   return tab
 })
 
-export const ArrayTabs: FC<PropsWithChildren<TabsProps>> = observer(props => {
+export const ArrayTabs: FC<PropsWithChildren<IArrayTabsProps>> = observer(({ itemSchemaMode, ...props }) => {
   const field = useField<ArrayField>()
   const schema = useFieldSchema()
   const [activeKey, setActiveKey] = useState('tab-0')
@@ -64,7 +75,7 @@ export const ArrayTabs: FC<PropsWithChildren<TabsProps>> = observer(props => {
       type="editable-card"
       onEdit={onEdit}
       items={dataSource?.map((_, index) => {
-        const items = Array.isArray(schema?.items) ? schema.items[index] : schema?.items
+        const items = getArrayItemSchema(schema?.items, index, itemSchemaMode)
         const key = getKey(index)
         return {
           key,

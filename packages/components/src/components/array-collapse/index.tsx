@@ -9,12 +9,18 @@ import type { CollapsePanelProps, CollapseProps } from 'antd/es/collapse'
 import cls from 'classnames'
 import { useEffect, useState } from 'react'
 
-import { isComponentOf, usePrefixCls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
+import { getArrayItemSchema, isComponentOf, usePrefixCls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import { useStyle } from './style'
 
 export interface IArrayCollapseProps extends CollapseProps {
   defaultOpenPanelCount?: number
+  /**
+   * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
+   * @default 'first'
+   */
+  itemSchemaMode?: ArrayItemSchemaMode
 }
 
 const isAdditionComponent = (schema: ISchema) => {
@@ -58,7 +64,7 @@ const insertActiveKeys = (activeKeys: string[], index: number) => {
   }, [])
 }
 
-const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer((props: IArrayCollapseProps) => {
+const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(({ itemSchemaMode, ...props }) => {
   const field = useField<ArrayField>()
   if (!field) return null
   const dataSource = Array.isArray(field.value) ? field.value : []
@@ -103,11 +109,11 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer((props: IAr
         }}
         className={cls(`${prefixCls}-item`, hashId, props.className)}
         items={dataSource.flatMap((item, index) => {
-          const items = Array.isArray(schema.items) ? schema.items[index] || schema.items[0] : schema.items
+          const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
 
           if (!items) return []
           const panelProps = field.query(`${field.address}.${index}`).get('componentProps')
-          const panelSchemaProps: CollapsePanelProps = items.componentProps
+          const panelSchemaProps: CollapsePanelProps = items.componentProps ?? {}
           const header = () => {
             const headerText = panelProps?.header || panelSchemaProps.header || field.title
 

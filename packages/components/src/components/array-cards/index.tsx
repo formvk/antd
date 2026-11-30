@@ -7,7 +7,8 @@ import { Card, Empty } from 'antd'
 import type { CardProps } from 'antd/es/card'
 import cls from 'classnames'
 
-import { isComponentOf, usePrefixCls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
+import { getArrayItemSchema, isComponentOf, usePrefixCls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import { useStyle } from './style'
 
@@ -45,7 +46,15 @@ const isOperationComponent = (schema: ISchema) => {
   )
 }
 
-export const ArrayCards: ReactFC<CardProps> = observer(props => {
+export interface IArrayCardsProps extends CardProps {
+  /**
+   * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
+   * @default 'first'
+   */
+  itemSchemaMode?: ArrayItemSchemaMode
+}
+
+export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode, ...props }) => {
   const field = useField<ArrayField>()
   const schema = useFieldSchema()
   if (!field) return null
@@ -57,7 +66,7 @@ export const ArrayCards: ReactFC<CardProps> = observer(props => {
 
   const renderItems = () => {
     return dataSource?.map((_, index) => {
-      const items = Array.isArray(schema.items) ? schema.items[index] || schema.items[0] : schema.items
+      const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
       const title = (
         <span>
           {items ? (

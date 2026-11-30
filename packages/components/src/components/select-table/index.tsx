@@ -96,7 +96,7 @@ const useSources = () => {
   }
 
   if (!arrayField || !schema) return []
-  const validSchema = (schema?.type === 'array' && schema?.items ? schema.items : schema) as Schema
+  const validSchema = schema?.type === 'array' && schema?.items ? schema.items : schema
 
   return parseArrayItems(validSchema)
 }
