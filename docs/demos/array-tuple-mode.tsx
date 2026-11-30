@@ -24,13 +24,13 @@ const firstSchema = createUsersSchema()
 const loopSchema = createUsersSchema('loop')
 
 /** 4 条数据、2 个元素的元组，索引 2 起越界 */
-const values = [{ name: 'Alice' }, { email: 'bob@example.com' }, { name: 'Carol' }, { email: 'dave@example.com' }]
-
-const cloneValues = () => ({ users: values.map(item => ({ ...item })) })
+const createValues = () => ({
+  users: [{ name: 'Alice' }, { email: 'bob@example.com' }, { name: 'Carol' }, { email: 'dave@example.com' }],
+})
 
 const Demo = () => {
-  const [firstForm] = useState(() => createForm({ values: cloneValues() }))
-  const [loopForm] = useState(() => createForm({ values: cloneValues() }))
+  const [firstForm] = useState(() => createForm({ values: createValues() }))
+  const [loopForm] = useState(() => createForm({ values: createValues() }))
 
   return (
     <OptionsProvider>
