@@ -36,7 +36,7 @@ export function image<
     return url ? (
       <img alt="" className={className} src={url} style={{ width: size, height: size, ...style }} />
     ) : (
-      <>{placeholder}</>
+      placeholder
     )
   })
 }

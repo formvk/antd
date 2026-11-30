@@ -51,16 +51,16 @@ export function option<
 
     if (Array.isArray(props.text)) {
       if (!props.text.length) {
-        return <>{placeholder}</>
+        return placeholder
       }
       const content = props.text.flatMap((value, index) => [
         ...(index ? [separator] : []),
         <Fragment key={String(value)}>{renderContent(value)}</Fragment>,
       ])
-      return ellipsis ? <EllipsisText>{content}</EllipsisText> : <>{content}</>
+      return ellipsis ? <EllipsisText>{content}</EllipsisText> : content
     }
 
     const content = renderContent(props.text)
-    return ellipsis ? <EllipsisText>{content}</EllipsisText> : <>{content}</>
+    return ellipsis ? <EllipsisText>{content}</EllipsisText> : content
   })
 }

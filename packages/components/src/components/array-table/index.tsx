@@ -11,17 +11,7 @@ import type { SelectProps } from 'antd/es/select'
 import type { ColumnProps, ColumnsType } from 'antd/es/table'
 import type { TableProps } from 'antd/es/table'
 import cls from 'classnames'
-import {
-  createContext,
-  createElement,
-  forwardRef,
-  Fragment,
-  useCallback,
-  useContext,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import { createContext, createElement, forwardRef, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import type { HTMLAttributes, ReactElement, ReactNode, Ref } from 'react'
 
 import { isComponentOf, SortableContainer, SortableElement, usePrefixCls } from '../../shared'
@@ -71,6 +61,7 @@ const SortableBody = forwardRef<
   HTMLTableSectionElement,
   HTMLAttributes<HTMLTableSectionElement> & ISortableContainerProps
 >((props, ref) => <SortableBodyRaw {...props} tbodyRef={ref} />)
+SortableBody.displayName = 'SortableBody'
 
 const isColumnComponent = (schema: Schema) => {
   return isComponentOf(schema.component, 'Column')
@@ -303,17 +294,11 @@ const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
   )
 
   return wrapSSR(
-    <Fragment>
-      <PaginationContext.Provider value={paginationContext}>
-        {props.children?.(
-          showPagination ? dataSource?.slice(startIndex, endIndex + 1) : dataSource,
-          renderPagination(),
-          {
-            startIndex,
-          }
-        )}
-      </PaginationContext.Provider>
-    </Fragment>
+    <PaginationContext.Provider value={paginationContext}>
+      {props.children?.(showPagination ? dataSource?.slice(startIndex, endIndex + 1) : dataSource, renderPagination(), {
+        startIndex,
+      })}
+    </PaginationContext.Provider>
   )
 }
 

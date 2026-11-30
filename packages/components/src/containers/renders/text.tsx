@@ -34,6 +34,6 @@ export function text<
     const placeholder = useTablePlaceholder(config.placeholder)
     const content = format ? (format(props) ?? placeholder) : props.text || placeholder
 
-    return ellipsis ? <EllipsisText tooltipProps={tooltipProps}>{content}</EllipsisText> : <>{content}</>
+    return ellipsis ? <EllipsisText tooltipProps={tooltipProps}>{content}</EllipsisText> : content
   })
 }

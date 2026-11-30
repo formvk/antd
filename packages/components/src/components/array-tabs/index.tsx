@@ -4,7 +4,7 @@ import { observer } from '@formvk/reactive-react'
 import type { ReactFC } from '@formvk/reactive-react'
 import { Badge, Tabs } from 'antd'
 import type { TabsProps } from 'antd/es/tabs'
-import { Fragment, useState } from 'react'
+import { useState } from 'react'
 import type { FC, PropsWithChildren } from 'react'
 
 interface IFeedbackBadgeProps {
@@ -23,7 +23,7 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
       </Badge>
     )
   }
-  return <Fragment>{tab}</Fragment>
+  return tab
 })
 
 export const ArrayTabs: FC<PropsWithChildren<TabsProps>> = observer(props => {

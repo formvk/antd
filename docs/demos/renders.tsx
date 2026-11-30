@@ -74,7 +74,7 @@ const Demo = () => {
   const [table] = useState(
     () =>
       new TableModel<ITask>({
-        search: async () => tasks,
+        search: () => Promise.resolve(tasks),
         edit: async values => {
           await delay(200)
           tasks = tasks.map(task => (task.id === values.id ? { ...task, ...values } : task))

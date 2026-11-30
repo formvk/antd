@@ -6,7 +6,7 @@ import type { Schema, SchemaKey } from '@formvk/schema'
 import { Badge, Tabs } from 'antd'
 import type { TabsProps } from 'antd/es/tabs'
 import cls from 'classnames'
-import { Fragment, useState } from 'react'
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { isComponentOf, usePrefixCls } from '../../shared'
@@ -51,7 +51,7 @@ const useTabs = () => {
 
 const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
   const field = useField()
-  if (!field) return <Fragment>{props.tab}</Fragment>
+  if (!field) return props.tab
   const errors = field.form.queryFeedbacks({
     type: 'error',
     address: `${field.address.concat(props.name)}.*`,
@@ -63,7 +63,7 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
       </Badge>
     )
   }
-  return <Fragment>{props.tab}</Fragment>
+  return props.tab
 })
 
 // formvk reactive 无 model/markRaw：用 observable 直接承载状态，方法内写操作即响应式

@@ -101,7 +101,7 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
         open={!!feedbackText}
         getPopupContainer={getPopupContainer}
       >
-        <>{children}</>
+        {children}
       </Popover>
     ) : (
       children

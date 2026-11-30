@@ -20,7 +20,7 @@ export interface ISortableContainerProps {
 export function SortableContainer<T extends HTMLAttributes<HTMLElement>>(
   Component: ReactFC<T>
 ): ReactFC<ISortableContainerProps & T> {
-  return ({ list, start = 0, accessibility, onSortStart, onSortEnd, ...props }) => {
+  return function SortableContainerComponent({ list, start = 0, accessibility, onSortStart, onSortEnd, ...props }) {
     const handleSortEnd = (event: DragEndEvent) => {
       const { active, over } = event
       if (!over) return
@@ -50,7 +50,7 @@ export interface ISortableElementProps {
 export function SortableElement<T extends HTMLAttributes<HTMLElement>>(
   Component: ReactFC<T>
 ): ReactFC<T & ISortableElementProps> {
-  return ({ index = 0, lockAxis, ...props }) => {
+  return function SortableElementComponent({ index = 0, lockAxis, ...props }) {
     const sortable = useSortable({
       id: index + 1,
     })
@@ -114,7 +114,7 @@ export function SortableElement<T extends HTMLAttributes<HTMLElement>>(
 }
 
 export function SortableHandle<T extends HTMLAttributes<HTMLElement>>(Component: ReactFC<T>): ReactFC<T> {
-  return (props: T) => {
+  return function SortableHandleComponent(props: T) {
     const { attributes, listeners } = useSortableItem()
     return <Component {...props} {...attributes} {...listeners} />
   }

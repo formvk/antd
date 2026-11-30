@@ -1,6 +1,5 @@
 import type { ReactFC } from '@formvk/reactive-react'
 import { isFn } from '@formvk/shared'
-import { Fragment } from 'react'
 import type { ReactElement, ReactNode } from 'react'
 
 type ReactRenderPropsChildren<T = any> = ReactNode | ((props: T) => ReactElement)
@@ -158,7 +157,6 @@ const getStrength = (val: string) => {
 export const PasswordStrength: ReactFC<IPasswordStrengthProps> = props => {
   if (isFn(props.children)) {
     return props.children(getStrength(String(props.value)))
-  } else {
-    return <Fragment>{props.children}</Fragment>
   }
+  return props.children
 }

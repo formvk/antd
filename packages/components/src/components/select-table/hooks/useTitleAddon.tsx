@@ -3,18 +3,17 @@ import { Checkbox } from 'antd'
 import { completedKeys, getCompatibleAllSelected } from '../utils'
 
 // 重写表格表头Checkbox（节点状态按全完整数据计算，节点操作按筛选数据计算）
-const newCheckbox =
-  (
-    selected: any[],
-    flatDataSource: any[],
-    flatFilteredDataSource: any[],
-    primaryKey: string | undefined,
-    disabled: boolean,
-    readOnly: boolean,
-    checkStrictly: boolean | undefined,
-    onChange: (selectedRowKeys: any[], record: any[]) => any
-  ) =>
-  () => {
+const newCheckbox = (
+  selected: any[],
+  flatDataSource: any[],
+  flatFilteredDataSource: any[],
+  primaryKey: string | undefined,
+  disabled: boolean,
+  readOnly: boolean,
+  checkStrictly: boolean | undefined,
+  onChange: (selectedRowKeys: any[], record: any[]) => any
+) =>
+  function TableTitleCheckbox() {
     const rowKey = primaryKey ?? ''
     // 全选框是否选中
     const checked = Boolean(

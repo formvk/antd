@@ -38,7 +38,7 @@ const records: IRecord[] = [
 const createTable = () =>
   new TableModel<IRecord>({
     state: { count: records.length },
-    search: async () => records,
+    search: () => Promise.resolve(records),
   })
 
 describe('CrudTable widgets 自由组合', () => {

@@ -105,10 +105,10 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
         // 校验失败时停留当前步，无需处理
       }
     },
-    async back() {
+    back() {
       back()
     },
-    async submit(onSubmit) {
+    submit(onSubmit) {
       return env.form?.submit?.(onSubmit) as Promise<any>
     },
   })
