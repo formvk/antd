@@ -27,6 +27,23 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 
 <demo react="../demos/form-item-width.tsx" title="wrapperAlign / wrapperWidth / wrapperWrap / fullness / inset / bordered" description="控制控件区域的对齐、宽度、换行、撑满与边框" />
 
+## inset 样式覆盖
+
+`inset` 会隐藏表单项两侧留白与内部控件的边框，由 `FormItem` 统一提供外边框、内边距与聚焦态。同样的处理也适用于 `bordered={false}` 和 `feedbackIcon`，聚焦时内部控件会切换为 `FormItem` 的主色边框。
+
+<demo react="../demos/form-item-inset.tsx" title="inset 覆盖的控件与反馈状态" description="Input / TextArea / Password / InputNumber / DatePicker / RangePicker / Cascader / Select，以及错误 / 告警 / 成功 / 校验中状态" />
+
+已适配的控件及对应选择器：
+
+| 控件 | 覆盖的选择器 |
+| --- | --- |
+| Input / TextArea / Password | `.ant-input`、`.ant-input-affix-wrapper` |
+| InputNumber | `.ant-input-number`，并移除 `.ant-input-number-action` 的边框 |
+| DatePicker / TimePicker / RangePicker | `.ant-picker` |
+| Select / TreeSelect / Cascader / AutoComplete | `.ant-select`（antd v6 的边框在根节点） |
+
+其他控件（Switch、Radio、Checkbox、Upload、Transfer 等）不会被去边框，需要自行覆盖样式。
+
 ## 校验反馈
 
 <demo react="../demos/form-item-feedback.tsx" title="feedbackStatus / feedbackText / feedbackLayout / feedbackIcon" description="通过下拉框切换 feedbackLayout，表达式会实时同步到所有字段" />
@@ -62,7 +79,7 @@ antd 参考：[Form.Item](https://ant.design/components/form-cn#formitem)。
 | `wrapperCol` | `number` | 控件栅格宽度 |
 | `wrapperStyle` | `CSSProperties` | 控件自定义样式 |
 | `fullness` | `boolean` | 控件是否撑满整行 |
-| `inset` | `boolean` | 隐藏两侧留白与边框，呈现内联编辑样式 |
+| `inset` | `boolean` | 隐藏两侧留白，并去掉内部控件边框，呈现内联编辑样式 |
 | `bordered` | `boolean` | 是否显示边框，默认 `true` |
 | `size` | `'small' \| 'default' \| 'large'` | 控件尺寸 |
 | `addonBefore` | `ReactNode` | label 前置内容 |

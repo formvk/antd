@@ -22,14 +22,14 @@ const schema = createSchema({
   }),
   buttonGroup: f.RadioGroup({
     title: '按钮样式',
+    enum: [
+      { label: '日', value: 'day' },
+      { label: '周', value: 'week' },
+      { label: '月', value: 'month' },
+    ],
     componentProps: {
       optionType: 'button',
       buttonStyle: 'solid',
-      options: [
-        { label: '日', value: 'day' },
-        { label: '周', value: 'week' },
-        { label: '月', value: 'month' },
-      ],
     },
   }),
   single: f.Radio({

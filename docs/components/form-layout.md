@@ -49,7 +49,7 @@ antd 参考：[Form](https://ant.design/components/form-cn#api) 的布局相关�
 | `tooltipIcon` | `ReactNode` | 问号图标 | 提示图标 |
 | `bordered` | `boolean` | `true` | 是否显示表单项边框 |
 | `fullness` | `boolean` | `false` | 控件是否撑满整行 |
-| `inset` | `boolean` | `false` | 是否隐藏两侧留白 |
+| `inset` | `boolean` | `false` | 是否隐藏两侧留白，内部控件样式覆盖见 [FormItem 的 inset 说明](/components/form-item#inset-样式覆盖) |
 | `direction` | `'ltr' \| 'rtl'` | `'ltr'` | 文字方向 |
 | `spaceGap` | `number` | `8` | [Space](/components/space) 的默认间距 |
 | `gridColumnGap` | `number` | `8` | [FormGrid](/components/form-grid) 的默认列间距 |

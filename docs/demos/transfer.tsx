@@ -11,16 +11,16 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const dataSource = Array.from({ length: 8 }).map((_, index) => ({
-  key: String(index),
-  title: `成员 ${index + 1}`,
+const options = Array.from({ length: 8 }).map((_, index) => ({
+  label: `成员 ${index + 1}`,
+  value: String(index),
 }))
 
 const schema = createSchema({
   members: f.Transfer({
     title: '选择成员',
+    enum: options,
     componentProps: {
-      dataSource,
       titles: ['待选', '已选'],
       showSearch: true,
     },

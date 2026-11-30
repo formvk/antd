@@ -22,34 +22,25 @@ const schema = createSchema({
   }),
   multiple: f.Select({
     title: '多选',
+    enum: [
+      { label: 'React', value: 'react' },
+      { label: 'Vue', value: 'vue' },
+      { label: 'Angular', value: 'angular' },
+    ],
     componentProps: {
       mode: 'multiple',
       allowClear: true,
-      options: [
-        { label: 'React', value: 'react' },
-        { label: 'Vue', value: 'vue' },
-        { label: 'Angular', value: 'angular' },
-      ],
     },
   }),
   search: f.Select({
     title: '可搜索',
+    enum: [
+      { label: '杭州', value: 'hangzhou' },
+      { label: '上海', value: 'shanghai' },
+      { label: '北京', value: 'beijing' },
+    ],
     componentProps: {
       showSearch: true,
-      options: [
-        { label: '杭州', value: 'hangzhou' },
-        { label: '上海', value: 'shanghai' },
-        { label: '北京', value: 'beijing' },
-      ],
-    },
-  }),
-  options: f.Select({
-    title: '使用 componentProps.options',
-    componentProps: {
-      options: [
-        { label: '管理员', value: 'admin' },
-        { label: '访客', value: 'guest' },
-      ],
     },
   }),
 })
@@ -58,7 +49,6 @@ const createInitialValues = () => ({
   single: 'a',
   multiple: ['react', 'vue'],
   search: 'hangzhou',
-  options: 'guest',
 })
 
 const Demo = () => {

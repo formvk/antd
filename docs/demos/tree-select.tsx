@@ -28,18 +28,21 @@ const treeData = [
 ]
 
 const schema = createSchema({
-  basic: f.TreeSelect({ title: '树选择', componentProps: { treeData, treeDefaultExpandAll: true } }),
+  basic: f.TreeSelect({ title: '树选择', enum: treeData, componentProps: { treeDefaultExpandAll: true } }),
   multiple: f.TreeSelect({
     title: '多选',
-    componentProps: { treeData, multiple: true, treeDefaultExpandAll: true },
+    enum: treeData,
+    componentProps: { multiple: true, treeDefaultExpandAll: true },
   }),
   checkable: f.TreeSelect({
     title: '可勾选',
-    componentProps: { treeData, treeCheckable: true, showCheckedStrategy: 'SHOW_ALL' },
+    enum: treeData,
+    componentProps: { treeCheckable: true, showCheckedStrategy: 'SHOW_ALL' },
   }),
   search: f.TreeSelect({
     title: '可搜索',
-    componentProps: { treeData, showSearch: true, treeNodeFilterProp: 'title' },
+    enum: treeData,
+    componentProps: { showSearch: true, treeNodeFilterProp: 'title' },
   }),
 })
 
