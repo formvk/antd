@@ -93,8 +93,8 @@ const Demo = () => {
       <CrudTable
         table={table}
         rowKey="id"
-        title="任务"
         edit={editSchema}
+        editProps={{ title: '编辑任务' }}
         popupProps={{ type: 'modal', width: 480 }}
         columns={[
           { title: '序号', width: 70, render: renders.serial() },

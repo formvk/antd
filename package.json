@@ -16,7 +16,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:build": "pnpm exec tsc -p docs/tsconfig.json --noEmit && vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "preversion": "pnpm install --frozen-lockfile && pnpm build && pnpm exec oxlint --deny-warnings && pnpm format:check && pnpm exec vitest run && pnpm docs:build",
     "version:release": "lerna version",
