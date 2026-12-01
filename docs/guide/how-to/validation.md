@@ -47,7 +47,7 @@ const schema = createSchema({
 - 返回字符串表示错误信息；
 - 返回 `false` 表示校验失败（使用默认文案）；
 - 不返回 / 返回 `true` 表示通过；
-- `ctx.values` 可以读取整个表单的值，适合确认密码这类跨字段校验。
+- `ctx.form.values` 可以读取整个表单的值，适合确认密码这类跨字段校验。
 
 ```tsx
 const schema = createSchema({
@@ -56,7 +56,7 @@ const schema = createSchema({
     title: '确认密码',
     required: true,
     validator(value, _rule, ctx) {
-      if (value !== ctx.values.password) return '两次输入的密码不一致'
+      if (value !== ctx.form.values.password) return '两次输入的密码不一致'
     },
   }),
 })
@@ -64,7 +64,30 @@ const schema = createSchema({
 
 `validator` 也支持异步函数（返回 Promise），例如远程校验用户名是否占用。
 
-## 配方四：控制校验触发时机
+## 配方四：非阻塞校验（warning）
+
+`validator` 返回 `{ type: 'warning', message }` 时只写入告警反馈：`FormItem` 展示 warning 状态，但不会阻塞提交，适合「建议修改但允许继续」的场景：
+
+```tsx
+const schema = createSchema({
+  age: f.InputNumber({
+    title: '年龄',
+    validator: value =>
+      value != null && value < 18 ? { type: 'warning', message: '未成年需要监护人确认' } : undefined,
+  }),
+})
+```
+
+| 返回值 | 反馈类型 | 是否阻塞提交 |
+| --- | --- | --- |
+| `string` | error | 是 |
+| `false` | error | 是 |
+| `{ type: 'warning', message }` | warning | 否 |
+| `{ type: 'success', message }` | success | 否 |
+
+<demo react="../../demos/validation-warning.tsx" title="非阻塞 warning 与 onBlur 异步校验" description="年龄低于 18 只展示告警仍可提交；用户名在失焦后模拟远程查重" />
+
+## 配方五：控制校验触发时机
 
 通过规则中的 `triggerType` 控制触发时机，取值为 `'onInput'`、`'onBlur'`、`'onFocus'`：
 
@@ -82,7 +105,9 @@ const schema = createSchema({
 })
 ```
 
-## 配方五：提交时校验与失败处理
+校验顺序可通过 `createForm({ validateFirst: true })` 改为「第一条规则失败即停止后续校验」。校验函数没有内置防抖参数，异步查重建议放在 `onBlur` 触发，并在函数内部自行控制请求频率。
+
+## 配方六：提交时校验与失败处理
 
 `form.submit()` 会先执行全量校验：
 
@@ -107,7 +132,7 @@ const schema = createSchema({
 />
 ```
 
-## 配方六：手动触发与重置后校验
+## 配方七：手动触发与重置后校验
 
 ```tsx
 // 手动校验全表或指定路径

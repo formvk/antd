@@ -9,6 +9,7 @@ import type { CSSProperties, FC, PropsWithChildren, ReactNode } from 'react'
 
 import { pickDataProps, usePrefixCls } from '../../shared'
 import { FormLayoutShallowContext } from '../form-layout'
+import { Help } from './Help'
 import { useFormItemLayout, useOverflow } from './hooks'
 import { useStyle } from './style'
 import type { IFormItemProps } from './types'
@@ -232,17 +233,8 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
           </div>
           {addonAfter && <div className={cls(`${prefixCls}-addon-after`)}>{addonAfter}</div>}
         </div>
-        {!!feedbackText && feedbackLayout !== 'popover' && feedbackLayout !== 'none' && (
-          <div
-            className={cls({
-              [`${prefixCls}-${feedbackStatus}-help`]: !!feedbackStatus,
-              [`${prefixCls}-help`]: true,
-              [`${prefixCls}-help-enter`]: true,
-              [`${prefixCls}-help-enter-active`]: true,
-            })}
-          >
-            {feedbackText}
-          </div>
+        {feedbackLayout !== 'popover' && feedbackLayout !== 'none' && (
+          <Help prefixCls={prefixCls} status={feedbackStatus} text={feedbackText} />
         )}
         {extra && <div className={cls(`${prefixCls}-extra`)}>{extra}</div>}
       </div>

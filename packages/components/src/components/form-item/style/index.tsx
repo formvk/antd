@@ -25,8 +25,11 @@ const genSmallStyle: GenerateStyle = token => {
       },
     },
 
-    [`${componentCls}-help,
-      ${componentCls}-extra`]: {
+    [`${componentCls}-help-content`]: {
+      lineHeight: `${controlHeightSM - 4}px`,
+    },
+
+    [`${componentCls}-extra`]: {
       minHeight: controlHeightSM - 4,
       lineHeight: `${controlHeightSM - 4}px`,
     },
@@ -160,8 +163,11 @@ const genLargeStyle: GenerateStyle = token => {
       },
     },
 
-    [`${componentCls}-help,
-      ${componentCls}-extra`]: {
+    [`${componentCls}-help-content`]: {
+      lineHeight: `${controlHeightSM}px`,
+    },
+
+    [`${componentCls}-extra`]: {
       minHeight: controlHeightSM,
       lineHeight: `${controlHeightSM}px`,
     },
@@ -383,9 +389,11 @@ const genLabelStyle: GenerateStyle = token => {
         },
       },
 
-      [`${componentCls}-help,
-        ${componentCls}-extra`]: {
-        minHeight: controlHeightSM,
+      [`${componentCls}-help-content`]: {
+        lineHeight: `${controlHeightSM}px`,
+      },
+
+      [`${componentCls}-extra`]: {
         lineHeight: `${controlHeightSM}px`,
         color: token.colorTextSecondary,
       },
