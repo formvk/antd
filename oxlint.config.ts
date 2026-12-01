@@ -26,5 +26,5 @@ export default defineConfig({
     'typescript/consistent-type-imports': 'warn',
     'no-console': ['warn', { allow: ['warn', 'error'] }],
   },
-  ignorePatterns: ['dist/**', 'coverage/**', 'node_modules/**', '**/*.d.ts', 'vendor/**'],
+  ignorePatterns: ['dist/**', 'coverage/**', 'node_modules/**', '**/*.d.ts'],
 })

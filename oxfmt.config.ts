@@ -11,5 +11,5 @@ export default defineConfig({
   arrowParens: 'avoid',
   sortImports: true,
   sortPackageJson: true,
-  ignorePatterns: ['dist/**', 'coverage/**', 'docs/**/*.md', 'node_modules/**', 'pnpm-lock.yaml', 'vendor/**'],
+  ignorePatterns: ['dist/**', 'coverage/**', 'docs/**/*.md', 'node_modules/**', 'pnpm-lock.yaml'],
 })

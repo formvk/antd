@@ -48,7 +48,6 @@ export const genOtherStyle: GenerateStyle = token => {
       '&-layout-vertical': {
         display: 'block',
 
-        // Vertical Label: ../../../../vendor/formily-antd
         [`${componentCls}-label`]: {
           minHeight: lineHeight * fontSize + paddingXS,
           lineHeight,
