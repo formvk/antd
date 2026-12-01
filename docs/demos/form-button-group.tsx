@@ -1,15 +1,8 @@
-import { Form, FormButtonGroup, Reset, Submit, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
+import { FormButtonGroup, Reset, Submit, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema, observer } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 type Align = 'left' | 'center' | 'right'
 
@@ -37,47 +30,43 @@ const Demo = observer(() => {
   const [form] = useState(() => createForm<FormValues>({ values: { align: 'left' } }))
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 24 }}>
-        <Form form={form}>
-          <SchemaField schema={schema} />
-          {/* gutter 控制按钮间距 */}
-          <FormButtonGroup align={form.values.align} gutter={16}>
-            <Submit>提交</Submit>
-            <Reset>重置</Reset>
-          </FormButtonGroup>
-          {/* FormItem 内部自带 Space，适合放置多个操作项 */}
-          <FormButtonGroup.FormItem gutter={12}>
-            <Submit>保存</Submit>
-            <Reset>取消</Reset>
-          </FormButtonGroup.FormItem>
-        </Form>
+    <div style={{ display: 'grid', gap: 24 }}>
+      <SchemaForm schema={schema} form={form}>
+        {/* gutter 控制按钮间距 */}
+        <FormButtonGroup align={form.values.align} gutter={16}>
+          <Submit>提交</Submit>
+          <Reset>重置</Reset>
+        </FormButtonGroup>
+        {/* FormItem 内部自带 Space，适合放置多个操作项 */}
+        <FormButtonGroup.FormItem gutter={12}>
+          <Submit>保存</Submit>
+          <Reset>取消</Reset>
+        </FormButtonGroup.FormItem>
+      </SchemaForm>
 
-        <div>
-          <div style={{ marginBottom: 8 }}>FormButtonGroup.Sticky：滚动时吸附在底部</div>
-          <div
-            style={{
-              height: 180,
-              overflow: 'auto',
-              border: '1px solid var(--vp-c-border, #d9d9d9)',
-              borderRadius: 8,
-              padding: 12,
-            }}
-          >
-            <div style={{ height: 400 }}>
-              <Form form={form}>
-                <SchemaField schema={schema} />
-                <FormButtonGroup.Sticky align="right">
-                  <Submit>提交</Submit>
-                  <Reset>重置</Reset>
-                </FormButtonGroup.Sticky>
-              </Form>
-            </div>
+      <div>
+        <div style={{ marginBottom: 8 }}>FormButtonGroup.Sticky：滚动时吸附在底部</div>
+        <div
+          style={{
+            height: 180,
+            overflow: 'auto',
+            border: '1px solid var(--vp-c-border, #d9d9d9)',
+            borderRadius: 8,
+            padding: 12,
+          }}
+        >
+          <div style={{ height: 400 }}>
+            <SchemaForm schema={schema} form={form}>
+              <FormButtonGroup.Sticky align="right">
+                <Submit>提交</Submit>
+                <Reset>重置</Reset>
+              </FormButtonGroup.Sticky>
+            </SchemaForm>
           </div>
         </div>
       </div>
-    </OptionsProvider>
+    </div>
   )
 })
 
-export default withDemoTheme(Demo)
+export default Demo

@@ -1,17 +1,10 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
+import { SchemaForm } from '@formvk/antd'
 import type { Form as FormType } from '@formvk/core'
 import { onFormValuesChange } from '@formvk/core'
-import { createForm, createSchema, createSchemaOptions, SchemaField, useFormEffects } from '@formvk/react'
+import { createForm, createSchema, useFormEffects } from '@formvk/react'
 import { useCallback, useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 type FormValues = {
   username?: string
@@ -51,26 +44,23 @@ const Demo = () => {
   const [values, setValues] = useState<Record<string, unknown>>(() => form.values)
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Form form={form} layout="inline">
-          <SchemaField schema={schema} />
-          <ValuesSync onChange={setValues} />
-        </Form>
-        <pre
-          style={{
-            margin: 0,
-            padding: 12,
-            borderRadius: 6,
-            background: 'var(--vp-c-bg-soft, #f5f5f5)',
-            fontSize: 12,
-          }}
-        >
-          {JSON.stringify(values, null, 2)}
-        </pre>
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <SchemaForm schema={schema} form={form} layout="inline">
+        <ValuesSync onChange={setValues} />
+      </SchemaForm>
+      <pre
+        style={{
+          margin: 0,
+          padding: 12,
+          borderRadius: 6,
+          background: 'var(--vp-c-bg-soft, #f5f5f5)',
+          fontSize: 12,
+        }}
+      >
+        {JSON.stringify(values, null, 2)}
+      </pre>
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

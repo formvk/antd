@@ -1,19 +1,8 @@
-import { ArrayItems, Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import type { IArrayBaseProps } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
-import type { FC, PropsWithChildren } from 'react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
+import { useMemo, useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-// ArrayItems 的公开类型未包含 IArrayBaseProps，这里收窄为带数组属性的组件类型
-const ArrayItemsField = ArrayItems as unknown as FC<PropsWithChildren<IArrayBaseProps>>
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents: { ...arrayComponents, ArrayItems: ArrayItemsField },
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface UserValues {
   name?: string
@@ -25,20 +14,7 @@ interface FormValues {
   archived?: UserValues[]
 }
 
-const form = createForm<FormValues>({
-  values: {
-    lastAction: '',
-    users: [{ name: 'Alice' }, { name: 'Bob' }],
-    archived: [{ name: 'Carol' }],
-  },
-})
-
-// onAdd / onCopy / onRemove / onMoveUp / onMoveDown 均来自 ArrayBase 的 IArrayBaseProps
-const record = (action: string, index: number) => {
-  form.setValuesIn('lastAction', `${action}: ${index}`)
-}
-
-// schema 保持静态，回调与禁用状态都通过静态 componentProps 表达
+// 回调需要的 record 方法通过 scope 注入，schema 保持静态
 const schema = createSchema<FormValues>({
   lastAction: f.Input({
     title: '最近一次操作',
@@ -55,12 +31,13 @@ const schema = createSchema<FormValues>({
       down: f.MoveDown({ title: '下移' }),
     }),
     {
+      // onAdd / onCopy / onRemove / onMoveUp / onMoveDown 均来自 ArrayBase 的 IArrayBaseProps
       componentProps: {
-        onAdd: (index: number) => record('onAdd', index),
-        onCopy: (index: number) => record('onCopy', index),
-        onRemove: (index: number) => record('onRemove', index),
-        onMoveUp: (index: number) => record('onMoveUp', index),
-        onMoveDown: (index: number) => record('onMoveDown', index),
+        onAdd: '{{ (index) => $recordAction("onAdd", index) }}',
+        onCopy: '{{ (index) => $recordAction("onCopy", index) }}',
+        onRemove: '{{ (index) => $recordAction("onRemove", index) }}',
+        onMoveUp: '{{ (index) => $recordAction("onMoveUp", index) }}',
+        onMoveDown: '{{ (index) => $recordAction("onMoveDown", index) }}',
       },
       properties: {
         add: f.Addition({ title: '新增成员' }),
@@ -83,12 +60,27 @@ const schema = createSchema<FormValues>({
   ),
 })
 
-const Demo = () => (
-  <OptionsProvider>
-    <Form form={form}>
-      <SchemaField schema={schema} />
-    </Form>
-  </OptionsProvider>
-)
+const Demo = () => {
+  const [form] = useState(() =>
+    createForm<FormValues>({
+      values: {
+        lastAction: '',
+        users: [{ name: 'Alice' }, { name: 'Bob' }],
+        archived: [{ name: 'Carol' }],
+      },
+    })
+  )
+  const scope = useMemo(
+    () => ({
+      // `$` 前缀便于区分 scope 变量；不要与内置变量（如 `$record`）重名
+      $recordAction: (action: string, index: number) => {
+        form.setValuesIn('lastAction', `${action}: ${index}`)
+      },
+    }),
+    [form]
+  )
 
-export default withDemoTheme(Demo)
+  return <SchemaForm schema={schema} form={form} scope={scope} />
+}
+
+export default Demo

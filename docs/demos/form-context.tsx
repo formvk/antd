@@ -1,17 +1,10 @@
-import { Form, PopupForm, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
+import { PopupForm, SchemaForm } from '@formvk/antd'
 import { PopupModel } from '@formvk/models'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { createForm, createSchema } from '@formvk/react'
 import { Button, Space } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface IUserValue {
   id: string
@@ -51,30 +44,27 @@ const Demo = () => {
   )
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Form form={form} onAutoSubmit={values => setResult(JSON.stringify(values))}>
-          <SchemaField schema={mainSchema} />
-          <Space>
-            <Button type="primary" htmlType="submit">
-              提交分组
-            </Button>
-            <Button onClick={() => popup.open()}>新增成员</Button>
-          </Space>
-        </Form>
-        <div>
-          <div style={{ fontWeight: 600, marginBottom: 8 }}>成员列表</div>
-          {users.length ? (
-            users.map(user => <div key={user.id}>{`${user.name} - ${user.age}`}</div>)
-          ) : (
-            <div style={{ color: 'var(--vp-c-text-2, #666)' }}>暂无成员</div>
-          )}
-        </div>
-        <PopupForm type="modal" popup={popup} title="新增成员" schema={userSchema} />
-        {result ? <div>{`主表单提交：${result}`}</div> : null}
+    <div style={{ display: 'grid', gap: 12 }}>
+      <SchemaForm schema={mainSchema} form={form} onAutoSubmit={values => setResult(JSON.stringify(values))}>
+        <Space>
+          <Button type="primary" htmlType="submit">
+            提交分组
+          </Button>
+          <Button onClick={() => popup.open()}>新增成员</Button>
+        </Space>
+      </SchemaForm>
+      <div>
+        <div style={{ fontWeight: 600, marginBottom: 8 }}>成员列表</div>
+        {users.length ? (
+          users.map(user => <div key={user.id}>{`${user.name} - ${user.age}`}</div>)
+        ) : (
+          <div style={{ color: 'var(--vp-c-text-2, #666)' }}>暂无成员</div>
+        )}
       </div>
-    </OptionsProvider>
+      <PopupForm type="modal" popup={popup} title="新增成员" schema={userSchema} />
+      {result ? <div>{`主表单提交：${result}`}</div> : null}
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

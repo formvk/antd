@@ -1,23 +1,23 @@
 packages:
   - 'packages/*'
 catalog:
-  '@formvk/core': ~1.2.0-beta.10
-  '@formvk/models': ~1.2.0-beta.10
-  '@formvk/react': ~1.2.0-beta.10
-  '@formvk/reactive': ~1.2.0-beta.10
-  '@formvk/reactive-react': ~1.2.0-beta.10
-  '@formvk/schema': ~1.2.0-beta.10
-  '@formvk/shared': ~1.2.0-beta.10
+  '@formvk/core': ~1.2.0-beta.11
+  '@formvk/models': ~1.2.0-beta.11
+  '@formvk/react': ~1.2.0-beta.11
+  '@formvk/reactive': ~1.2.0-beta.11
+  '@formvk/reactive-react': ~1.2.0-beta.11
+  '@formvk/schema': ~1.2.0-beta.11
+  '@formvk/shared': ~1.2.0-beta.11
 allowBuilds:
   esbuild: true
   nx: true
 minimumReleaseAgeExclude:
-  - '@formvk/core@1.2.0-beta.10'
-  - '@formvk/models@1.2.0-beta.10'
-  - '@formvk/path@1.2.0-beta.10'
-  - '@formvk/react@1.2.0-beta.10'
-  - '@formvk/reactive-react@1.2.0-beta.10'
-  - '@formvk/reactive@1.2.0-beta.10'
-  - '@formvk/schema@1.2.0-beta.10'
-  - '@formvk/shared@1.2.0-beta.10'
-  - '@formvk/validator@1.2.0-beta.10'
+  - '@formvk/core@1.2.0-beta.11'
+  - '@formvk/models@1.2.0-beta.11'
+  - '@formvk/path@1.2.0-beta.11'
+  - '@formvk/react@1.2.0-beta.11'
+  - '@formvk/reactive-react@1.2.0-beta.11'
+  - '@formvk/reactive@1.2.0-beta.11'
+  - '@formvk/schema@1.2.0-beta.11'
+  - '@formvk/shared@1.2.0-beta.11'
+  - '@formvk/validator@1.2.0-beta.11'

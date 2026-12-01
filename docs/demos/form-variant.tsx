@@ -1,16 +1,9 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 type Variant = 'outlined' | 'filled' | 'borderless' | 'underlined'
 
@@ -65,13 +58,7 @@ const schema = createSchema<FormValues>({
 const Demo = () => {
   const [form] = useState(() => createForm<FormValues>({ values: { variant: 'outlined' } }))
 
-  return (
-    <OptionsProvider>
-      <Form form={form} layout="vertical">
-        <SchemaField schema={schema} />
-      </Form>
-    </OptionsProvider>
-  )
+  return <SchemaForm schema={schema} form={form} layout="vertical" />
 }
 
-export default withDemoTheme(Demo)
+export default Demo

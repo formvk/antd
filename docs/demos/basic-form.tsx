@@ -1,15 +1,8 @@
-import { Form, Reset, Submit, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { Reset, Submit, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   username?: string
@@ -45,32 +38,29 @@ const Demo = () => {
   const [submitted, setSubmitted] = useState('')
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 16 }}>
-        <Form form={form}>
-          <SchemaField schema={schema} />
-          <div style={{ display: 'flex', gap: 8 }}>
-            <Submit onSubmit={values => setSubmitted(JSON.stringify(values, null, 2))}>提交</Submit>
-            <Reset>重置</Reset>
-          </div>
-        </Form>
-        {submitted && (
-          <pre
-            style={{
-              margin: 0,
-              padding: 12,
-              borderRadius: 8,
-              background: 'var(--vp-c-bg-soft, #f6f8fa)',
-              fontSize: 13,
-              overflow: 'auto',
-            }}
-          >
-            {submitted}
-          </pre>
-        )}
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 16 }}>
+      <SchemaForm schema={schema} form={form}>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Submit onSubmit={values => setSubmitted(JSON.stringify(values, null, 2))}>提交</Submit>
+          <Reset>重置</Reset>
+        </div>
+      </SchemaForm>
+      {submitted && (
+        <pre
+          style={{
+            margin: 0,
+            padding: 12,
+            borderRadius: 8,
+            background: 'var(--vp-c-bg-soft, #f6f8fa)',
+            fontSize: 13,
+            overflow: 'auto',
+          }}
+        >
+          {submitted}
+        </pre>
+      )}
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

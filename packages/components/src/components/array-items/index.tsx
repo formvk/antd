@@ -9,6 +9,7 @@ import type { HTMLAttributes } from 'react'
 import type { ArrayItemSchemaMode } from '../../shared'
 import { getArrayItemSchema, isComponentOf, SortableContainer, SortableElement, usePrefixCls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
+import type { IArrayBaseProps } from '../array-base'
 import { useStyle } from './style'
 
 const SortableItem = SortableElement(props => {
@@ -46,7 +47,7 @@ const useAddition = () => {
   }, null)
 }
 
-export interface IArrayItemsProps extends HTMLAttributes<HTMLDivElement> {
+export interface IArrayItemsProps extends Omit<HTMLAttributes<HTMLDivElement>, keyof IArrayBaseProps>, IArrayBaseProps {
   /**
    * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
    * @default 'first'
@@ -54,45 +55,47 @@ export interface IArrayItemsProps extends HTMLAttributes<HTMLDivElement> {
   itemSchemaMode?: ArrayItemSchemaMode
 }
 
-const InternalArrayItems: ReactFC<IArrayItemsProps> = observer(({ itemSchemaMode, ...props }) => {
-  const field = useField<ArrayField>()
-  const prefixCls = usePrefixCls('formvk-array-items')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  const schema = useFieldSchema()
-  const addition = useAddition()
-  if (!field) return null
-  if (!schema) throw new Error('can not found schema object')
-  const dataSource = Array.isArray(field.value) ? field.value : []
-  return wrapSSR(
-    <ArrayBase>
-      <div {...props} onChange={() => {}} className={cls(prefixCls, hashId, props.className)}>
-        <SortableList
-          list={dataSource.slice()}
-          className={`${prefixCls}-sort-helper`}
-          onSortEnd={event => {
-            const { oldIndex, newIndex } = event
-            field.move(oldIndex, newIndex)
-          }}
-        >
-          {dataSource?.map((_, index) => {
-            const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
-            return (
-              // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
-              <ArrayBaseItem key={field.getRecordKey(index)} index={index} record={() => field.value?.[index]}>
-                <SortableItem lockAxis="y" index={index}>
-                  <div className={`${prefixCls}-item-inner`}>
-                    {items ? <RecursionField schema={items} name={index} /> : null}
-                  </div>
-                </SortableItem>
-              </ArrayBaseItem>
-            )
-          })}
-        </SortableList>
-        {addition}
-      </div>
-    </ArrayBase>
-  )
-})
+const InternalArrayItems: ReactFC<IArrayItemsProps> = observer(
+  ({ itemSchemaMode, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...props }) => {
+    const field = useField<ArrayField>()
+    const prefixCls = usePrefixCls('formvk-array-items')
+    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const schema = useFieldSchema()
+    const addition = useAddition()
+    if (!field) return null
+    if (!schema) throw new Error('can not found schema object')
+    const dataSource = Array.isArray(field.value) ? field.value : []
+    return wrapSSR(
+      <ArrayBase onAdd={onAdd} onCopy={onCopy} onRemove={onRemove} onMoveUp={onMoveUp} onMoveDown={onMoveDown}>
+        <div {...props} onChange={() => {}} className={cls(prefixCls, hashId, props.className)}>
+          <SortableList
+            list={dataSource.slice()}
+            className={`${prefixCls}-sort-helper`}
+            onSortEnd={event => {
+              const { oldIndex, newIndex } = event
+              field.move(oldIndex, newIndex)
+            }}
+          >
+            {dataSource?.map((_, index) => {
+              const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
+              return (
+                // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
+                <ArrayBaseItem key={field.getRecordKey(index)} index={index} record={() => field.value?.[index]}>
+                  <SortableItem lockAxis="y" index={index}>
+                    <div className={`${prefixCls}-item-inner`}>
+                      {items ? <RecursionField schema={items} name={index} /> : null}
+                    </div>
+                  </SortableItem>
+                </ArrayBaseItem>
+              )
+            })}
+          </SortableList>
+          {addition}
+        </div>
+      </ArrayBase>
+    )
+  }
+)
 
 export const ArrayItemsItem: ReactFC<
   HTMLAttributes<HTMLDivElement> & {

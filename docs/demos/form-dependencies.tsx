@@ -1,15 +1,8 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   password?: string
@@ -41,17 +34,13 @@ const Demo = () => {
   const [form] = useState(() => createForm<FormValues>())
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <div style={{ color: 'var(--vp-c-text-2, #666)' }}>
-          先修改确认密码，再修改密码，观察确认密码的校验反馈随依赖字段更新。
-        </div>
-        <Form form={form} layout="vertical">
-          <SchemaField schema={schema} />
-        </Form>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <div style={{ color: 'var(--vp-c-text-2, #666)' }}>
+        先修改确认密码，再修改密码，观察确认密码的校验反馈随依赖字段更新。
       </div>
-    </OptionsProvider>
+      <SchemaForm schema={schema} form={form} layout="vertical" />
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

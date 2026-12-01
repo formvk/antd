@@ -1,21 +1,14 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createExpression, createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createExpression, createForm, createSchema } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
+import { f } from '@/form-components'
 
 type FeedbackLayout = 'loose' | 'terse' | 'popover' | 'none'
 
 // feedbackIcon 接受任意 ReactNode，这里用文本模拟图标
 const CheckIcon = () => <span style={{ color: 'var(--vp-c-green-1, #52c41a)' }}>✓</span>
 const CloseIcon = () => <span style={{ color: 'var(--vp-c-red-1, #ff4d4f)' }}>✕</span>
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
 
 // 通过表达式把下拉框的值绑定到各字段的 feedbackLayout
 const valuesExp = createExpression<{ feedbackLayout: FeedbackLayout }>('$values')
@@ -97,13 +90,7 @@ const schema = createSchema<FormValues>({
 const Demo = () => {
   const [form] = useState(() => createForm<FormValues>({ values: { feedbackLayout: 'loose' } }))
 
-  return (
-    <OptionsProvider>
-      <Form form={form}>
-        <SchemaField schema={schema} />
-      </Form>
-    </OptionsProvider>
-  )
+  return <SchemaForm schema={schema} form={form} />
 }
 
-export default withDemoTheme(Demo)
+export default Demo

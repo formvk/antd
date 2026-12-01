@@ -1,16 +1,9 @@
-import { Form, Reset, Submit, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { Reset, Submit, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { Space } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   username?: string
@@ -65,16 +58,13 @@ const Demo = () => {
   )
 
   return (
-    <OptionsProvider>
-      <Form form={form} labelCol={6} wrapperCol={14}>
-        <SchemaField schema={schema} />
-        <Space>
-          <Submit>提交</Submit>
-          <Reset>重置</Reset>
-        </Space>
-      </Form>
-    </OptionsProvider>
+    <SchemaForm schema={schema} form={form} labelCol={6} wrapperCol={14}>
+      <Space>
+        <Submit>提交</Submit>
+        <Reset>重置</Reset>
+      </Space>
+    </SchemaForm>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

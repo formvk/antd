@@ -1,17 +1,10 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { Checkbox } from 'antd'
 import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   username?: string
@@ -64,25 +57,21 @@ const Demo = () => {
   const [disabled, setDisabled] = useState(true)
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Checkbox
-          checked={disabled}
-          onChange={event => {
-            const next = event.target.checked
-            setDisabled(next)
-            // 表单级交互模式切换，等价于 antd Form 的 disabled
-            form.setPattern(next ? 'disabled' : 'editable')
-          }}
-        >
-          表单禁用
-        </Checkbox>
-        <Form form={form} layout="vertical">
-          <SchemaField schema={schema} />
-        </Form>
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <Checkbox
+        checked={disabled}
+        onChange={event => {
+          const next = event.target.checked
+          setDisabled(next)
+          // 表单级交互模式切换，等价于 antd Form 的 disabled
+          form.setPattern(next ? 'disabled' : 'editable')
+        }}
+      >
+        表单禁用
+      </Checkbox>
+      <SchemaForm schema={schema} form={form} layout="vertical" />
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

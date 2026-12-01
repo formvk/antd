@@ -1,16 +1,9 @@
-import { Form, arrayComponents, createFormStep, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
+import { createFormStep, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema, observer } from '@formvk/react'
 import { Button } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 const LAST_STEP = 2
 
@@ -58,28 +51,25 @@ const Demo = observer(() => {
   const [result, setResult] = useState('')
 
   return (
-    <OptionsProvider>
-      <Form form={form} layout="vertical">
-        <SchemaField schema={schema} />
-        <div style={{ display: 'flex', gap: 8 }}>
-          {/* next/back 会校验当前步骤，并自动切换 display */}
-          <Button disabled={formStep.current === 0} onClick={() => formStep.back()}>
-            上一步
+    <SchemaForm schema={schema} form={form} layout="vertical">
+      <div style={{ display: 'flex', gap: 8 }}>
+        {/* next/back 会校验当前步骤，并自动切换 display */}
+        <Button disabled={formStep.current === 0} onClick={() => formStep.back()}>
+          上一步
+        </Button>
+        {formStep.current < LAST_STEP ? (
+          <Button type="primary" onClick={() => formStep.next()}>
+            下一步
           </Button>
-          {formStep.current < LAST_STEP ? (
-            <Button type="primary" onClick={() => formStep.next()}>
-              下一步
-            </Button>
-          ) : (
-            <Button type="primary" onClick={() => formStep.submit(values => setResult(JSON.stringify(values)))}>
-              提交
-            </Button>
-          )}
-        </div>
-        {result && <div style={{ marginTop: 12, color: 'var(--vp-c-green-1, #389e0d)' }}>提交成功：{result}</div>}
-      </Form>
-    </OptionsProvider>
+        ) : (
+          <Button type="primary" onClick={() => formStep.submit(values => setResult(JSON.stringify(values)))}>
+            提交
+          </Button>
+        )}
+      </div>
+      {result && <div style={{ marginTop: 12, color: 'var(--vp-c-green-1, #389e0d)' }}>提交成功：{result}</div>}
+    </SchemaForm>
   )
 })
 
-export default withDemoTheme(Demo)
+export default Demo

@@ -1,15 +1,8 @@
-import { Form, Submit, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { Submit, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   username?: string
@@ -33,31 +26,29 @@ const Demo = () => {
   const [result, setResult] = useState('')
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Form
-          form={form}
-          layout="vertical"
-          onAutoSubmit={values => setResult(`提交成功：${JSON.stringify(values)}`)}
-          onAutoSubmitFailed={feedbacks =>
-            setResult(`提交失败：${feedbacks.map(item => item.messages?.join('')).join('；')}`)
-          }
+    <div style={{ display: 'grid', gap: 12 }}>
+      <SchemaForm
+        schema={schema}
+        form={form}
+        layout="vertical"
+        onAutoSubmit={values => setResult(`提交成功：${JSON.stringify(values)}`)}
+        onAutoSubmitFailed={feedbacks =>
+          setResult(`提交失败：${feedbacks.map(item => item.messages?.join('')).join('；')}`)
+        }
+      >
+        <Submit>提交</Submit>
+      </SchemaForm>
+      {result && (
+        <div
+          style={{
+            color: result.startsWith('提交成功') ? 'var(--vp-c-green-1, #389e0d)' : 'var(--vp-c-red-1, #cf1322)',
+          }}
         >
-          <SchemaField schema={schema} />
-          <Submit>提交</Submit>
-        </Form>
-        {result && (
-          <div
-            style={{
-              color: result.startsWith('提交成功') ? 'var(--vp-c-green-1, #389e0d)' : 'var(--vp-c-red-1, #cf1322)',
-            }}
-          >
-            {result}
-          </div>
-        )}
-      </div>
-    </OptionsProvider>
+          {result}
+        </div>
+      )}
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

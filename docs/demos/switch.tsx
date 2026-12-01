@@ -1,15 +1,8 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   basic?: boolean
@@ -29,13 +22,7 @@ const schema = createSchema<FormValues>({
 const Demo = () => {
   const [form] = useState(() => createForm<FormValues>({ values: { basic: true, text: true, disabled: false } }))
 
-  return (
-    <OptionsProvider>
-      <Form form={form} layout="vertical">
-        <SchemaField schema={schema} />
-      </Form>
-    </OptionsProvider>
-  )
+  return <SchemaForm schema={schema} form={form} layout="vertical" />
 }
 
-export default withDemoTheme(Demo)
+export default Demo

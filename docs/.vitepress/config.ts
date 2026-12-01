@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import type { Plugin } from 'vite'
 import { defineConfig } from 'vitepress'
 import { vitepressDemoPlugin } from 'vitepress-demo-plugin/markdown'
 import llmstxt from 'vitepress-plugin-llms'
@@ -59,7 +60,44 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      '@': '/src',
+    },
+  },
 })
+`
+
+const reactSandboxTsConfig = JSON.stringify(
+  {
+    compilerOptions: {
+      target: 'ESNext',
+      module: 'ESNext',
+      moduleResolution: 'bundler',
+      jsx: 'react-jsx',
+      strict: true,
+      skipLibCheck: true,
+      noEmit: true,
+      baseUrl: '.',
+      paths: { '@/*': ['src/*'] },
+    },
+    include: ['src'],
+  },
+  null,
+  2
+)
+
+// 沙箱入口统一注入 DemoTheme，与文档站点的自动包裹保持一致
+const reactSandboxMain = `import { createRoot } from 'react-dom/client'
+import App from './App'
+import { DemoTheme } from './DemoTheme'
+
+const root = createRoot(document.querySelector('#app'))
+root.render(
+  <DemoTheme>
+    <App />
+  </DemoTheme>
+)
 `
 
 const reactSandboxFiles = {
@@ -72,8 +110,30 @@ const reactSandboxFiles = {
     vite: true,
   }),
   'vite.config.js': reactViteConfig,
-  'DemoTheme.tsx': readFileSync(path.join(rootDir, 'docs/demos/DemoTheme.tsx'), 'utf8'),
+  'tsconfig.json': reactSandboxTsConfig,
+  'src/main.tsx': reactSandboxMain,
+  'src/form-components/index.tsx': readFileSync(path.join(rootDir, 'docs/form-components/index.tsx'), 'utf8'),
+  'src/DemoTheme.tsx': readFileSync(path.join(rootDir, 'docs/demos/DemoTheme.tsx'), 'utf8'),
 }
+
+// vitepress-demo-plugin 不支持自定义渲染容器，构建期统一给 demo 默认导出包上主题与 Provider
+const demoAutoWrapPlugin = (): Plugin => ({
+  name: 'demo-auto-wrap',
+  enforce: 'pre',
+  transform(code, id) {
+    if (id.includes('?')) return
+    if (!/[\\/]docs[\\/]demos[\\/][^\\/]+\.tsx$/.test(id) || id.endsWith('DemoTheme.tsx')) return
+    const match = code.match(/export default ([A-Za-z_$][\w$]*)/)
+    if (!match) return
+    return {
+      code: `import { withDemoTheme as __demoWithTheme } from './DemoTheme'\n${code.replace(
+        match[0],
+        `export default __demoWithTheme(${match[1]})`
+      )}`,
+      map: null,
+    }
+  },
+})
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -100,10 +160,11 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [llmstxt()],
+    plugins: [demoAutoWrapPlugin(), llmstxt()],
     resolve: {
       alias: {
         '@formvk/antd': path.resolve(rootDir, 'packages/components/src/index.ts'),
+        '@': path.resolve(rootDir, 'docs'),
       },
       dedupe: ['react', 'react-dom'],
     },

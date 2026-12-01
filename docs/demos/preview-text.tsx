@@ -1,16 +1,9 @@
-import { Form, Placeholder, Text, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
+import { Placeholder, Text, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema, observer } from '@formvk/react'
 import { Switch } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   name?: string
@@ -36,29 +29,25 @@ const Demo = observer(() => {
   )
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Form form={form} layout="vertical" previewTextPlaceholder="—">
-          <SchemaField schema={schema} />
-        </Form>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Switch
-            checked={form.readPretty}
-            onChange={checked => {
-              form.readPretty = checked
-            }}
-          />
-          切换阅读态（空值展示 previewTextPlaceholder）
-        </label>
-        <div>
-          占位符上下文：
-          <Placeholder value="N/A">
-            <Text value={undefined} />
-          </Placeholder>
-        </div>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <SchemaForm schema={schema} form={form} layout="vertical" previewTextPlaceholder="—" />
+      <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <Switch
+          checked={form.readPretty}
+          onChange={checked => {
+            form.readPretty = checked
+          }}
+        />
+        切换阅读态（空值展示 previewTextPlaceholder）
+      </label>
+      <div>
+        占位符上下文：
+        <Placeholder value="N/A">
+          <Text value={undefined} />
+        </Placeholder>
       </div>
-    </OptionsProvider>
+    </div>
   )
 })
 
-export default withDemoTheme(Demo)
+export default Demo

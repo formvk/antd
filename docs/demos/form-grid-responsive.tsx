@@ -1,16 +1,9 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { Slider } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   name?: string
@@ -46,18 +39,14 @@ const Demo = () => {
   const [width, setWidth] = useState(620)
 
   return (
-    <OptionsProvider>
-      <div style={{ width, maxWidth: '100%' }}>
-        <label style={{ display: 'block', marginBottom: 12 }}>
-          容器宽度：{width}px
-          <Slider min={240} max={900} value={width} onChange={setWidth} />
-        </label>
-        <Form form={form} layout="vertical">
-          <SchemaField schema={schema} />
-        </Form>
-      </div>
-    </OptionsProvider>
+    <div style={{ width, maxWidth: '100%' }}>
+      <label style={{ display: 'block', marginBottom: 12 }}>
+        容器宽度：{width}px
+        <Slider min={240} max={900} value={width} onChange={setWidth} />
+      </label>
+      <SchemaForm schema={schema} form={form} layout="vertical" />
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

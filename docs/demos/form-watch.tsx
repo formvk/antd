@@ -1,15 +1,8 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema, observer } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   name?: string
@@ -27,27 +20,23 @@ const Demo = observer(() => {
   const name = form.getValuesIn('name') as string | undefined
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Form form={form} layout="vertical">
-          <SchemaField schema={schema} />
-        </Form>
-        <pre
-          style={{
-            margin: 0,
-            padding: 12,
-            borderRadius: 6,
-            background: 'var(--vp-c-bg-soft, #f5f5f5)',
-            fontSize: 12,
-          }}
-        >
-          {`Name Value: ${name ?? ''}`}
-          {'\n'}
-          {`Custom Value: name: ${name ?? ''}`}
-        </pre>
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <SchemaForm schema={schema} form={form} layout="vertical" />
+      <pre
+        style={{
+          margin: 0,
+          padding: 12,
+          borderRadius: 6,
+          background: 'var(--vp-c-bg-soft, #f5f5f5)',
+          fontSize: 12,
+        }}
+      >
+        {`Name Value: ${name ?? ''}`}
+        {'\n'}
+        {`Custom Value: name: ${name ?? ''}`}
+      </pre>
+    </div>
   )
 })
 
-export default withDemoTheme(Demo)
+export default Demo

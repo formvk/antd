@@ -125,6 +125,8 @@ reaction 函数通过字段实例操作；表达式字符串与对象式 reactio
 | `$props` | 当前字段的 `setComponentProps` |
 | `$effect` / `$memo` / `$observable` | 高级响应式能力，分别等同 `autorun`、立即求值、转 observable |
 
+自定义 scope 通过 `createSchemaOptions` 的 `scope`（应用级）或 `SchemaForm` / `SchemaField` 的 `scope`（表单级）注入；变量建议以 `$` 开头，并避开上表中的内置变量。合并优先级与示例见 [Schema 参考 · 通过 scope 注入方法](/guide/schema#表达式与作用域)。
+
 完整的 Schema 字段与作用域清单见 [Schema 参考](/guide/schema)。
 
 ## 注意事项

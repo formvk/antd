@@ -1,10 +1,10 @@
-import { CrudTable, arrayComponents, fieldComponents, renders, voidComponents } from '@formvk/antd'
+import { CrudTable, renders } from '@formvk/antd'
 import { TableModel } from '@formvk/models'
-import { createSchema, createSchemaOptions } from '@formvk/react'
+import { createSchema } from '@formvk/react'
 import { Button, Popconfirm, Space } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
+import { f } from '@/form-components'
 
 interface IUser {
   id: number
@@ -17,13 +17,6 @@ let users: IUser[] = [
   { id: 1, username: 'alice', email: 'alice@example.com' },
   { id: 2, username: 'bob', email: 'bob@example.com' },
 ]
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
 
 interface SearchFormValues {
   username?: string
@@ -78,45 +71,43 @@ const Demo = () => {
   )
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Button type="primary" style={{ justifySelf: 'start' }} onClick={() => table.addPopup.open()}>
-          新增
-        </Button>
-        <CrudTable
-          table={table}
-          rowKey="id"
-          search={searchSchema}
-          add={formSchema}
-          edit={formSchema}
-          popupProps={{ type: 'modal', width: 480 }}
-          addProps={{ title: '新增用户' }}
-          editProps={{ title: '编辑用户' }}
-          columns={[
-            { title: '序号', width: 70, render: renders.serial() },
-            { title: '用户名', dataIndex: 'username', render: renders.text() },
-            { title: '邮箱', dataIndex: 'email', render: renders.text({ ellipsis: true }) },
-            {
-              title: '操作',
-              key: 'actions',
-              render: (_: unknown, record: IUser) => (
-                <Space>
-                  <Button type="link" onClick={() => table.editPopup.open(record)}>
-                    编辑
+    <div style={{ display: 'grid', gap: 12 }}>
+      <Button type="primary" style={{ justifySelf: 'start' }} onClick={() => table.addPopup.open()}>
+        新增
+      </Button>
+      <CrudTable
+        table={table}
+        rowKey="id"
+        search={searchSchema}
+        add={formSchema}
+        edit={formSchema}
+        popupProps={{ type: 'modal', width: 480 }}
+        addProps={{ title: '新增用户' }}
+        editProps={{ title: '编辑用户' }}
+        columns={[
+          { title: '序号', width: 70, render: renders.serial() },
+          { title: '用户名', dataIndex: 'username', render: renders.text() },
+          { title: '邮箱', dataIndex: 'email', render: renders.text({ ellipsis: true }) },
+          {
+            title: '操作',
+            key: 'actions',
+            render: (_: unknown, record: IUser) => (
+              <Space>
+                <Button type="link" onClick={() => table.editPopup.open(record)}>
+                  编辑
+                </Button>
+                <Popconfirm title={`确认删除「${record.username}」？`} onConfirm={() => table.onRemove(record)}>
+                  <Button type="link" danger>
+                    删除
                   </Button>
-                  <Popconfirm title={`确认删除「${record.username}」？`} onConfirm={() => table.onRemove(record)}>
-                    <Button type="link" danger>
-                      删除
-                    </Button>
-                  </Popconfirm>
-                </Space>
-              ),
-            },
-          ]}
-        />
-      </div>
-    </OptionsProvider>
+                </Popconfirm>
+              </Space>
+            ),
+          },
+        ]}
+      />
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

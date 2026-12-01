@@ -1,8 +1,8 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
+import { f } from '@/form-components'
 
 // 自定义 tooltipIcon，任意 ReactNode 均可
 const QuestionCircleFilled = () => (
@@ -22,13 +22,6 @@ const QuestionCircleFilled = () => (
     ?
   </span>
 )
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
 
 interface FormValues {
   vertical?: string
@@ -89,13 +82,7 @@ const schema = createSchema<FormValues>({
 const Demo = () => {
   const [form] = useState(() => createForm<FormValues>())
 
-  return (
-    <OptionsProvider>
-      <Form form={form} className="form-item-advanced" style={{ padding: 8 }}>
-        <SchemaField schema={schema} />
-      </Form>
-    </OptionsProvider>
-  )
+  return <SchemaForm schema={schema} form={form} className="form-item-advanced" style={{ padding: 8 }} />
 }
 
-export default withDemoTheme(Demo)
+export default Demo

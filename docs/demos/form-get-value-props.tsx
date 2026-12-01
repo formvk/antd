@@ -1,10 +1,10 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { connect, createForm, createSchema, createSchemaOptions, mapProps, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { connect, createForm, createSchema, mapProps } from '@formvk/react'
 import { DatePicker } from 'antd'
 import dayjs from 'dayjs'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
+import { f } from '@/form-components'
 
 // 表单里存时间戳，控件需要 Dayjs：相当于 antd 的 getValueProps + normalize
 const TimestampDatePicker = connect(
@@ -18,19 +18,13 @@ const TimestampDatePicker = connect(
   }))
 )
 
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: { ...fieldComponents, TimestampDatePicker },
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
-
 interface FormValues {
   date?: number
 }
 
 const schema = createSchema<FormValues>({
-  date: f.TimestampDatePicker({ title: '日期（时间戳）', required: true }),
+  // 自定义控件直接以组件引用方式接入，无需额外注册
+  date: f.Field({ title: '日期（时间戳）', required: true, component: TimestampDatePicker }),
 })
 
 const Demo = () => {
@@ -42,27 +36,28 @@ const Demo = () => {
   const [result, setResult] = useState('')
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Form form={form} layout="vertical" onAutoSubmit={values => setResult(JSON.stringify(values))}>
-          <SchemaField schema={schema} />
-        </Form>
-        {result ? (
-          <pre
-            style={{
-              margin: 0,
-              padding: 12,
-              borderRadius: 6,
-              background: 'var(--vp-c-bg-soft, #f5f5f5)',
-              fontSize: 12,
-            }}
-          >
-            {result}
-          </pre>
-        ) : null}
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <SchemaForm
+        schema={schema}
+        form={form}
+        layout="vertical"
+        onAutoSubmit={values => setResult(JSON.stringify(values))}
+      />
+      {result ? (
+        <pre
+          style={{
+            margin: 0,
+            padding: 12,
+            borderRadius: 6,
+            background: 'var(--vp-c-bg-soft, #f5f5f5)',
+            fontSize: 12,
+          }}
+        >
+          {result}
+        </pre>
+      ) : null}
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

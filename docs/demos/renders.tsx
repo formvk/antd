@@ -1,10 +1,10 @@
-import { CrudTable, arrayComponents, fieldComponents, renders, voidComponents } from '@formvk/antd'
+import { CrudTable, renders } from '@formvk/antd'
 import { TableModel } from '@formvk/models'
-import { createSchema, createSchemaOptions } from '@formvk/react'
+import { createSchema } from '@formvk/react'
 import { Button, Popconfirm, Space } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
+import { f } from '@/form-components'
 
 interface ITask {
   id: number
@@ -15,13 +15,6 @@ interface ITask {
   homepage: string
   createdAt: number
 }
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
 
 interface FormValues {
   name?: string
@@ -93,45 +86,43 @@ const Demo = () => {
   )
 
   return (
-    <OptionsProvider>
-      <CrudTable
-        table={table}
-        rowKey="id"
-        edit={editSchema}
-        editProps={{ title: '编辑任务' }}
-        popupProps={{ type: 'modal', width: 480 }}
-        columns={[
-          { title: '序号', width: 70, render: renders.serial() },
-          { title: '任务名称', dataIndex: 'name', render: renders.text({ ellipsis: true }) },
-          { title: '状态', dataIndex: 'status', render: renders.option(statusOptions) },
-          { title: '优先级', dataIndex: 'level', render: renders.tag(levelOptions) },
-          {
-            title: '封面',
-            dataIndex: 'avatar',
-            render: renders.image({ size: 32, style: { borderRadius: 4 } }),
-          },
-          { title: '链接', dataIndex: 'homepage', render: renders.link() },
-          { title: '创建时间', dataIndex: 'createdAt', render: renders.time() },
-          {
-            title: '操作',
-            key: 'actions',
-            render: (_: unknown, record: ITask) => (
-              <Space>
-                <Button type="link" onClick={() => table.editPopup.open(record)}>
-                  编辑
+    <CrudTable
+      table={table}
+      rowKey="id"
+      edit={editSchema}
+      editProps={{ title: '编辑任务' }}
+      popupProps={{ type: 'modal', width: 480 }}
+      columns={[
+        { title: '序号', width: 70, render: renders.serial() },
+        { title: '任务名称', dataIndex: 'name', render: renders.text({ ellipsis: true }) },
+        { title: '状态', dataIndex: 'status', render: renders.option(statusOptions) },
+        { title: '优先级', dataIndex: 'level', render: renders.tag(levelOptions) },
+        {
+          title: '封面',
+          dataIndex: 'avatar',
+          render: renders.image({ size: 32, style: { borderRadius: 4 } }),
+        },
+        { title: '链接', dataIndex: 'homepage', render: renders.link() },
+        { title: '创建时间', dataIndex: 'createdAt', render: renders.time() },
+        {
+          title: '操作',
+          key: 'actions',
+          render: (_: unknown, record: ITask) => (
+            <Space>
+              <Button type="link" onClick={() => table.editPopup.open(record)}>
+                编辑
+              </Button>
+              <Popconfirm title={`确认删除「${record.name}」？`} onConfirm={() => table.onRemove(record)}>
+                <Button type="link" danger>
+                  删除
                 </Button>
-                <Popconfirm title={`确认删除「${record.name}」？`} onConfirm={() => table.onRemove(record)}>
-                  <Button type="link" danger>
-                    删除
-                  </Button>
-                </Popconfirm>
-              </Space>
-            ),
-          },
-        ]}
-      />
-    </OptionsProvider>
+              </Popconfirm>
+            </Space>
+          ),
+        },
+      ]}
+    />
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

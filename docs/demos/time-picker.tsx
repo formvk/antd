@@ -1,16 +1,9 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   basic?: Dayjs | string
@@ -40,20 +33,14 @@ const Demo = () => {
   )
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 16 }}>
-        <Form form={form} layout="vertical">
-          <SchemaField schema={schema} />
-        </Form>
-        <div>
-          <div style={{ marginBottom: 12, fontWeight: 600 }}>阅读态（readPretty）</div>
-          <Form form={readPrettyForm} layout="vertical" previewTextPlaceholder="—">
-            <SchemaField schema={schema} />
-          </Form>
-        </div>
+    <div style={{ display: 'grid', gap: 16 }}>
+      <SchemaForm schema={schema} form={form} layout="vertical" />
+      <div>
+        <div style={{ marginBottom: 12, fontWeight: 600 }}>阅读态（readPretty）</div>
+        <SchemaForm schema={schema} form={readPrettyForm} layout="vertical" previewTextPlaceholder="—" />
       </div>
-    </OptionsProvider>
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

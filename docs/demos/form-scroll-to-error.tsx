@@ -1,17 +1,9 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { isField } from '@formvk/core'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { Button } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 const fieldIds: Record<string, string> = {
   username: 'scroll-to-username',
@@ -54,38 +46,20 @@ const scrollTo = (id: string) => {
 const Demo = () => {
   const [form] = useState(() => createForm<FormValues>())
 
-  const scrollToFirstError = () => {
-    let first = ''
-    form.query('*').forEach(field => {
-      if (!first && isField(field) && field.selfErrors.length) {
-        first = field.address.toString()
-      }
-    })
-    if (first && fieldIds[first]) scrollTo(fieldIds[first])
-  }
-
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Button style={{ justifySelf: 'start' }} onClick={() => scrollTo(fieldIds.bio)}>
-          滚动到个人简介
-        </Button>
-        <div style={{ maxHeight: 320, overflow: 'auto', paddingRight: 8 }}>
-          <Form
-            form={form}
-            labelCol={6}
-            wrapperCol={14}
-            onAutoSubmitFailed={() => requestAnimationFrame(scrollToFirstError)}
-          >
-            <SchemaField schema={schema} />
-            <Button type="primary" htmlType="submit">
-              提交
-            </Button>
-          </Form>
-        </div>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <Button style={{ justifySelf: 'start' }} onClick={() => scrollTo(fieldIds.bio)}>
+        滚动到个人简介
+      </Button>
+      <div style={{ maxHeight: 320, overflow: 'auto', paddingRight: 8 }}>
+        <SchemaForm schema={schema} form={form} labelCol={6} wrapperCol={14} scrollToFirstError={{ focus: true }}>
+          <Button type="primary" htmlType="submit">
+            提交
+          </Button>
+        </SchemaForm>
       </div>
-    </OptionsProvider>
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

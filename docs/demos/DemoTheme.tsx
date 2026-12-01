@@ -2,6 +2,8 @@ import { ConfigProvider, theme } from 'antd'
 import { useEffect, useState } from 'react'
 import type { ComponentType, FC, ReactNode } from 'react'
 
+import { OptionsProvider } from '@/form-components'
+
 const useIsDark = () => {
   const [isDark, setIsDark] = useState(
     () => typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
@@ -32,7 +34,7 @@ export const DemoTheme: FC<{ children?: ReactNode }> = ({ children }) => {
         token: { fontFamily: 'inherit' },
       }}
     >
-      {children}
+      <OptionsProvider>{children}</OptionsProvider>
     </ConfigProvider>
   )
 }

@@ -1,16 +1,9 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 const cascaderOptions = [
   {
@@ -85,23 +78,17 @@ const Demo = () => {
   const [statusForm] = useState(() => createForm<StatusFormValues>())
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 16 }}>
-        <div>
-          <div style={{ marginBottom: 12, fontWeight: 600 }}>控件覆盖</div>
-          <Form form={form} inset feedbackLayout="terse">
-            <SchemaField schema={schema} />
-          </Form>
-        </div>
-        <div>
-          <div style={{ marginBottom: 12, fontWeight: 600 }}>反馈状态</div>
-          <Form form={statusForm} inset feedbackLayout="terse">
-            <SchemaField schema={statusSchema} />
-          </Form>
-        </div>
+    <div style={{ display: 'grid', gap: 16 }}>
+      <div>
+        <div style={{ marginBottom: 12, fontWeight: 600 }}>控件覆盖</div>
+        <SchemaForm schema={schema} form={form} inset feedbackLayout="terse" />
       </div>
-    </OptionsProvider>
+      <div>
+        <div style={{ marginBottom: 12, fontWeight: 600 }}>反馈状态</div>
+        <SchemaForm schema={statusSchema} form={statusForm} inset feedbackLayout="terse" />
+      </div>
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

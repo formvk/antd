@@ -1,16 +1,9 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { Button, Space } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   username?: string
@@ -29,60 +22,56 @@ const Demo = () => {
   const [output, setOutput] = useState('')
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Form form={form} layout="vertical">
-          <SchemaField schema={schema} />
-        </Form>
-        <Space wrap>
-          <Button onClick={() => form.setValues({ username: 'Alice', age: 28, city: '杭州' })}>setValues</Button>
-          <Button onClick={() => setOutput(JSON.stringify(form.values, null, 2))}>读取 values</Button>
-          <Button onClick={() => form.setValuesIn('city', '上海')}>setValuesIn</Button>
-          <Button
-            onClick={() =>
-              form.setFieldState('username', state => {
-                state.title = '账号'
-              })
-            }
-          >
-            setFieldState
-          </Button>
-          <Button
-            onClick={() => {
-              form
-                .validate()
-                .then(() => setOutput('校验通过'))
-                .catch(() => setOutput('校验失败，错误已写入对应字段'))
-            }}
-          >
-            validate
-          </Button>
-          <Button
-            onClick={() => {
-              form.reset()
-              setOutput('已重置为初始值')
-            }}
-          >
-            reset
-          </Button>
-        </Space>
-        {output ? (
-          <pre
-            style={{
-              margin: 0,
-              padding: 12,
-              borderRadius: 6,
-              background: 'var(--vp-c-bg-soft, #f5f5f5)',
-              fontSize: 12,
-              whiteSpace: 'pre-wrap',
-            }}
-          >
-            {output}
-          </pre>
-        ) : null}
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <SchemaForm schema={schema} form={form} layout="vertical" />
+      <Space wrap>
+        <Button onClick={() => form.setValues({ username: 'Alice', age: 28, city: '杭州' })}>setValues</Button>
+        <Button onClick={() => setOutput(JSON.stringify(form.values, null, 2))}>读取 values</Button>
+        <Button onClick={() => form.setValuesIn('city', '上海')}>setValuesIn</Button>
+        <Button
+          onClick={() =>
+            form.setFieldState('username', state => {
+              state.title = '账号'
+            })
+          }
+        >
+          setFieldState
+        </Button>
+        <Button
+          onClick={() => {
+            form
+              .validate()
+              .then(() => setOutput('校验通过'))
+              .catch(() => setOutput('校验失败，错误已写入对应字段'))
+          }}
+        >
+          validate
+        </Button>
+        <Button
+          onClick={() => {
+            form.reset()
+            setOutput('已重置为初始值')
+          }}
+        >
+          reset
+        </Button>
+      </Space>
+      {output ? (
+        <pre
+          style={{
+            margin: 0,
+            padding: 12,
+            borderRadius: 6,
+            background: 'var(--vp-c-bg-soft, #f5f5f5)',
+            fontSize: 12,
+            whiteSpace: 'pre-wrap',
+          }}
+        >
+          {output}
+        </pre>
+      ) : null}
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

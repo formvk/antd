@@ -2,7 +2,7 @@
 
 // 表单与布局
 export { Form } from './form'
-export type { FormProps } from './form'
+export type { FormProps, ScrollToFirstErrorOptions } from './form'
 
 export { FormButtonGroup } from './form-button-group'
 

@@ -1,16 +1,9 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { Radio, Space } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   username?: string
@@ -52,33 +45,29 @@ const Demo = () => {
   const [mode, setMode] = useState<'editable' | 'disabled' | 'readPretty'>('editable')
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Space wrap>
-          <span>尺寸</span>
-          <Radio.Group
-            optionType="button"
-            value={size}
-            options={sizeOptions}
-            onChange={event => setSize(event.target.value)}
-          />
-          <span>交互模式</span>
-          <Radio.Group
-            optionType="button"
-            value={mode}
-            options={modeOptions}
-            onChange={event => {
-              setMode(event.target.value)
-              form.setPattern(event.target.value)
-            }}
-          />
-        </Space>
-        <Form form={form} layout="vertical" size={size}>
-          <SchemaField schema={schema} />
-        </Form>
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <Space wrap>
+        <span>尺寸</span>
+        <Radio.Group
+          optionType="button"
+          value={size}
+          options={sizeOptions}
+          onChange={event => setSize(event.target.value)}
+        />
+        <span>交互模式</span>
+        <Radio.Group
+          optionType="button"
+          value={mode}
+          options={modeOptions}
+          onChange={event => {
+            setMode(event.target.value)
+            form.setPattern(event.target.value)
+          }}
+        />
+      </Space>
+      <SchemaForm schema={schema} form={form} layout="vertical" size={size} />
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

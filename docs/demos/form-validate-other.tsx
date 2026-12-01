@@ -1,17 +1,10 @@
-import { Form, Reset, Submit, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { Reset, Submit, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { Space } from 'antd'
 import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   select?: string
@@ -86,25 +79,22 @@ const Demo = () => {
   const [result, setResult] = useState('')
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Form form={form} labelCol={6} wrapperCol={14}>
-          <SchemaField schema={schema} />
-          <Space>
-            <Submit
-              onSubmit={() => setResult('校验通过，提交成功')}
-              onSubmitFailed={() => setResult('存在未通过校验的字段')}
-            >
-              提交
-            </Submit>
-            <Reset>重置</Reset>
-          </Space>
-        </Form>
-        {/* 预留结果行高度，避免提交结果出现时撑高 demo */}
-        <div style={{ minHeight: 22 }}>{result}</div>
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <SchemaForm schema={schema} form={form} labelCol={6} wrapperCol={14}>
+        <Space>
+          <Submit
+            onSubmit={() => setResult('校验通过，提交成功')}
+            onSubmitFailed={() => setResult('存在未通过校验的字段')}
+          >
+            提交
+          </Submit>
+          <Reset>重置</Reset>
+        </Space>
+      </SchemaForm>
+      {/* 预留结果行高度，避免提交结果出现时撑高 demo */}
+      <div style={{ minHeight: 22 }}>{result}</div>
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

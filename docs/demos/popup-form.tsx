@@ -1,17 +1,10 @@
-import { PopupForm, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
+import { PopupForm, SchemaForm } from '@formvk/antd'
 import { PopupModel } from '@formvk/models'
-import { FormProvider, createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
+import { createForm, createSchema, observer } from '@formvk/react'
 import { Button, Space } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   username?: string
@@ -53,25 +46,21 @@ const Demo = observer(() => {
   const type = configForm.values.type
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <FormProvider form={configForm}>
-          <SchemaField schema={configSchema} />
-        </FormProvider>
-        <Space>
-          <Button type="primary" onClick={() => popup.open()}>
-            新增用户
-          </Button>
-        </Space>
-        {type === 'modal' ? (
-          <PopupForm type="modal" popup={popup} title="新增用户" schema={schema} />
-        ) : (
-          <PopupForm type="drawer" popup={popup} title="新增用户" schema={schema} />
-        )}
-        {result ? <div style={{ color: 'var(--vp-c-green-1, #389e0d)' }}>{result}</div> : null}
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <SchemaForm form={configForm} schema={configSchema} />
+      <Space>
+        <Button type="primary" onClick={() => popup.open()}>
+          新增用户
+        </Button>
+      </Space>
+      {type === 'modal' ? (
+        <PopupForm type="modal" popup={popup} title="新增用户" schema={schema} />
+      ) : (
+        <PopupForm type="drawer" popup={popup} title="新增用户" schema={schema} />
+      )}
+      {result ? <div style={{ color: 'var(--vp-c-green-1, #389e0d)' }}>{result}</div> : null}
+    </div>
   )
 })
 
-export default withDemoTheme(Demo)
+export default Demo

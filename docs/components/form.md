@@ -145,7 +145,7 @@ antd 的 `Form.useWatch` 对应「在 `observer` 组件中读取字段值」：�
 
 ### 滑动到错误字段
 
-`scrollToFirstError` 没有内置开关。提交失败时可以从 `onAutoSubmitFailed` 或 `form.validate()` 的反馈中定位第一个错误字段，再滚动到对应 DOM：
+`Form` 支持 `scrollToFirstError`，提交校验失败后会按错误提示找到第一个错误字段并滚动到可视区域。默认使用 `block: 'center'` + `behavior: 'smooth'`，也可以传入 `scrollIntoView` 配置覆盖，或用 `focus: true` 在滚动后聚焦控件：
 
 <demo react="../demos/form-scroll-to-error.tsx" title="滑动到错误字段" description="提交失败后滚动到第一个错误字段，也可以主动滚动到指定字段" />
 
@@ -251,7 +251,7 @@ antd 的 `Form.Provider` 与 `onFormFinish` 由「多个独立的 `createForm` �
 | `disabled`（表单级） | `form.setPattern('disabled')` |
 | `requiredMark` | `FormItem` 的 `asterisk`，仅支持显示 / 隐藏星号 |
 | `fields` / `onFieldsChange` | `onFormValuesChange` effect + 外部 state，见「表单数据存储于上层组件」 |
-| `scrollToFirstError` | 未内置；提交失败时从 `onAutoSubmitFailed` 的反馈中自行定位，见「滑动到错误字段」 |
+| `scrollToFirstError` | `Form` 内置，支持 `boolean` 或 `scrollIntoView` 配置（含 `focus`），提交失败后自动滚动到第一个错误字段 |
 | `validateMessages` | `createForm({ validateMessages })`，按规则 key 覆盖全局文案，支持字段标题与规则字段插值；`messageVariables` 等价于在规则上直接声明变量字段 |
 | `classNames` 语义化样式 | 未提供；使用 `FormItem` 的 `style` / `className` 或样式覆盖 |
 

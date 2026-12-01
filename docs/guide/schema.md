@@ -80,4 +80,66 @@ createSchema({ name: f.Field({ title: '姓名', component: Input }) })
 | `$props` | 设置当前字段组件属性的方法 |
 | `$effect` / `$memo` / `$observable` | 动态能力，分别等同 `autorun`、立即求值、转 observable |
 
+### 通过 scope 注入方法
+
+schema 应保持静态：不要为了捕获组件内的方法而把 schema 放进组件里动态创建。需要访问组件内的方法（数组回调、埋点、弹窗控制等）时，把方法放进 `scope`，表达式中按 key 直接调用。
+
+scope 可以注入在两层：
+
+| 位置 | 作用范围 | 说明 |
+| --- | --- | --- |
+| `createSchemaOptions({ scope })` | 应用级 | 经 `OptionsProvider` 注入，后代所有 `SchemaField` 与容器继承 |
+| `SchemaForm` / `SchemaField` 的 `scope` | 当前表单 / 子树 | 与外层 scope 惰性合并，同名 key 覆盖外层 |
+
+应用级 scope 适合放全局能力（打开详情、上报、路由跳转等），只需注入一次：
+
+```tsx
+const { OptionsProvider, fragment: f } = createSchemaOptions({
+  components: fieldComponents,
+  scope: {
+    $openDetail: (id: string) => router.push(`/detail/${id}`),
+  },
+})
+
+// 应用最外层注入，后代表单自动继承
+<OptionsProvider>
+  <App />
+</OptionsProvider>
+```
+
+表单级 scope 适合放当前表单自己的方法，例如数组回调：
+
+```tsx
+const schema = createSchema<FormValues>({
+  users: f.ArrayItems(f.Object({ name: f.Input({ title: '姓名' }) }), {
+    componentProps: {
+      onAdd: '{{ (index) => $recordAction("onAdd", index) }}',
+    },
+  }),
+})
+
+const Demo = () => {
+  const [form] = useState(() => createForm<FormValues>())
+  const scope = useMemo(
+    () => ({
+      $recordAction: (action: string, index: number) => {
+        form.setValuesIn('lastAction', `${action}: ${index}`)
+      },
+    }),
+    [form]
+  )
+
+  return <SchemaForm form={form} schema={schema} scope={scope} />
+}
+```
+
+使用 scope 时注意：
+
+- 变量 key 建议以 `$` 开头，例如 `$recordAction`、`$openDetail`，便于和普通数据区分。
+- 不要与内置作用域变量重名（`$self`、`$form`、`$values`、`$record`、`$records`、`$index`、`$props`、`$effect`、`$memo`、`$observable`），否则会覆盖内置行为或产生歧义。
+- scope 按需惰性合并：内层同名变量优先；每个 `OptionsProvider` 的 scope 只作用于自己的子树，兄弟分支互不影响。
+- 应用级 scope 的类型会自动推断：`createSchemaOptions({ scope })` 会把该类型带入 `fragment` 的 creator 与 `reactions` 上下文，无需手写泛型；`SchemaForm` / `SchemaField` 的 `scope` 接受任意键值对象，用于在当前表单补充或覆盖。
+- `scope` 是普通对象，key 就是表达式里的变量名，函数、对象与常量都可以注入。
+- `PopupForm`、`CrudTable` 等容器同样支持 `scope`，会继续向内部 Schema 透传。
+
 表达式与联动的具体写法见[字段联动](/guide/how-to/linkage)。

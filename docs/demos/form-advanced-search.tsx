@@ -1,16 +1,9 @@
-import { Form, Reset, Submit, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { Reset, Submit, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { Button, Space, theme } from 'antd'
 import { useMemo, useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   [key: string]: string | undefined
@@ -55,41 +48,39 @@ const Demo = () => {
   const schema = useMemo(() => createSearchSchema(expand ? 10 : 6), [expand])
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 16 }}>
-        <Form
-          form={form}
-          onAutoSubmit={values => setResult(JSON.stringify(values))}
-          style={{
-            background: token.colorFillAlter,
-            borderRadius: token.borderRadiusLG,
-            padding: 24,
-          }}
-        >
-          <SchemaField schema={schema} />
-          <div style={{ textAlign: 'end' }}>
-            <Space>
-              <Submit>搜索</Submit>
-              <Reset>清空</Reset>
-              <Button type="link" onClick={() => setExpand(!expand)}>
-                {expand ? '收起' : '展开'}
-              </Button>
-            </Space>
-          </div>
-        </Form>
-        <div
-          style={{
-            lineHeight: '120px',
-            textAlign: 'center',
-            background: token.colorFillAlter,
-            borderRadius: token.borderRadiusLG,
-          }}
-        >
-          {result ? `搜索条件：${result}` : '搜索结果列表'}
+    <div style={{ display: 'grid', gap: 16 }}>
+      <SchemaForm
+        schema={schema}
+        form={form}
+        onAutoSubmit={values => setResult(JSON.stringify(values))}
+        style={{
+          background: token.colorFillAlter,
+          borderRadius: token.borderRadiusLG,
+          padding: 24,
+        }}
+      >
+        <div style={{ textAlign: 'end' }}>
+          <Space>
+            <Submit>搜索</Submit>
+            <Reset>清空</Reset>
+            <Button type="link" onClick={() => setExpand(!expand)}>
+              {expand ? '收起' : '展开'}
+            </Button>
+          </Space>
         </div>
+      </SchemaForm>
+      <div
+        style={{
+          lineHeight: '120px',
+          textAlign: 'center',
+          background: token.colorFillAlter,
+          borderRadius: token.borderRadiusLG,
+        }}
+      >
+        {result ? `搜索条件：${result}` : '搜索结果列表'}
       </div>
-    </OptionsProvider>
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

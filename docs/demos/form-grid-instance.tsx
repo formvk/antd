@@ -1,15 +1,8 @@
-import { Form, arrayComponents, createFormGrid, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
+import { createFormGrid, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema, observer } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 // 实例在模块作用域创建，schema 保持静态
 const grid = createFormGrid({
@@ -63,13 +56,10 @@ const Demo = () => {
   const [form] = useState(() => createForm<FormValues>())
 
   return (
-    <OptionsProvider>
-      <Form form={form} layout="vertical">
-        <GridDigest />
-        <SchemaField schema={schema} />
-      </Form>
-    </OptionsProvider>
+    <SchemaForm schema={schema} form={form} layout="vertical">
+      <GridDigest />
+    </SchemaForm>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

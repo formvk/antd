@@ -1,16 +1,9 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema, observer } from '@formvk/react'
 import { Slider } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   direction: 'ltr' | 'rtl'
@@ -46,30 +39,27 @@ const Demo = observer(() => {
   const [width, setWidth] = useState(520)
 
   return (
-    <OptionsProvider>
-      <div style={{ width, maxWidth: '100%' }}>
-        <label style={{ display: 'block', marginBottom: 12 }}>
-          容器宽度：{width}px
-          <Slider min={320} max={860} value={width} onChange={setWidth} />
-        </label>
-        {/* 数组按 breakpoints 生效：宽屏 inline/左对齐，窄屏 vertical/右对齐 */}
-        <Form
-          form={form}
-          direction={form.values.direction}
-          layout={['vertical', 'horizontal', 'inline']}
-          labelAlign={['left', 'right', 'right']}
-          labelCol={[24, 6, 6]}
-          wrapperCol={[24, 12, 12]}
-          breakpoints={[480, 720]}
-          spaceGap={12}
-          gridColumnGap={16}
-          gridRowGap={8}
-        >
-          <SchemaField schema={schema} />
-        </Form>
-      </div>
-    </OptionsProvider>
+    <div style={{ width, maxWidth: '100%' }}>
+      <label style={{ display: 'block', marginBottom: 12 }}>
+        容器宽度：{width}px
+        <Slider min={320} max={860} value={width} onChange={setWidth} />
+      </label>
+      {/* 数组按 breakpoints 生效：宽屏 inline/左对齐，窄屏 vertical/右对齐 */}
+      <SchemaForm
+        schema={schema}
+        form={form}
+        direction={form.values.direction}
+        layout={['vertical', 'horizontal', 'inline']}
+        labelAlign={['left', 'right', 'right']}
+        labelCol={[24, 6, 6]}
+        wrapperCol={[24, 12, 12]}
+        breakpoints={[480, 720]}
+        spaceGap={12}
+        gridColumnGap={16}
+        gridRowGap={8}
+      />
+    </div>
   )
 })
 
-export default withDemoTheme(Demo)
+export default Demo

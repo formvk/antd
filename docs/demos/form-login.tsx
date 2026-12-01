@@ -1,15 +1,8 @@
-import { Form, Submit, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { Submit, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface FormValues {
   username?: string
@@ -39,19 +32,21 @@ const Demo = () => {
   const [result, setResult] = useState('')
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12, maxWidth: 360 }}>
-        <Form form={form} layout="vertical" onAutoSubmit={values => setResult(JSON.stringify(values))}>
-          <SchemaField schema={schema} />
-          <Submit block>登录</Submit>
-        </Form>
-        <div style={{ textAlign: 'center', color: 'var(--vp-c-text-2, #666)' }}>
-          还没有账号？<a>立即注册</a>
-        </div>
-        {result ? <div style={{ color: 'var(--vp-c-green-1, #389e0d)' }}>{result}</div> : null}
+    <div style={{ display: 'grid', gap: 12, maxWidth: 360 }}>
+      <SchemaForm
+        schema={schema}
+        form={form}
+        layout="vertical"
+        onAutoSubmit={values => setResult(JSON.stringify(values))}
+      >
+        <Submit block>登录</Submit>
+      </SchemaForm>
+      <div style={{ textAlign: 'center', color: 'var(--vp-c-text-2, #666)' }}>
+        还没有账号？<a>立即注册</a>
       </div>
-    </OptionsProvider>
+      {result ? <div style={{ color: 'var(--vp-c-green-1, #389e0d)' }}>{result}</div> : null}
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

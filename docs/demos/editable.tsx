@@ -1,15 +1,8 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 interface ProfileValues {
   birthday?: string
@@ -47,15 +40,11 @@ const Demo = () => {
   )
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <div style={{ color: 'var(--vp-c-text-2, #666)' }}>点击字段进入编辑态，失焦后恢复为阅读态。</div>
-        <Form form={form} layout="vertical">
-          <SchemaField schema={schema} />
-        </Form>
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <div style={{ color: 'var(--vp-c-text-2, #666)' }}>点击字段进入编辑态，失焦后恢复为阅读态。</div>
+      <SchemaForm schema={schema} form={form} layout="vertical" />
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

@@ -1,16 +1,9 @@
-import { Form, arrayComponents, createFormCollapse, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import { createFormCollapse, SchemaForm } from '@formvk/antd'
+import { createForm, createSchema } from '@formvk/react'
 import { Button } from 'antd'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
-
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: fieldComponents,
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
+import { f } from '@/form-components'
 
 // 受控实例与 schema 均静态定义
 const collapse = createFormCollapse(['base'])
@@ -52,16 +45,13 @@ const Demo = () => {
   const [form] = useState(() => createForm<FormValues>())
 
   return (
-    <OptionsProvider>
-      <Form form={form} layout="vertical">
-        <SchemaField schema={schema} />
-        <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-          <Button onClick={() => collapse.toggleActiveKey('base')}>切换基本信息</Button>
-          <Button onClick={() => collapse.setActiveKeys(['contact'])}>切换到联系方式</Button>
-        </div>
-      </Form>
-    </OptionsProvider>
+    <SchemaForm schema={schema} form={form} layout="vertical">
+      <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+        <Button onClick={() => collapse.toggleActiveKey('base')}>切换基本信息</Button>
+        <Button onClick={() => collapse.setActiveKeys(['contact'])}>切换到联系方式</Button>
+      </div>
+    </SchemaForm>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo

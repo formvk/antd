@@ -174,26 +174,26 @@ settings:
 catalogs:
   default:
     '@formvk/core':
-      specifier: ~1.2.0-beta.10
-      version: 1.2.0-beta.10
+      specifier: ~1.2.0-beta.11
+      version: 1.2.0-beta.11
     '@formvk/models':
-      specifier: ~1.2.0-beta.10
-      version: 1.2.0-beta.10
+      specifier: ~1.2.0-beta.11
+      version: 1.2.0-beta.11
     '@formvk/react':
-      specifier: ~1.2.0-beta.10
-      version: 1.2.0-beta.10
+      specifier: ~1.2.0-beta.11
+      version: 1.2.0-beta.11
     '@formvk/reactive':
-      specifier: ~1.2.0-beta.10
-      version: 1.2.0-beta.10
+      specifier: ~1.2.0-beta.11
+      version: 1.2.0-beta.11
     '@formvk/reactive-react':
-      specifier: ~1.2.0-beta.10
-      version: 1.2.0-beta.10
+      specifier: ~1.2.0-beta.11
+      version: 1.2.0-beta.11
     '@formvk/schema':
-      specifier: ~1.2.0-beta.10
-      version: 1.2.0-beta.10
+      specifier: ~1.2.0-beta.11
+      version: 1.2.0-beta.11
     '@formvk/shared':
-      specifier: ~1.2.0-beta.10
-      version: 1.2.0-beta.10
+      specifier: ~1.2.0-beta.11
+      version: 1.2.0-beta.11
 
 importers:
 
@@ -201,13 +201,13 @@ importers:
     devDependencies:
       '@formvk/core':
         specifier: 'catalog:'
-        version: 1.2.0-beta.10
+        version: 1.2.0-beta.11
       '@formvk/models':
         specifier: 'catalog:'
-        version: 1.2.0-beta.10
+        version: 1.2.0-beta.11
       '@formvk/react':
         specifier: 'catalog:'
-        version: 1.2.0-beta.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 1.2.0-beta.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@microsoft/api-extractor':
         specifier: ^7.60.2
         version: 7.60.2(@types/node@24.19.4)
@@ -291,25 +291,25 @@ importers:
         version: 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@formvk/core':
         specifier: 'catalog:'
-        version: 1.2.0-beta.10
+        version: 1.2.0-beta.11
       '@formvk/models':
         specifier: 'catalog:'
-        version: 1.2.0-beta.10
+        version: 1.2.0-beta.11
       '@formvk/react':
         specifier: 'catalog:'
-        version: 1.2.0-beta.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 1.2.0-beta.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@formvk/reactive':
         specifier: 'catalog:'
-        version: 1.2.0-beta.10
+        version: 1.2.0-beta.11
       '@formvk/reactive-react':
         specifier: 'catalog:'
-        version: 1.2.0-beta.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 1.2.0-beta.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@formvk/schema':
         specifier: 'catalog:'
-        version: 1.2.0-beta.10
+        version: 1.2.0-beta.11
       '@formvk/shared':
         specifier: 'catalog:'
-        version: 1.2.0-beta.10
+        version: 1.2.0-beta.11
       antd:
         specifier: ^6.0.0
         version: 6.7.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -472,38 +472,38 @@ packages:
   '@emotion/unitless@0.7.5':
     resolution: {integrity: sha512-OWORNpfjMsSSUBVrRBVGECkhWcULOAJz9ZW8uK9qgxD+87M7jHRcvh/A96XXNhXTLmKcoYSQtBEX7lHMO7YRwg==}
 
-  '@formvk/core@1.2.0-beta.10':
-    resolution: {integrity: sha512-FEof0cfZHQu0nFD9CcvO0M+Z0h5i/sstGCp6d+TxlLoGPmWOcRsWrd3WgGBcfqxc1mxPxbRFUWttFSj7Hk3GSg==}
+  '@formvk/core@1.2.0-beta.11':
+    resolution: {integrity: sha512-diIk5iUuGP1zkuHnxbNO/P+jxS23CC0H5+uiXqpi/hwOExRbfrGfZAUNWrRxEfaIbf+rzgGNaJAk63jQFC3kjw==}
 
-  '@formvk/models@1.2.0-beta.10':
-    resolution: {integrity: sha512-eIx6tGiIZtMXv4DYw3SK2kJJR1sqmloh7mIkeyYp+9JAcBh3qQmCoLjKEI09m490e3oVzIIAWNzqVW/wLsekSA==}
+  '@formvk/models@1.2.0-beta.11':
+    resolution: {integrity: sha512-3XpTUFQG7q3z9ETCm9e7Eb0xBO8uXESG/bX3txcZOlfmkVadoI5zu+IwJDvcK7H+V6vPh1OtUxQvt216Hqck8w==}
 
-  '@formvk/path@1.2.0-beta.10':
-    resolution: {integrity: sha512-ZjfOy53FEROYubJpmK7yJpoUeFRH3g4uFuwHmRPfaEyQeYWMhcP5czSfgMZZ+Zf2tINr+jTY658Hj9v80Nlrfg==}
+  '@formvk/path@1.2.0-beta.11':
+    resolution: {integrity: sha512-0S11OcRjsQxnKqdheA6alcrs/51/zlFlDXqIo8L52wD/9TNJS3+uOxqNw2zGO8RAyfQyK4HrlL1+52KBvG66Qw==}
 
-  '@formvk/react@1.2.0-beta.10':
-    resolution: {integrity: sha512-x88RPoSK0y/wvTyjkCtrQnsza0oIC/7pk+QHNzudc0pPugDEO03r9JiWSvaajPiDPA59rqKRjkM3DcBns+87fg==}
+  '@formvk/react@1.2.0-beta.11':
+    resolution: {integrity: sha512-dhE4NtUlo4G5cUn/MeE+gTyNRp9sOU2rF4QwL9m1ziGTZLFU7aiTXkiE+IzjswMkOxD44Q/OM4HipKBkW7+PwA==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
 
-  '@formvk/reactive-react@1.2.0-beta.10':
-    resolution: {integrity: sha512-m4yY+eKmuAEbG+XEW4aJn2UWwi+4QZg6KzzQGQudQpqqCwpr4NLpU3TjpLiT0aRVRLAASBDAYDCmg9YEaCeLNQ==}
+  '@formvk/reactive-react@1.2.0-beta.11':
+    resolution: {integrity: sha512-bICEDiY42ipdLcQmGm+JSbGpnlg01zwujxXyXUvlm6RTkWDWaK62C2Of9U/AnRUwtjAdhijeVMO8Yarne/cd4g==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
 
-  '@formvk/reactive@1.2.0-beta.10':
-    resolution: {integrity: sha512-Q8L/olKEve1YapVCrcB+WYBvgAY6iDkYkb/kCzeBvrHCQ+UmzFh1c8VEwCb76m9Cdi7fkpVkvllrq0iyld60gA==}
+  '@formvk/reactive@1.2.0-beta.11':
+    resolution: {integrity: sha512-bNULYzr/0AhE3g3ispA7EOnJjaGW2riqebTuyte8arfzvKR/ywi9C5PR9joTy6aMLM3mArSd6IebICKx9ZNKOQ==}
 
-  '@formvk/schema@1.2.0-beta.10':
-    resolution: {integrity: sha512-bLp99vHoKsaY+h9Qc95sJDDNcjFytifeZQxnFwnmEWgTKOOZKkj2dNFp6INsb1qXbNDIo6FwDtQoWc+EE9VDUQ==}
+  '@formvk/schema@1.2.0-beta.11':
+    resolution: {integrity: sha512-rC+rvd9b0aXEoqL/vG/dtoiadfr6HeSLWngK2oSjIp+4UKxQ/q5MTUyAGWsL95y0PSPqXTXEiPLqW/3QSalcGw==}
 
-  '@formvk/shared@1.2.0-beta.10':
-    resolution: {integrity: sha512-rqu69Je85gXvwW1ZXt8VrWqATcsbWhDuF8Ab1yq4hCWfQiF/7N7t6iA95nc+IDoOs389982nosJQ1rf+7+fUHw==}
+  '@formvk/shared@1.2.0-beta.11':
+    resolution: {integrity: sha512-bqpnIJQawzSro2bffzetQrJDpdFqxzRtKeJ9J7X0jK/bLDdupVNIwuM61pku3jYRerNaDbC/akGwK3GwcOFObQ==}
 
-  '@formvk/validator@1.2.0-beta.10':
-    resolution: {integrity: sha512-l0innobt+/6dYz5Km/NHphr7P+mEHaASFUqNz1EdFsHjxEA2FymBem+RH9dlJdXpC12qQ4VlgCsYkE3OdvV6jQ==}
+  '@formvk/validator@1.2.0-beta.11':
+    resolution: {integrity: sha512-XidaTsahYSbKCOiHCJtA/kURP6R7OQ3QJA+MQBoIHFzI5HG2pyuCAhsO/qXuNzuBL4BWFEvtOQiJ04fayPTSWw==}
 
   '@gar/promise-retry@1.0.3':
     resolution: {integrity: sha512-GmzA9ckNokPypTg10pgpeHNQe7ph+iIKKmhKu3Ob9ANkswreCx7R3cKmY781K8QK3AqVL3xVh9A42JvIAbkkSA==}
@@ -4032,58 +4032,58 @@ snapshots:
 
   '@emotion/unitless@0.7.5': {}
 
-  '@formvk/core@1.2.0-beta.10':
+  '@formvk/core@1.2.0-beta.11':
     dependencies:
-      '@formvk/reactive': 1.2.0-beta.10
-      '@formvk/shared': 1.2.0-beta.10
-      '@formvk/validator': 1.2.0-beta.10
+      '@formvk/reactive': 1.2.0-beta.11
+      '@formvk/shared': 1.2.0-beta.11
+      '@formvk/validator': 1.2.0-beta.11
       '@swc/helpers': 0.5.24
 
-  '@formvk/models@1.2.0-beta.10':
+  '@formvk/models@1.2.0-beta.11':
     dependencies:
-      '@formvk/core': 1.2.0-beta.10
-      '@formvk/reactive': 1.2.0-beta.10
-      '@formvk/schema': 1.2.0-beta.10
-      '@formvk/shared': 1.2.0-beta.10
+      '@formvk/core': 1.2.0-beta.11
+      '@formvk/reactive': 1.2.0-beta.11
+      '@formvk/schema': 1.2.0-beta.11
+      '@formvk/shared': 1.2.0-beta.11
       '@swc/helpers': 0.5.24
 
-  '@formvk/path@1.2.0-beta.10': {}
+  '@formvk/path@1.2.0-beta.11': {}
 
-  '@formvk/react@1.2.0-beta.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@formvk/react@1.2.0-beta.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@formvk/core': 1.2.0-beta.10
-      '@formvk/reactive': 1.2.0-beta.10
-      '@formvk/reactive-react': 1.2.0-beta.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@formvk/schema': 1.2.0-beta.10
-      '@formvk/shared': 1.2.0-beta.10
+      '@formvk/core': 1.2.0-beta.11
+      '@formvk/reactive': 1.2.0-beta.11
+      '@formvk/reactive-react': 1.2.0-beta.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@formvk/schema': 1.2.0-beta.11
+      '@formvk/shared': 1.2.0-beta.11
       hoist-non-react-statics: 3.3.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@formvk/reactive-react@1.2.0-beta.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@formvk/reactive-react@1.2.0-beta.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@formvk/reactive': 1.2.0-beta.10
+      '@formvk/reactive': 1.2.0-beta.11
       hoist-non-react-statics: 3.3.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@formvk/reactive@1.2.0-beta.10':
+  '@formvk/reactive@1.2.0-beta.11':
     dependencies:
       '@vue/reactivity': 3.5.46
 
-  '@formvk/schema@1.2.0-beta.10':
+  '@formvk/schema@1.2.0-beta.11':
     dependencies:
-      '@formvk/core': 1.2.0-beta.10
-      '@formvk/reactive': 1.2.0-beta.10
-      '@formvk/shared': 1.2.0-beta.10
+      '@formvk/core': 1.2.0-beta.11
+      '@formvk/reactive': 1.2.0-beta.11
+      '@formvk/shared': 1.2.0-beta.11
 
-  '@formvk/shared@1.2.0-beta.10':
+  '@formvk/shared@1.2.0-beta.11':
     dependencies:
-      '@formvk/path': 1.2.0-beta.10
+      '@formvk/path': 1.2.0-beta.11
 
-  '@formvk/validator@1.2.0-beta.10':
+  '@formvk/validator@1.2.0-beta.11':
     dependencies:
-      '@formvk/shared': 1.2.0-beta.10
+      '@formvk/shared': 1.2.0-beta.11
 
   '@gar/promise-retry@1.0.3': {}
 

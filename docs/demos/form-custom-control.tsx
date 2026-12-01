@@ -1,10 +1,10 @@
-import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { connect, createForm, createSchema, createSchemaOptions, mapProps, SchemaField } from '@formvk/react'
+import { SchemaForm } from '@formvk/antd'
+import { connect, createForm, createSchema, mapProps } from '@formvk/react'
 import { InputNumber, Select, Space } from 'antd'
 import type { FC } from 'react'
 import { useState } from 'react'
 
-import { withDemoTheme } from './DemoTheme'
+import { f } from '@/form-components'
 
 interface IPriceValue {
   amount?: number
@@ -44,13 +44,6 @@ const PriceInput = connect(
   mapProps((props: IPriceInputProps) => props)
 )
 
-const { OptionsProvider, fragment: f } = createSchemaOptions({
-  components: { ...fieldComponents, PriceInput },
-  voidComponents,
-  arrayComponents,
-  defaultDecorator: 'FormItem',
-})
-
 interface FormValues {
   product?: string
   price?: IPriceValue
@@ -58,7 +51,8 @@ interface FormValues {
 
 const schema = createSchema<FormValues>({
   product: f.Input({ title: '商品名称', required: true }),
-  price: f.PriceInput({ title: '价格', required: true }),
+  // 自定义控件直接以组件引用方式接入，无需额外注册
+  price: f.Field({ title: '价格', required: true, component: PriceInput }),
 })
 
 const Demo = () => {
@@ -66,27 +60,28 @@ const Demo = () => {
   const [result, setResult] = useState('')
 
   return (
-    <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <Form form={form} layout="vertical" onAutoSubmit={values => setResult(JSON.stringify(values))}>
-          <SchemaField schema={schema} />
-        </Form>
-        {result ? (
-          <pre
-            style={{
-              margin: 0,
-              padding: 12,
-              borderRadius: 6,
-              background: 'var(--vp-c-bg-soft, #f5f5f5)',
-              fontSize: 12,
-            }}
-          >
-            {result}
-          </pre>
-        ) : null}
-      </div>
-    </OptionsProvider>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <SchemaForm
+        schema={schema}
+        form={form}
+        layout="vertical"
+        onAutoSubmit={values => setResult(JSON.stringify(values))}
+      />
+      {result ? (
+        <pre
+          style={{
+            margin: 0,
+            padding: 12,
+            borderRadius: 6,
+            background: 'var(--vp-c-bg-soft, #f5f5f5)',
+            fontSize: 12,
+          }}
+        >
+          {result}
+        </pre>
+      ) : null}
+    </div>
   )
 }
 
-export default withDemoTheme(Demo)
+export default Demo
