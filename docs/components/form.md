@@ -137,6 +137,12 @@ antd 的 `Form.useWatch` 对应「在 `observer` 组件中读取字段值」：�
 
 <demo react="../demos/form-validate-other.tsx" title="校验其他组件" description="Select / RadioGroup / Segmented / CheckboxGroup / Switch / DatePicker / Upload 的必填校验" />
 
+### 校验文案
+
+`createForm({ validateMessages })` 可以按规则 key 覆盖当前语言的默认文案，未命中的 key 自动回退到全局 locale；规则自身的 `message` 优先级最高。文案支持双花括号插值，花括号内写规则字段名（如 maxLength、minimum）：
+
+<demo react="../demos/form-validate-messages.tsx" title="校验文案" description="表单级 validateMessages 覆盖必填 / 邮箱 / 长度 / 数值范围 / 数组数量文案" />
+
 ### 滑动到错误字段
 
 `scrollToFirstError` 没有内置开关。提交失败时可以从 `onAutoSubmitFailed` 或 `form.validate()` 的反馈中定位第一个错误字段，再滚动到对应 DOM：
@@ -246,7 +252,7 @@ antd 的 `Form.Provider` 与 `onFormFinish` 由「多个独立的 `createForm` �
 | `requiredMark` | `FormItem` 的 `asterisk`，仅支持显示 / 隐藏星号 |
 | `fields` / `onFieldsChange` | `onFormValuesChange` effect + 外部 state，见「表单数据存储于上层组件」 |
 | `scrollToFirstError` | 未内置；提交失败时从 `onAutoSubmitFailed` 的反馈中自行定位，见「滑动到错误字段」 |
-| `validateMessages` / `messageVariables` | 未提供全局文案模板，校验文案写在规则的 `message` 或校验函数返回值中 |
+| `validateMessages` | `createForm({ validateMessages })`，按规则 key 覆盖全局文案，支持字段标题与规则字段插值；`messageVariables` 等价于在规则上直接声明变量字段 |
 | `classNames` 语义化样式 | 未提供；使用 `FormItem` 的 `style` / `className` 或样式覆盖 |
 
 > `preserve`、`clearOnDestroy` 等字段 / 实例生命周期选项没有对应配置：数组项删除后值随之移除，弹窗表单建议交给 `PopupForm` 管理实例。

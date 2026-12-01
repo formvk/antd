@@ -146,6 +146,41 @@ await form.validate('address.*')
 <Reset forceClear>清空</Reset>
 ```
 
+## 配方八：表单级校验文案
+
+`createForm` 支持 `validateMessages`，按规则 key 覆盖当前语言的默认文案，未命中的 key 自动回退到全局 locale：
+
+```tsx
+const form = createForm({
+  validateMessages: {
+    required: '请填写{{title}}',
+    email: '请输入有效的邮箱地址',
+    maxLength: '{{title}}最多输入 {{maxLength}} 个字符',
+    minimum: '不能小于 {{minimum}}',
+    maxItems: '最多选择 {{maxItems}} 项',
+  },
+})
+```
+
+- 优先级：规则自身的 `message` > `validateMessages` > 全局 locale。
+- 上下文内置 `title`（字段标题）与 `value`，因此可以直接在文案中用插值引用字段标题。
+- 插值从规则对象取值：既包括 `maxLength`、`minimum`、`maxItems` 等内置规则字段，也包括你在规则上声明的任意额外字段。这等价于 antd 的 `messageVariables`，无需额外的弹窗级配置：
+
+```tsx
+username: f.Input({
+  title: '用户名',
+  validator: [
+    {
+      required: true,
+      message: '{{label}}不能为空',
+      label: '登录账号',
+    },
+  ],
+})
+```
+
+- 规则上声明的 `title` 会覆盖校验上下文里的字段标题，可用于单条规则使用不同的标题文案。
+
 ## 注意事项
 
 - Schema 的 `pattern` 字段表示交互模式，**不是**正则；正则校验请使用 `pattern` 规则字段配合字符串写法。
