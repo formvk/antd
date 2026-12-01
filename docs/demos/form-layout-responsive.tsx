@@ -1,6 +1,6 @@
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
-import { Segmented, Slider } from 'antd'
+import { createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
+import { Slider } from 'antd'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -13,6 +13,14 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 })
 
 const schema = createSchema({
+  // 顶部配置字段，直接消费表单数据驱动表单方向
+  direction: f.Segmented({
+    title: 'direction',
+    enum: [
+      { label: 'ltr', value: 'ltr' },
+      { label: 'rtl', value: 'rtl' },
+    ],
+  }),
   username: f.Input({ title: '用户名' }),
   email: f.Input({ title: '邮箱' }),
   role: f.Select({
@@ -25,32 +33,21 @@ const schema = createSchema({
   remark: f.Input({ title: '备注' }),
 })
 
-const Demo = () => {
-  const [form] = useState(() => createForm())
+const Demo = observer(() => {
+  const [form] = useState(() => createForm({ values: { direction: 'ltr' } }))
   const [width, setWidth] = useState(520)
-  const [direction, setDirection] = useState<'ltr' | 'rtl'>('ltr')
 
   return (
     <OptionsProvider>
       <div style={{ width, maxWidth: '100%' }}>
-        <div style={{ display: 'grid', gap: 8, marginBottom: 12 }}>
-          <label>
-            容器宽度：{width}px
-            <Slider min={320} max={860} value={width} onChange={setWidth} />
-          </label>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            direction：
-            <Segmented
-              value={direction}
-              onChange={value => setDirection(value as 'ltr' | 'rtl')}
-              options={['ltr', 'rtl']}
-            />
-          </label>
-        </div>
+        <label style={{ display: 'block', marginBottom: 12 }}>
+          容器宽度：{width}px
+          <Slider min={320} max={860} value={width} onChange={setWidth} />
+        </label>
         {/* 数组按 breakpoints 生效：宽屏 inline/左对齐，窄屏 vertical/右对齐 */}
         <Form
           form={form}
-          direction={direction}
+          direction={form.values.direction as 'ltr' | 'rtl'}
           layout={['vertical', 'horizontal', 'inline']}
           labelAlign={['left', 'right', 'right']}
           labelCol={[24, 6, 6]}
@@ -65,6 +62,6 @@ const Demo = () => {
       </div>
     </OptionsProvider>
   )
-}
+})
 
 export default withDemoTheme(Demo)

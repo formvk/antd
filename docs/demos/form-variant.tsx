@@ -1,6 +1,5 @@
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
-import { Segmented } from 'antd'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -22,6 +21,19 @@ const variantOptions: { label: string; value: Variant }[] = [
 ]
 
 const schema = createSchema({
+  // 顶部配置字段，值变化时把 variant 批量下发到其余字段
+  variant: f.Segmented({
+    title: '表单变体',
+    enum: variantOptions,
+    reactions: [
+      field => {
+        field.form.query('*').forEach((target, address) => {
+          if (String(address) === 'variant') return
+          target.setComponentProps({ variant: field.value as Variant })
+        })
+      },
+    ],
+  }),
   input: f.Input({ title: 'Input', required: true }),
   number: f.InputNumber({
     title: 'InputNumber',
@@ -41,31 +53,13 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
-  const [variant, setVariant] = useState<Variant>('outlined')
+  const [form] = useState(() => createForm({ values: { variant: 'outlined' } }))
 
   return (
     <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span>表单变体</span>
-          <Segmented
-            value={variant}
-            options={variantOptions}
-            onChange={value => {
-              const next = value as Variant
-              setVariant(next)
-              // 通过字段状态批量下发 antd 控件的 variant
-              form.setFieldState('*', state => {
-                state.componentProps = { ...state.componentProps, variant: next }
-              })
-            }}
-          />
-        </div>
-        <Form form={form} layout="vertical">
-          <SchemaField schema={schema} />
-        </Form>
-      </div>
+      <Form form={form} layout="vertical">
+        <SchemaField schema={schema} />
+      </Form>
     </OptionsProvider>
   )
 }

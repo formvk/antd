@@ -135,7 +135,7 @@ antd 的 `Form.useWatch` 对应「在 `observer` 组件中读取字段值」：�
 
 选择器、单选 / 多选组、开关、日期与上传等组件同样可以声明规则：
 
-<demo react="../demos/form-validate-other.tsx" title="校验其他组件" description="Select / RadioGroup / CheckboxGroup / Switch / DatePicker / Upload 的必填校验" />
+<demo react="../demos/form-validate-other.tsx" title="校验其他组件" description="Select / RadioGroup / Segmented / CheckboxGroup / Switch / DatePicker / Upload 的必填校验" />
 
 ### 滑动到错误字段
 

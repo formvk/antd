@@ -32,6 +32,8 @@ export { InternalRadio, Radio, RadioGroup } from './radio'
 
 export { Select } from './select'
 
+export { Segmented } from './segmented'
+
 export { Switch } from './switch'
 
 export { TimePicker, TimeRangePicker } from './time-picker'

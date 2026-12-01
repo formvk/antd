@@ -1,6 +1,5 @@
 import { Form, FormButtonGroup, Reset, Submit, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
-import { Segmented } from 'antd'
+import { createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -12,31 +11,32 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
+type Align = 'left' | 'center' | 'right'
+
 const schema = createSchema({
+  // 顶部配置字段，直接消费表单数据驱动按钮组对齐
+  align: f.Segmented({
+    title: 'align',
+    enum: [
+      { label: 'left', value: 'left' },
+      { label: 'center', value: 'center' },
+      { label: 'right', value: 'right' },
+    ],
+  }),
   name: f.Input({ title: '姓名' }),
   email: f.Input({ title: '邮箱' }),
 })
 
-const Demo = () => {
-  const [form] = useState(() => createForm())
-  const [align, setAlign] = useState<'left' | 'center' | 'right'>('left')
+const Demo = observer(() => {
+  const [form] = useState(() => createForm({ values: { align: 'left' } }))
 
   return (
     <OptionsProvider>
       <div style={{ display: 'grid', gap: 24 }}>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          align：
-          <Segmented
-            value={align}
-            onChange={value => setAlign(value as typeof align)}
-            options={['left', 'center', 'right']}
-          />
-        </label>
-
         <Form form={form}>
           <SchemaField schema={schema} />
           {/* gutter 控制按钮间距 */}
-          <FormButtonGroup align={align} gutter={16}>
+          <FormButtonGroup align={form.values.align as Align} gutter={16}>
             <Submit>提交</Submit>
             <Reset>重置</Reset>
           </FormButtonGroup>
@@ -72,6 +72,6 @@ const Demo = () => {
       </div>
     </OptionsProvider>
   )
-}
+})
 
 export default withDemoTheme(Demo)

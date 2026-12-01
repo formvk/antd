@@ -1,7 +1,7 @@
 import { PopupForm, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
 import { PopupModel } from '@formvk/models'
-import { createSchema, createSchemaOptions } from '@formvk/react'
-import { Button, Segmented, Space } from 'antd'
+import { FormProvider, createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
+import { Button, Space } from 'antd'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -18,10 +18,20 @@ const schema = createSchema({
   email: f.Input({ title: '邮箱', required: true }),
 })
 
+const configSchema = createSchema({
+  type: f.Segmented({
+    title: '容器类型',
+    enum: [
+      { label: 'Modal', value: 'modal' },
+      { label: 'Drawer', value: 'drawer' },
+    ],
+  }),
+})
+
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
-const Demo = () => {
-  const [type, setType] = useState<'modal' | 'drawer'>('modal')
+const Demo = observer(() => {
+  const [configForm] = useState(() => createForm({ values: { type: 'modal' } }))
   const [result, setResult] = useState('')
   const [popup] = useState(
     () =>
@@ -31,19 +41,15 @@ const Demo = () => {
         return true
       })
   )
+  const type = configForm.values.type as 'modal' | 'drawer'
 
   return (
     <OptionsProvider>
       <div style={{ display: 'grid', gap: 12 }}>
+        <FormProvider form={configForm}>
+          <SchemaField schema={configSchema} />
+        </FormProvider>
         <Space>
-          <Segmented
-            value={type}
-            onChange={value => setType(value as 'modal' | 'drawer')}
-            options={[
-              { label: 'Modal', value: 'modal' },
-              { label: 'Drawer', value: 'drawer' },
-            ]}
-          />
           <Button type="primary" onClick={() => popup.open()}>
             新增用户
           </Button>
@@ -57,6 +63,6 @@ const Demo = () => {
       </div>
     </OptionsProvider>
   )
-}
+})
 
 export default withDemoTheme(Demo)

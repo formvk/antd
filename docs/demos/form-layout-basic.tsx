@@ -1,6 +1,5 @@
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
-import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
-import { Segmented } from 'antd'
+import { createForm, createSchema, createSchemaOptions, observer, SchemaField } from '@formvk/react'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -12,7 +11,20 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
+type Layout = 'horizontal' | 'vertical' | 'inline'
+
+const layouts: { label: string; value: Layout }[] = [
+  { label: 'horizontal', value: 'horizontal' },
+  { label: 'vertical', value: 'vertical' },
+  { label: 'inline', value: 'inline' },
+]
+
 const schema = createSchema({
+  // 顶部配置字段，直接消费表单数据驱动表单布局
+  layout: f.Segmented({
+    title: 'layout',
+    enum: layouts,
+  }),
   username: f.Input({ title: '用户名', required: true }),
   role: f.Select({
     title: '角色',
@@ -24,29 +36,16 @@ const schema = createSchema({
   remark: f.Input({ title: '备注' }),
 })
 
-const layouts = [
-  { label: 'horizontal', value: 'horizontal' },
-  { label: 'vertical', value: 'vertical' },
-  { label: 'inline', value: 'inline' },
-]
-
-const Demo = () => {
-  const [form] = useState(() => createForm())
-  const [layout, setLayout] = useState<'horizontal' | 'vertical' | 'inline'>('horizontal')
+const Demo = observer(() => {
+  const [form] = useState(() => createForm({ values: { layout: 'horizontal' } }))
 
   return (
     <OptionsProvider>
-      <div style={{ display: 'grid', gap: 12 }}>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          layout：
-          <Segmented value={layout} onChange={value => setLayout(value as typeof layout)} options={layouts} />
-        </label>
-        <Form form={form} layout={layout}>
-          <SchemaField schema={schema} />
-        </Form>
-      </div>
+      <Form form={form} layout={form.values.layout as Layout}>
+        <SchemaField schema={schema} />
+      </Form>
     </OptionsProvider>
   )
-}
+})
 
 export default withDemoTheme(Demo)

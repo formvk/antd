@@ -6,6 +6,7 @@ import type { Schema, SchemaKey } from '@formvk/schema'
 import { Steps } from 'antd'
 import type { StepsProps } from 'antd/es/steps'
 import cls from 'classnames'
+import { useEffect, useMemo } from 'react'
 
 import { isComponentOf, usePrefixCls } from '../../shared'
 
@@ -120,10 +121,13 @@ export const FormStep = connect(
     const field = useField<VoidField>()
     const prefixCls = usePrefixCls('formvk-step', props)
     const schema = useFieldSchema()
+    const steps = useMemo(() => (schema ? parseSteps(schema) : []), [schema])
+    // connect 会写入响应式 env，必须放在渲染之后执行，否则会在渲染期触发订阅更新导致死循环
+    useEffect(() => {
+      if (field) formStep?.connect?.(steps, field)
+    }, [formStep, steps, field])
     if (!field || !schema) return null
-    const steps = parseSteps(schema)
-    const current = props.current || formStep?.current || 0
-    formStep?.connect?.(steps, field)
+    const current = props.current ?? formStep?.current ?? 0
     return (
       <div className={cls(prefixCls, className)}>
         <Steps

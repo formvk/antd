@@ -39,6 +39,15 @@ const schema = createSchema({
       { label: '选项二', value: 'b' },
     ],
   }),
+  size: f.Segmented({
+    title: 'Segmented',
+    required: true,
+    enum: [
+      { label: '小', value: 'small' },
+      { label: '中', value: 'medium' },
+      { label: '大', value: 'large' },
+    ],
+  }),
   hobbies: f.CheckboxGroup({
     title: 'CheckboxGroup',
     required: true,
