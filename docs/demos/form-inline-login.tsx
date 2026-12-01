@@ -11,7 +11,12 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  username?: string
+  password?: string
+}
+
+const schema = createSchema<FormValues>({
   username: f.Input({
     title: '用户名',
     required: true,
@@ -27,7 +32,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
   const [result, setResult] = useState('')
 
   return (

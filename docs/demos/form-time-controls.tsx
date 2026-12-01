@@ -1,5 +1,6 @@
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -15,7 +16,16 @@ const rangeValidator = (value: unknown) => {
   if (!Array.isArray(value) || value.length !== 2) return '请选择完整的时间范围'
 }
 
-const schema = createSchema({
+interface FormValues {
+  date?: Dayjs
+  datetime?: Dayjs
+  month?: Dayjs
+  range?: Dayjs[]
+  rangeTime?: Dayjs[]
+  time?: Dayjs
+}
+
+const schema = createSchema<FormValues>({
   date: f.DatePicker({ title: 'DatePicker', required: true }),
   datetime: f.DatePicker({
     title: 'DatePicker[showTime]',
@@ -29,7 +39,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
   const [result, setResult] = useState('')
 
   return (

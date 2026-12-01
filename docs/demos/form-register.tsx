@@ -25,7 +25,21 @@ const residences = [
   },
 ]
 
-const schema = createSchema({
+interface FormValues {
+  email?: string
+  password?: string
+  confirm?: string
+  nickname?: string
+  residence?: string[]
+  phone?: string
+  website?: string
+  intro?: string
+  gender?: 'male' | 'female' | 'other'
+  captcha?: string
+  agreement?: boolean
+}
+
+const schema = createSchema<FormValues>({
   email: f.Input({ title: '邮箱', required: true, format: 'email' }),
   password: f.Password({ title: '密码', required: true }),
   confirm: f.Password({
@@ -70,7 +84,7 @@ const schema = createSchema({
 
 const Demo = () => {
   const [form] = useState(() =>
-    createForm({
+    createForm<FormValues>({
       values: {
         residence: ['zhejiang', 'hangzhou', 'xihu'],
         gender: 'male',

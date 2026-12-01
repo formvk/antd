@@ -11,7 +11,17 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  normal?: string
+  leftLabel?: string
+  rightWrapper?: string
+  fixed?: string
+  noColon?: string
+  longLabel?: string
+  wrapperWrap?: ('apple' | 'banana' | 'cherry')[]
+}
+
+const schema = createSchema<FormValues>({
   normal: f.Input({ title: '默认布局' }),
   leftLabel: f.Input({ title: 'label 左对齐', decoratorProps: { labelAlign: 'left' } }),
   rightWrapper: f.Input({ title: '控件右对齐', decoratorProps: { wrapperAlign: 'right' } }),
@@ -33,7 +43,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

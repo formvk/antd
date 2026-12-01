@@ -11,7 +11,15 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  normal?: string
+  prefix?: string
+  maxLength?: string
+  disabled?: string
+  textarea?: string
+}
+
+const schema = createSchema<FormValues>({
   normal: f.Input({ title: '基础输入' }),
   prefix: f.Input({
     title: '前后缀',
@@ -37,8 +45,10 @@ const createInitialValues = () => ({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: createInitialValues() }))
-  const [readPrettyForm] = useState(() => createForm({ pattern: 'readPretty', values: createInitialValues() }))
+  const [form] = useState(() => createForm<FormValues>({ values: createInitialValues() }))
+  const [readPrettyForm] = useState(() =>
+    createForm<FormValues>({ pattern: 'readPretty', values: createInitialValues() })
+  )
 
   return (
     <OptionsProvider>

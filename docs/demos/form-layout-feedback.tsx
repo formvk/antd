@@ -11,14 +11,20 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  normal?: string
+  tooltip?: string
+  error?: string
+}
+
+const schema = createSchema<FormValues>({
   normal: f.Input({ title: '默认' }),
   tooltip: f.Input({ title: '提示文本布局', decoratorProps: { tooltip: '鼠标悬浮查看提示' } }),
   error: f.Input({ title: '校验反馈', decoratorProps: { feedbackStatus: 'error', feedbackText: '出错了' } }),
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

@@ -12,7 +12,15 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  direction: 'ltr' | 'rtl'
+  username?: string
+  email?: string
+  role?: 'admin' | 'guest'
+  remark?: string
+}
+
+const schema = createSchema<FormValues>({
   // 顶部配置字段，直接消费表单数据驱动表单方向
   direction: f.Segmented({
     title: 'direction',
@@ -34,7 +42,7 @@ const schema = createSchema({
 })
 
 const Demo = observer(() => {
-  const [form] = useState(() => createForm({ values: { direction: 'ltr' } }))
+  const [form] = useState(() => createForm<FormValues>({ values: { direction: 'ltr' } }))
   const [width, setWidth] = useState(520)
 
   return (
@@ -47,7 +55,7 @@ const Demo = observer(() => {
         {/* 数组按 breakpoints 生效：宽屏 inline/左对齐，窄屏 vertical/右对齐 */}
         <Form
           form={form}
-          direction={form.values.direction as 'ltr' | 'rtl'}
+          direction={form.values.direction}
           layout={['vertical', 'horizontal', 'inline']}
           labelAlign={['left', 'right', 'right']}
           labelCol={[24, 6, 6]}

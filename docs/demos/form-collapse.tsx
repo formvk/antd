@@ -15,7 +15,14 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 // 受控实例与 schema 均静态定义
 const collapse = createFormCollapse(['base'])
 
-const schema = createSchema({
+interface FormValues {
+  name?: string
+  email?: string
+  mobile?: string
+  address?: string
+}
+
+const schema = createSchema<FormValues>({
   panels: f.FormCollapse({
     componentProps: {
       // 传入 createFormCollapse 实例即可受控
@@ -42,7 +49,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

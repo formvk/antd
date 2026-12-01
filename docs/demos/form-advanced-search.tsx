@@ -12,8 +12,12 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
+interface FormValues {
+  [key: string]: string | undefined
+}
+
 const createSearchSchema = (count: number) =>
-  createSchema({
+  createSchema<FormValues>({
     grid: f.FormGrid({
       componentProps: {
         minWidth: 220,
@@ -45,7 +49,7 @@ const createSearchSchema = (count: number) =>
 
 const Demo = () => {
   const { token } = theme.useToken()
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
   const [expand, setExpand] = useState(false)
   const [result, setResult] = useState('')
   const schema = useMemo(() => createSearchSchema(expand ? 10 : 6), [expand])

@@ -51,13 +51,18 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  product?: string
+  price?: IPriceValue
+}
+
+const schema = createSchema<FormValues>({
   product: f.Input({ title: '商品名称', required: true }),
   price: f.PriceInput({ title: '价格', required: true }),
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
   const [result, setResult] = useState('')
 
   return (

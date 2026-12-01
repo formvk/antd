@@ -18,7 +18,14 @@ const fieldIds: Record<string, string> = {
   bio: 'scroll-to-bio',
 }
 
-const schema = createSchema({
+interface FormValues {
+  username?: string
+  occupation?: 'designer' | 'developer' | 'product-manager'
+  motto?: string
+  bio?: string
+}
+
+const schema = createSchema<FormValues>({
   username: f.Input({
     title: '用户名',
     required: true,
@@ -45,7 +52,7 @@ const scrollTo = (id: string) => {
 }
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   const scrollToFirstError = () => {
     let first = ''

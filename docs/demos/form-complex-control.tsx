@@ -11,7 +11,23 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface AddressValues {
+  province?: 'zhejiang' | 'jiangsu'
+  street?: string
+}
+
+interface BirthdayValues {
+  year?: string
+  month?: string
+}
+
+interface FormValues {
+  username?: string
+  address?: AddressValues
+  birthday?: BirthdayValues
+}
+
+const schema = createSchema<FormValues>({
   username: f.Input({
     title: '用户名',
     required: true,
@@ -41,7 +57,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

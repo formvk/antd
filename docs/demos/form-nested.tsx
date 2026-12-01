@@ -12,7 +12,19 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface ProfileValues {
+  name?: string
+  contact?: {
+    email?: string
+  }
+}
+
+interface FormValues {
+  profile?: ProfileValues
+  skills?: string[]
+}
+
+const schema = createSchema<FormValues>({
   profile: f.Object({
     name: f.Input({ title: '姓名' }),
     contact: f.Object({
@@ -28,7 +40,7 @@ const schema = createSchema({
 
 const Demo = () => {
   const [form] = useState(() =>
-    createForm({
+    createForm<FormValues>({
       values: {
         profile: { name: 'Alice', contact: { email: 'alice@example.com' } },
         skills: ['React'],

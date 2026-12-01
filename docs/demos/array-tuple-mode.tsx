@@ -11,10 +11,19 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
+interface UserValues {
+  name?: string
+  email?: string
+}
+
+interface FormValues {
+  users?: UserValues[]
+}
+
 const tuple = () => [f.Object({ name: f.Input({ title: '姓名' }) }), f.Object({ email: f.Input({ title: '邮箱' }) })]
 
 const createUsersSchema = (itemSchemaMode?: 'first' | 'loop') =>
-  createSchema({
+  createSchema<FormValues>({
     users: f.ArrayCards(tuple(), {
       componentProps: itemSchemaMode ? { itemSchemaMode } : undefined,
     }),
@@ -29,8 +38,8 @@ const createValues = () => ({
 })
 
 const Demo = () => {
-  const [firstForm] = useState(() => createForm({ values: createValues() }))
-  const [loopForm] = useState(() => createForm({ values: createValues() }))
+  const [firstForm] = useState(() => createForm<FormValues>({ values: createValues() }))
+  const [loopForm] = useState(() => createForm<FormValues>({ values: createValues() }))
 
   return (
     <OptionsProvider>

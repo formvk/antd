@@ -11,7 +11,13 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  basic?: boolean
+  text?: boolean
+  disabled?: boolean
+}
+
+const schema = createSchema<FormValues>({
   basic: f.Switch({ title: '基础开关' }),
   text: f.Switch({
     title: '带文案',
@@ -21,7 +27,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: { basic: true, text: true, disabled: false } }))
+  const [form] = useState(() => createForm<FormValues>({ values: { basic: true, text: true, disabled: false } }))
 
   return (
     <OptionsProvider>

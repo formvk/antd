@@ -15,7 +15,12 @@ const limitValidator = (value: string) => {
   if (value && value.length > 3) return '最多输入 3 个字符'
 }
 
-const schema = createSchema({
+interface FormValues {
+  blur?: string
+  input?: string
+}
+
+const schema = createSchema<FormValues>({
   blur: f.Input({
     title: '失焦校验（onBlur）',
     validator: {
@@ -30,7 +35,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

@@ -11,7 +11,18 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface ProfileValues {
+  birthday?: string
+  city?: string
+}
+
+interface FormValues {
+  name?: string
+  email?: string
+  profile?: ProfileValues
+}
+
+const schema = createSchema<FormValues>({
   name: f.Input({ title: '姓名', decorator: 'Editable' }),
   email: f.Input({ title: '邮箱', decorator: 'Editable' }),
   // 容器级编辑：点击标题后在 Popover 中编辑子字段
@@ -29,7 +40,7 @@ const schema = createSchema({
 
 const Demo = () => {
   const [form] = useState(() =>
-    createForm({
+    createForm<FormValues>({
       pattern: 'editable',
       values: { name: 'Alice', email: 'alice@example.com', profile: { birthday: '1995-06-01', city: '杭州' } },
     })

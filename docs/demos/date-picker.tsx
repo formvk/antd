@@ -1,5 +1,6 @@
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -11,7 +12,16 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  date?: Dayjs | string
+  month?: Dayjs | string
+  year?: Dayjs | string
+  datetime?: Dayjs | string
+  format?: Dayjs | string
+  range?: (Dayjs | string)[]
+}
+
+const schema = createSchema<FormValues>({
   date: f.DatePicker({ title: '日期', componentProps: { style: { width: '100%' } } }),
   month: f.DatePicker({ title: '月份', componentProps: { picker: 'month' } }),
   year: f.DatePicker({ title: '年份', componentProps: { picker: 'year' } }),
@@ -30,8 +40,10 @@ const createInitialValues = () => ({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: createInitialValues() }))
-  const [readPrettyForm] = useState(() => createForm({ pattern: 'readPretty', values: createInitialValues() }))
+  const [form] = useState(() => createForm<FormValues>({ values: createInitialValues() }))
+  const [readPrettyForm] = useState(() =>
+    createForm<FormValues>({ pattern: 'readPretty', values: createInitialValues() })
+  )
 
   return (
     <OptionsProvider>

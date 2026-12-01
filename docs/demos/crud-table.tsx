@@ -25,11 +25,20 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const searchSchema = createSchema({
+interface SearchFormValues {
+  username?: string
+}
+
+interface FormValues {
+  username?: string
+  email?: string
+}
+
+const searchSchema = createSchema<SearchFormValues>({
   username: f.Input({ title: '用户名' }),
 })
 
-const formSchema = createSchema({
+const formSchema = createSchema<FormValues>({
   username: f.Input({ title: '用户名', required: true }),
   email: f.Input({ title: '邮箱', required: true }),
 })

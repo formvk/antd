@@ -1,5 +1,6 @@
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -29,7 +30,18 @@ const selectOptions = [
   { label: '选项二', value: 2 },
 ]
 
-const schema = createSchema({
+interface FormValues {
+  input?: string
+  textArea?: string
+  password?: string
+  inputNumber?: number
+  datePicker?: Dayjs
+  dateRangePicker?: Dayjs[]
+  cascader?: string[]
+  select?: 1 | 2
+}
+
+const schema = createSchema<FormValues>({
   input: f.Input({ title: 'Input' }),
   textArea: f.TextArea({ title: 'TextArea', componentProps: { rows: 2 } }),
   password: f.Password({ title: 'Password' }),
@@ -40,7 +52,14 @@ const schema = createSchema({
   select: f.Select({ title: 'Select', enum: selectOptions }),
 })
 
-const statusSchema = createSchema({
+interface StatusFormValues {
+  error?: string
+  warning?: 1 | 2
+  success?: Dayjs
+  pending?: string[]
+}
+
+const statusSchema = createSchema<StatusFormValues>({
   error: f.Input({
     title: '错误态',
     decoratorProps: { feedbackStatus: 'error', feedbackText: '请输入合法内容' },
@@ -62,8 +81,8 @@ const statusSchema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
-  const [statusForm] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
+  const [statusForm] = useState(() => createForm<StatusFormValues>())
 
   return (
     <OptionsProvider>

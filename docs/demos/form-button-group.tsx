@@ -13,7 +13,13 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 
 type Align = 'left' | 'center' | 'right'
 
-const schema = createSchema({
+interface FormValues {
+  align: Align
+  name?: string
+  email?: string
+}
+
+const schema = createSchema<FormValues>({
   // 顶部配置字段，直接消费表单数据驱动按钮组对齐
   align: f.Segmented({
     title: 'align',
@@ -28,7 +34,7 @@ const schema = createSchema({
 })
 
 const Demo = observer(() => {
-  const [form] = useState(() => createForm({ values: { align: 'left' } }))
+  const [form] = useState(() => createForm<FormValues>({ values: { align: 'left' } }))
 
   return (
     <OptionsProvider>
@@ -36,7 +42,7 @@ const Demo = observer(() => {
         <Form form={form}>
           <SchemaField schema={schema} />
           {/* gutter 控制按钮间距 */}
-          <FormButtonGroup align={form.values.align as Align} gutter={16}>
+          <FormButtonGroup align={form.values.align} gutter={16}>
             <Submit>提交</Submit>
             <Reset>重置</Reset>
           </FormButtonGroup>

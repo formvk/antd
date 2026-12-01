@@ -15,7 +15,17 @@ let seed = 0
 
 const createRecordId = () => `member-copy-${Date.now()}-${++seed}`
 
-const schema = createSchema({
+interface MemberValues {
+  id?: string
+  name?: string
+  email?: string
+}
+
+interface FormValues {
+  members?: MemberValues[]
+}
+
+const schema = createSchema<FormValues>({
   members: f.ArrayCards(
     f.Object({
       // 业务主键不参与展示，只作为数组项 key
@@ -46,7 +56,7 @@ const schema = createSchema({
 
 const Demo = () => {
   const [form] = useState(() =>
-    createForm({
+    createForm<FormValues>({
       values: {
         members: Array.from({ length: 6 }, (_, index) => ({
           id: `member-${index + 1}`,

@@ -25,13 +25,17 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  date?: number
+}
+
+const schema = createSchema<FormValues>({
   date: f.TimestampDatePicker({ title: '日期（时间戳）', required: true }),
 })
 
 const Demo = () => {
   const [form] = useState(() =>
-    createForm({
+    createForm<FormValues>({
       values: { date: dayjs('2024-01-01').valueOf() },
     })
   )

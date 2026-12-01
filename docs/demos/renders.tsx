@@ -23,7 +23,11 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const editSchema = createSchema({
+interface FormValues {
+  name?: string
+}
+
+const editSchema = createSchema<FormValues>({
   name: f.Input({ title: '任务名称', required: true }),
 })
 

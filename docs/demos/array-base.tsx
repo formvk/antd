@@ -15,7 +15,17 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const form = createForm({
+interface UserValues {
+  name?: string
+}
+
+interface FormValues {
+  lastAction?: string
+  users?: UserValues[]
+  archived?: UserValues[]
+}
+
+const form = createForm<FormValues>({
   values: {
     lastAction: '',
     users: [{ name: 'Alice' }, { name: 'Bob' }],
@@ -29,7 +39,7 @@ const record = (action: string, index: number) => {
 }
 
 // schema 保持静态，回调与禁用状态都通过静态 componentProps 表达
-const schema = createSchema({
+const schema = createSchema<FormValues>({
   lastAction: f.Input({
     title: '最近一次操作',
     componentProps: { disabled: true, placeholder: '操作下方数组后显示回调参数' },

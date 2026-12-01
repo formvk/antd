@@ -24,7 +24,18 @@ const grid = createFormGrid({
   onDigest: instance => console.info('onDigest', instance.columns, instance.rows),
 })
 
-const schema = createSchema({
+interface FormValues {
+  name?: string
+  email?: string
+  mobile?: string
+  company?: string
+  city?: string
+  address?: string
+  remark?: string
+  hidden?: string
+}
+
+const schema = createSchema<FormValues>({
   grid: f.FormGrid({
     // Grid 类型包含大量响应式泛型，这里收窄 componentProps 以避免类型实例化过深
     componentProps: { grid } as any,
@@ -49,7 +60,7 @@ const GridDigest = observer(() => (
 ))
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

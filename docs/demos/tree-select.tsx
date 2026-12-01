@@ -27,7 +27,14 @@ const treeData = [
   },
 ]
 
-const schema = createSchema({
+interface FormValues {
+  basic?: string
+  multiple?: string[]
+  checkable?: string[]
+  search?: string
+}
+
+const schema = createSchema<FormValues>({
   basic: f.TreeSelect({ title: '树选择', enum: treeData, componentProps: { treeDefaultExpandAll: true } }),
   multiple: f.TreeSelect({
     title: '多选',
@@ -54,8 +61,10 @@ const createInitialValues = () => ({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: createInitialValues() }))
-  const [readPrettyForm] = useState(() => createForm({ pattern: 'readPretty', values: createInitialValues() }))
+  const [form] = useState(() => createForm<FormValues>({ values: createInitialValues() }))
+  const [readPrettyForm] = useState(() =>
+    createForm<FormValues>({ pattern: 'readPretty', values: createInitialValues() })
+  )
 
   return (
     <OptionsProvider>

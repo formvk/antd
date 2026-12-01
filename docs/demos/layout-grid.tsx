@@ -11,7 +11,16 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  username?: string
+  email?: string
+  role?: 'admin' | 'guest'
+  city?: string
+  company?: string
+  remark?: string
+}
+
+const schema = createSchema<FormValues>({
   grid: f.FormGrid({
     componentProps: {
       minWidth: 220,
@@ -35,7 +44,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

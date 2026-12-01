@@ -1,5 +1,6 @@
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
+import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -20,7 +21,16 @@ const variantOptions: { label: string; value: Variant }[] = [
   { label: 'underlined', value: 'underlined' },
 ]
 
-const schema = createSchema({
+interface FormValues {
+  variant?: Variant
+  input?: string
+  number?: number
+  select?: 'demo' | 'other'
+  date?: Dayjs
+  password?: string
+}
+
+const schema = createSchema<FormValues>({
   // 顶部配置字段，值变化时把 variant 批量下发到其余字段
   variant: f.Segmented({
     title: '表单变体',
@@ -53,7 +63,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: { variant: 'outlined' } }))
+  const [form] = useState(() => createForm<FormValues>({ values: { variant: 'outlined' } }))
 
   return (
     <OptionsProvider>

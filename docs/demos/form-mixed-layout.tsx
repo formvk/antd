@@ -11,7 +11,14 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  name?: string
+  email?: string
+  company?: string
+  remark?: string
+}
+
+const schema = createSchema<FormValues>({
   name: f.Input({ title: '跟随 Form 的 horizontal' }),
   email: f.Input({ title: '单独 vertical', decoratorProps: { layout: 'vertical' } }),
   company: f.Input({ title: '单独 inline', decoratorProps: { layout: 'inline' } }),
@@ -19,7 +26,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

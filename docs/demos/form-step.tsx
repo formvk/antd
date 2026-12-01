@@ -17,7 +17,15 @@ const LAST_STEP = 2
 // compose 实例与 schema 都放在模块作用域，schema 保持静态
 const formStep = createFormStep()
 
-const schema = createSchema({
+interface FormValues {
+  username?: string
+  password?: string
+  email?: string
+  mobile?: string
+  remark?: string
+}
+
+const schema = createSchema<FormValues>({
   steps: f.FormStep({
     componentProps: { formStep },
     properties: {
@@ -46,7 +54,7 @@ const schema = createSchema({
 })
 
 const Demo = observer(() => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
   const [result, setResult] = useState('')
 
   return (

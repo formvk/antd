@@ -30,7 +30,17 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  vertical?: string
+  size?: string
+  tooltipText?: string
+  tooltipIcon?: string
+  col?: string
+  style?: string
+  popover?: string
+}
+
+const schema = createSchema<FormValues>({
   vertical: f.Input({
     title: '单项 vertical 布局',
     decoratorProps: { layout: 'vertical' },
@@ -77,7 +87,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

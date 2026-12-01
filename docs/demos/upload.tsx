@@ -12,7 +12,14 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  basic?: unknown[]
+  dragger?: unknown[]
+  multiple?: unknown[]
+  picture?: unknown[]
+}
+
+const schema = createSchema<FormValues>({
   basic: f.Upload({
     title: '基础上传',
     componentProps: {
@@ -49,7 +56,7 @@ const schema = createSchema({
 
 const Demo = () => {
   const [form] = useState(() =>
-    createForm({
+    createForm<FormValues>({
       values: {
         basic: [{ uid: '1', name: 'readme.md', status: 'done' }],
       },

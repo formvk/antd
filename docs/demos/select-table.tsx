@@ -18,8 +18,13 @@ const dataSource = [
   { key: 4, name: 'Dave', age: 35 },
 ]
 
+interface FormValues {
+  users?: number[]
+  single?: unknown
+}
+
 // schema 静态定义，dataSource 与过滤函数都放在模块作用域
-const schema = createSchema({
+const schema = createSchema<FormValues>({
   users: f.SelectTable(
     f.Object({
       name: f.Column({
@@ -63,7 +68,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: { users: [1], single: 2 } }))
+  const [form] = useState(() => createForm<FormValues>({ values: { users: [1], single: 2 } }))
 
   return (
     <OptionsProvider>

@@ -12,14 +12,19 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  name?: string
+  company?: string
+}
+
+const schema = createSchema<FormValues>({
   name: f.Input({ title: '姓名' }),
   company: f.Input({ title: '公司' }),
 })
 
 const Demo = observer(() => {
   const [form] = useState(() =>
-    createForm({
+    createForm<FormValues>({
       pattern: 'readPretty',
       values: { name: 'Alice', company: '' },
     })

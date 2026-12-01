@@ -11,7 +11,15 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  normal?: string
+  tooltip?: string
+  colon?: string
+  noLabel?: string
+  asterisk?: string
+}
+
+const schema = createSchema<FormValues>({
   normal: f.Input({
     title: '默认 label',
     decoratorProps: { extra: 'extra 会渲染在控件下方' },
@@ -36,7 +44,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

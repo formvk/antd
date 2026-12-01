@@ -11,7 +11,18 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  alignLeft?: string
+  alignRight?: string
+  width?: string
+  auto?: string
+  wrap?: number[]
+  fullness?: string
+  inset?: string
+  noBorder?: string
+}
+
+const schema = createSchema<FormValues>({
   alignLeft: f.Input({
     title: '控件左对齐（默认）',
     decoratorProps: { wrapperAlign: 'left' },
@@ -55,7 +66,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

@@ -12,7 +12,16 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  name?: string
+  email?: string
+  mobile?: string
+  company?: string
+  city?: string
+  address?: string
+}
+
+const schema = createSchema<FormValues>({
   grid: f.FormGrid({
     componentProps: {
       // 按断点取值：<= 480px 单列，<= 800px 两列，其余最多四列
@@ -33,7 +42,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
   const [width, setWidth] = useState(620)
 
   return (

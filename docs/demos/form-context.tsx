@@ -19,17 +19,26 @@ interface IUserValue {
   age?: number
 }
 
-const mainSchema = createSchema({
+interface FormValues {
+  group?: string
+}
+
+interface UserFormValues {
+  name?: string
+  age?: number
+}
+
+const mainSchema = createSchema<FormValues>({
   group: f.Input({ title: '分组名称', required: true }),
 })
 
-const userSchema = createSchema({
+const userSchema = createSchema<UserFormValues>({
   name: f.Input({ title: '用户名', required: true }),
   age: f.InputNumber({ title: '年龄', required: true }),
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
   const [users, setUsers] = useState<IUserValue[]>([])
   const [result, setResult] = useState('')
   // 弹窗表单提交后回写主表单所在页面的数据，实现多表单联动

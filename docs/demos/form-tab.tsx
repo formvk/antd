@@ -11,7 +11,15 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  name?: string
+  email?: string
+  city?: string
+  password?: string
+  confirm?: string
+}
+
+const schema = createSchema<FormValues>({
   tabs: f.FormTab({
     properties: {
       user: f.TabPane({
@@ -34,7 +42,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
 
   return (
     <OptionsProvider>

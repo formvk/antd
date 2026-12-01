@@ -1,6 +1,7 @@
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
 import { Checkbox } from 'antd'
+import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -12,7 +13,16 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  username?: string
+  role?: 'admin' | 'guest'
+  birthday?: Dayjs | string
+  enabled?: boolean
+  hobbies?: string[]
+  gender?: 'male' | 'female'
+}
+
+const schema = createSchema<FormValues>({
   username: f.Input({ title: '用户名' }),
   role: f.Select({
     title: '角色',
@@ -40,7 +50,7 @@ const schema = createSchema({
   }),
 })
 
-const initialValues = {
+const initialValues: FormValues = {
   username: 'Alice',
   role: 'admin',
   birthday: '1995-06-01',
@@ -50,7 +60,7 @@ const initialValues = {
 }
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ pattern: 'disabled', values: initialValues }))
+  const [form] = useState(() => createForm<FormValues>({ pattern: 'disabled', values: initialValues }))
   const [disabled, setDisabled] = useState(true)
 
   return (

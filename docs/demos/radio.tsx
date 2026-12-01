@@ -11,7 +11,13 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  group?: 'a' | 'b' | 'c'
+  buttonGroup?: 'day' | 'week' | 'month'
+  single?: boolean
+}
+
+const schema = createSchema<FormValues>({
   group: f.RadioGroup({
     title: '单选组',
     enum: [
@@ -38,15 +44,17 @@ const schema = createSchema({
   }),
 })
 
-const createInitialValues = () => ({
+const createInitialValues = (): FormValues => ({
   group: 'b',
   buttonGroup: 'week',
   single: true,
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: createInitialValues() }))
-  const [readPrettyForm] = useState(() => createForm({ pattern: 'readPretty', values: createInitialValues() }))
+  const [form] = useState(() => createForm<FormValues>({ values: createInitialValues() }))
+  const [readPrettyForm] = useState(() =>
+    createForm<FormValues>({ pattern: 'readPretty', values: createInitialValues() })
+  )
 
   return (
     <OptionsProvider>

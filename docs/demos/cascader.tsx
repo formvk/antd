@@ -27,7 +27,13 @@ const options = [
   },
 ]
 
-const schema = createSchema({
+interface FormValues {
+  basic?: string[]
+  changeOnSelect?: string[]
+  multiple?: string[][]
+}
+
+const schema = createSchema<FormValues>({
   basic: f.Cascader({ title: '级联选择', enum: options }),
   changeOnSelect: f.Cascader({
     title: '选择任意一级',
@@ -48,8 +54,10 @@ const createInitialValues = () => ({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: createInitialValues() }))
-  const [readPrettyForm] = useState(() => createForm({ pattern: 'readPretty', values: createInitialValues() }))
+  const [form] = useState(() => createForm<FormValues>({ values: createInitialValues() }))
+  const [readPrettyForm] = useState(() =>
+    createForm<FormValues>({ pattern: 'readPretty', values: createInitialValues() })
+  )
 
   return (
     <OptionsProvider>

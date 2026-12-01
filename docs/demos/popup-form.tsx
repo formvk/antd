@@ -13,12 +13,21 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  username?: string
+  email?: string
+}
+
+const schema = createSchema<FormValues>({
   username: f.Input({ title: '用户名', required: true }),
   email: f.Input({ title: '邮箱', required: true }),
 })
 
-const configSchema = createSchema({
+interface ConfigFormValues {
+  type: 'modal' | 'drawer'
+}
+
+const configSchema = createSchema<ConfigFormValues>({
   type: f.Segmented({
     title: '容器类型',
     enum: [
@@ -31,7 +40,7 @@ const configSchema = createSchema({
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 const Demo = observer(() => {
-  const [configForm] = useState(() => createForm({ values: { type: 'modal' } }))
+  const [configForm] = useState(() => createForm<ConfigFormValues>({ values: { type: 'modal' } }))
   const [result, setResult] = useState('')
   const [popup] = useState(
     () =>
@@ -41,7 +50,7 @@ const Demo = observer(() => {
         return true
       })
   )
-  const type = configForm.values.type as 'modal' | 'drawer'
+  const type = configForm.values.type
 
   return (
     <OptionsProvider>

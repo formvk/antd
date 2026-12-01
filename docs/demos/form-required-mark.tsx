@@ -14,7 +14,13 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 // $self.required 保证只有必填字段显示星号，requiredMark 控制整体是否展示
 const asterisk = '{{$values.requiredMark ? $self.required : false}}'
 
-const schema = createSchema({
+interface FormValues {
+  requiredMark?: boolean
+  username?: string
+  nickname?: string
+}
+
+const schema = createSchema<FormValues>({
   requiredMark: f.RadioGroup({
     title: '必选样式',
     enum: [
@@ -35,7 +41,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: { requiredMark: true } }))
+  const [form] = useState(() => createForm<FormValues>({ values: { requiredMark: true } }))
 
   return (
     <OptionsProvider>

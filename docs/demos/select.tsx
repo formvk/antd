@@ -11,7 +11,13 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  single?: 'a' | 'b'
+  multiple?: ('react' | 'vue' | 'angular')[]
+  search?: 'hangzhou' | 'shanghai' | 'beijing'
+}
+
+const schema = createSchema<FormValues>({
   single: f.Select({
     title: '单选',
     enum: [
@@ -45,15 +51,17 @@ const schema = createSchema({
   }),
 })
 
-const createInitialValues = () => ({
+const createInitialValues = (): FormValues => ({
   single: 'a',
   multiple: ['react', 'vue'],
   search: 'hangzhou',
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: createInitialValues() }))
-  const [readPrettyForm] = useState(() => createForm({ pattern: 'readPretty', values: createInitialValues() }))
+  const [form] = useState(() => createForm<FormValues>({ values: createInitialValues() }))
+  const [readPrettyForm] = useState(() =>
+    createForm<FormValues>({ pattern: 'readPretty', values: createInitialValues() })
+  )
 
   return (
     <OptionsProvider>

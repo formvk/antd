@@ -13,7 +13,14 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+type FormValues = {
+  username?: string
+  profile?: {
+    email?: string
+  }
+}
+
+const schema = createSchema<FormValues>({
   username: f.Input({ title: '用户名', required: true }),
   profile: f.Object({
     email: f.Input({ title: '邮箱', format: 'email' }),
@@ -34,7 +41,7 @@ const ValuesSync = ({ onChange }: { onChange: (values: Record<string, unknown>) 
 
 const Demo = () => {
   const [form] = useState(() =>
-    createForm({
+    createForm<FormValues>({
       values: {
         username: 'Ant Design',
         profile: { email: 'antd@example.com' },

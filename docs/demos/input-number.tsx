@@ -11,7 +11,14 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  basic?: number
+  step?: number
+  precision?: number
+  formatter?: number
+}
+
+const schema = createSchema<FormValues>({
   basic: f.InputNumber({ title: '基础数字', componentProps: { min: 0, max: 100 } }),
   step: f.InputNumber({ title: '步长 5', componentProps: { step: 5 } }),
   precision: f.InputNumber({ title: '保留两位小数', componentProps: { precision: 2, step: 0.01 } }),
@@ -33,8 +40,10 @@ const createInitialValues = () => ({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: createInitialValues() }))
-  const [readPrettyForm] = useState(() => createForm({ pattern: 'readPretty', values: createInitialValues() }))
+  const [form] = useState(() => createForm<FormValues>({ values: createInitialValues() }))
+  const [readPrettyForm] = useState(() =>
+    createForm<FormValues>({ pattern: 'readPretty', values: createInitialValues() })
+  )
 
   return (
     <OptionsProvider>

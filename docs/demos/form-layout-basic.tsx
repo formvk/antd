@@ -19,7 +19,14 @@ const layouts: { label: string; value: Layout }[] = [
   { label: 'inline', value: 'inline' },
 ]
 
-const schema = createSchema({
+interface FormValues {
+  layout: Layout
+  username?: string
+  role?: 'admin' | 'guest'
+  remark?: string
+}
+
+const schema = createSchema<FormValues>({
   // 顶部配置字段，直接消费表单数据驱动表单布局
   layout: f.Segmented({
     title: 'layout',
@@ -37,11 +44,11 @@ const schema = createSchema({
 })
 
 const Demo = observer(() => {
-  const [form] = useState(() => createForm({ values: { layout: 'horizontal' } }))
+  const [form] = useState(() => createForm<FormValues>({ values: { layout: 'horizontal' } }))
 
   return (
     <OptionsProvider>
-      <Form form={form} layout={form.values.layout as Layout}>
+      <Form form={form} layout={form.values.layout}>
         <SchemaField schema={schema} />
       </Form>
     </OptionsProvider>

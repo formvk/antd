@@ -20,8 +20,18 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 // 通过表达式把下拉框的值绑定到各字段的 feedbackLayout
 const valuesExp = createExpression<{ feedbackLayout: FeedbackLayout }>('$values')
 
+interface FormValues {
+  feedbackLayout?: FeedbackLayout
+  error?: string
+  warning?: string
+  success?: string
+  pending?: string
+  customIcon?: string
+  customErrorIcon?: string
+}
+
 // schema 保持静态，feedbackLayout 由表达式驱动
-const schema = createSchema({
+const schema = createSchema<FormValues>({
   feedbackLayout: f.Select({
     title: 'feedbackLayout',
     enum: [
@@ -85,7 +95,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: { feedbackLayout: 'loose' } }))
+  const [form] = useState(() => createForm<FormValues>({ values: { feedbackLayout: 'loose' } }))
 
   return (
     <OptionsProvider>

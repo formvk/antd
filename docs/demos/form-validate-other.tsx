@@ -1,6 +1,7 @@
 import { Form, Reset, Submit, arrayComponents, fieldComponents, voidComponents } from '@formvk/antd'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/react'
 import { Space } from 'antd'
+import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
 import { withDemoTheme } from './DemoTheme'
@@ -12,7 +13,18 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  select?: string
+  colors?: string[]
+  gender?: string
+  size?: string
+  hobbies?: string[]
+  enabled?: boolean
+  date?: Dayjs
+  upload?: unknown[]
+}
+
+const schema = createSchema<FormValues>({
   select: f.Select({
     title: 'Select',
     required: true,
@@ -70,7 +82,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
   const [result, setResult] = useState('')
 
   return (

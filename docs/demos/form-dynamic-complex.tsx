@@ -11,7 +11,20 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface ProjectMember {
+  name?: string
+}
+
+interface Project {
+  name?: string
+  members?: ProjectMember[]
+}
+
+interface FormValues {
+  projects?: Project[]
+}
+
+const schema = createSchema<FormValues>({
   projects: f.ArrayCards(
     f.Object({
       index: f.Index(),
@@ -39,7 +52,7 @@ const schema = createSchema({
 
 const Demo = () => {
   const [form] = useState(() =>
-    createForm({
+    createForm<FormValues>({
       values: {
         projects: [{ name: '表单引擎', members: [{ name: 'Alice' }, { name: 'Bob' }] }],
       },

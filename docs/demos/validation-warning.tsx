@@ -13,7 +13,12 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
-const schema = createSchema({
+interface FormValues {
+  username?: string
+  age?: number
+}
+
+const schema = createSchema<FormValues>({
   username: f.Input({
     title: '用户名',
     required: true,
@@ -37,7 +42,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
   const [result, setResult] = useState('')
 
   return (

@@ -11,13 +11,18 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
   defaultDecorator: 'FormItem',
 })
 
-const schema = createSchema({
+interface FormValues {
+  name?: string
+  age?: number
+}
+
+const schema = createSchema<FormValues>({
   name: f.Input({ title: '姓名（监听）' }),
   age: f.InputNumber({ title: '年龄（不监听）' }),
 })
 
 const Demo = observer(() => {
-  const [form] = useState(() => createForm())
+  const [form] = useState(() => createForm<FormValues>())
   // observer 内读取字段值，对应 antd 的 Form.useWatch
   const name = form.getValuesIn('name') as string | undefined
 

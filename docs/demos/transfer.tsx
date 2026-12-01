@@ -16,7 +16,11 @@ const options = Array.from({ length: 8 }).map((_, index) => ({
   value: String(index),
 }))
 
-const schema = createSchema({
+interface FormValues {
+  members?: string[]
+}
+
+const schema = createSchema<FormValues>({
   members: f.Transfer({
     title: '选择成员',
     enum: options,
@@ -28,7 +32,7 @@ const schema = createSchema({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm({ values: { members: ['1', '3'] } }))
+  const [form] = useState(() => createForm<FormValues>({ values: { members: ['1', '3'] } }))
 
   return (
     <OptionsProvider>
