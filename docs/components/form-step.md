@@ -1,6 +1,6 @@
 # FormStep
 
-分步表单容器，每个步骤通过 `StepPane` 声明，步骤条的 `title` / `description` / `icon` 等属性与 antd `Steps` 一致。步骤切换由 `createFormStep` 受控实例驱动，并内置每步校验。
+分步表单容器，每个步骤通过 `StepPane` 声明。步骤条的 `title` / `description` 直接读取 StepPane schema 的同名字段，其余属性与 antd `Steps` 一致。步骤切换由 `createFormStep` 受控实例驱动，并内置每步校验。
 
 <demo react="../demos/form-step.tsx" title="FormStep 示例" description="上一步、下一步、校验与提交" />
 
@@ -23,7 +23,7 @@
 
 | 子组件 | 说明 |
 | --- | --- |
-| `StepPane` | 步骤面板，`componentProps` 同 antd [`StepProps`](https://ant.design/components/steps-cn#step)（`title`、`description`、`icon` 等） |
+| `StepPane` | 步骤面板；`title` / `description` 默认读取 schema 同名字段，`componentProps` 可覆盖，并支持 antd [`StepProps`](https://ant.design/components/steps-cn#step) 的其余属性（如 `icon`） |
 
 ### 受控实例
 
@@ -49,13 +49,14 @@ const schema = createSchema({
     componentProps: { formStep },
     properties: {
       first: f.StepPane({
-        componentProps: { title: '基本信息', description: '填写账号信息' },
+        title: '基本信息',
+        description: '填写账号信息',
         properties: {
           username: f.Input({ title: '用户名', required: true }),
         },
       }),
       second: f.StepPane({
-        componentProps: { title: '联系方式' },
+        title: '联系方式',
         properties: {
           email: f.Input({ title: '邮箱', required: true }),
         },

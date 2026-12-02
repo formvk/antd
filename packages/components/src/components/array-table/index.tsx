@@ -56,7 +56,10 @@ const SortableBodyRaw = SortableContainer<
   HTMLAttributes<HTMLTableSectionElement> & {
     tbodyRef: Ref<HTMLTableSectionElement>
   }
->(({ tbodyRef, ...props }) => <tbody {...props} ref={tbodyRef} />)
+>((props: HTMLAttributes<HTMLTableSectionElement> & { tbodyRef: Ref<HTMLTableSectionElement> }) => {
+  const { tbodyRef, ...restProps } = props
+  return <tbody {...restProps} ref={tbodyRef} />
+})
 const SortableBody = forwardRef<
   HTMLTableSectionElement,
   HTMLAttributes<HTMLTableSectionElement> & ISortableContainerProps

@@ -27,9 +27,11 @@ form.pattern = 'editable'
 | `InputNumber` | `TextInputNumber` | 数字，保留 `formatter` |
 | `Select` / `RadioGroup` / `CheckboxGroup` | `TextSelect` | 选项 label，多值以 Tag 展示 |
 | `TreeSelect` | `TextTreeSelect` | 节点 title |
-| `Cascader` | `TextCascader` | 路径以 `/` 连接 |
+| `Cascader` | `TextCascader` | 路径以 `/` 连接，每个选中项以 Tag 展示 |
 | `DatePicker` / `DateRangePicker` | `TextDatePicker` / `TextDateRangePicker` | 按 `format` 格式化 |
 | `TimePicker` / `TimeRangePicker` | `TextTimePicker` / `TextTimeRangePicker` | 按 `format` 格式化 |
+
+`Select` / `TreeSelect` / `Cascader` 的阅读态支持 `maxTagCount`：传入数字时超出部分折叠为 `+N` 标签，hover 时通过 Popover 展示剩余标签；`'responsive'` 在阅读态下无法测量布局，按不限制处理。
 
 `Switch`、`Transfer`、`Upload` 没有内置阅读态，`readPretty` 下仍渲染组件本身，需要自行用 `Text` 封装。
 

@@ -20,34 +20,34 @@ export interface IHelpProps {
 
 // 帮助信息收起 / 展开动画：容器常驻，切换 open 类触发 grid-template-rows 过渡；
 // 收起时保留上一次的文本，保证收缩过程中内容仍然可见。
-export const Help: FC<IHelpProps> = ({ prefixCls, status, text, className, style, contentClassName, contentStyle }) => {
-  const resolvedPrefixCls = usePrefixCls('formvk-item', { prefixCls })
+export const Help: FC<IHelpProps> = props => {
+  const resolvedPrefixCls = usePrefixCls('formvk-item', { prefixCls: props.prefixCls })
   const [hashId, cssVarCls] = useHelpStyle(resolvedPrefixCls, `${resolvedPrefixCls}-help`)
   // 记录上一次非空文本，用于收起动画期间继续展示
-  const [lastText, setLastText] = useState<ReactNode>(text)
-  if (text && text !== lastText) {
-    setLastText(text)
+  const [lastText, setLastText] = useState<ReactNode>(props.text)
+  if (props.text && props.text !== lastText) {
+    setLastText(props.text)
   }
-  const open = !!text
-  const displayText = text || lastText
+  const open = !!props.text
+  const displayText = props.text || lastText
 
   return (
     <div
       aria-hidden={!open}
-      data-formvk-help={status || undefined}
+      data-formvk-help={props.status || undefined}
       className={cls(
         {
           [`${resolvedPrefixCls}-help`]: true,
-          [`${resolvedPrefixCls}-${status}-help`]: !!status,
+          [`${resolvedPrefixCls}-${props.status}-help`]: !!props.status,
           [`${resolvedPrefixCls}-help-open`]: open,
         },
-        className,
+        props.className,
         hashId,
         cssVarCls
       )}
-      style={style}
+      style={props.style}
     >
-      <div className={cls(`${resolvedPrefixCls}-help-content`, contentClassName)} style={contentStyle}>
+      <div className={cls(`${resolvedPrefixCls}-help-content`, props.contentClassName)} style={props.contentStyle}>
         {displayText}
       </div>
     </div>

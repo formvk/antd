@@ -2,7 +2,7 @@ import type { Field } from '@formvk/core'
 import { useField } from '@formvk/react'
 import { observer, type ReactFC } from '@formvk/reactive-react'
 import { isArr, isValid, toArr } from '@formvk/shared'
-import { Space, Tag } from 'antd'
+import { Popover, Space, Tag } from 'antd'
 import type {
   CascaderProps,
   DatePickerProps,
@@ -23,6 +23,47 @@ import { formatDayjsValue, usePrefixCls } from '../../shared'
 import { useStyle } from './style'
 
 export { Placeholder, PlaceholderContext, usePlaceholder } from '../../hooks'
+
+interface IReadPrettyTag {
+  key: string | number
+  label: ReactNode
+}
+
+interface ReadPrettyTagsProps {
+  tags: IReadPrettyTag[]
+  maxTagCount?: number | 'responsive'
+}
+
+/**
+ * 阅读态标签列表：超过 maxTagCount 的部分折叠为 `+N`，
+ * hover 时通过 Popover 展示剩余标签。
+ */
+const ReadPrettyTags: FC<ReadPrettyTagsProps> = props => {
+  // 阅读态没有布局测量能力，'responsive' 视为不限制
+  const limit = typeof props.maxTagCount === 'number' ? Math.max(0, props.maxTagCount) : props.tags.length
+  const visibleTags = props.tags.slice(0, limit)
+  const restTags = props.tags.slice(limit)
+  return (
+    <>
+      {visibleTags.map(tag => (
+        <Tag key={tag.key}>{tag.label}</Tag>
+      ))}
+      {restTags.length > 0 && (
+        <Popover
+          content={
+            <Space size={[4, 4]} wrap>
+              {restTags.map(tag => (
+                <Tag key={tag.key}>{tag.label}</Tag>
+              ))}
+            </Space>
+          }
+        >
+          <Tag>+{restTags.length}</Tag>
+        </Popover>
+      )}
+    </>
+  )
+}
 
 export const TextInput: FC<PropsWithChildren<InputProps>> = observer(props => {
   const prefixCls = usePrefixCls('form-text', props)
@@ -98,10 +139,15 @@ export const TextSelect: FC<PropsWithChildren<SelectProps<any>>> = observer(prop
   const getLabels = () => {
     const selected = getSelected()
     if (!selected.length) return placeholder
-    return selected.map((item, key) => {
-      /* eslint-disable-next-line react/no-array-index-key */
-      return <Tag key={key}>{getLabel(item)}</Tag>
-    })
+    return (
+      <ReadPrettyTags
+        maxTagCount={props.maxTagCount}
+        tags={selected.map((item, key) => ({
+          key: item?.value ?? key,
+          label: getLabel(item),
+        }))}
+      />
+    )
   }
   return (
     <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
@@ -118,7 +164,8 @@ export const TextTreeSelect: FC<PropsWithChildren<TreeSelectProps<any>>> = obser
   const dataSource = field?.dataSource?.length ? field.dataSource : props?.treeData?.length ? props.treeData : []
   const getSelected = () => {
     const value = props.value
-    if (props.multiple) {
+    // treeCheckable 模式下值同样为数组，需与 multiple 一样按多值处理
+    if (props.multiple || props.treeCheckable) {
       if (props.labelInValue) {
         return isArr(value) ? value : []
       } else {
@@ -126,19 +173,20 @@ export const TextTreeSelect: FC<PropsWithChildren<TreeSelectProps<any>>> = obser
       }
     } else {
       if (props.labelInValue) {
-        return value ? [value] : []
+        return isValid(value) ? [value] : []
       } else {
-        return value ? [{ label: value, value }] : []
+        return isValid(value) ? [{ label: value, value }] : []
       }
     }
   }
 
   const findLabel = (value: any, treeData: any[], treeNodeLabelProp?: string): ReactNode => {
     const valueKey = props.fieldNames?.value || 'value'
+    const labelKey = treeNodeLabelProp || props.fieldNames?.label || 'title'
     for (let i = 0; i < treeData?.length; i++) {
       const item = treeData[i]
       if (item?.[valueKey] === value) {
-        return item?.label ?? item[treeNodeLabelProp as string]
+        return item?.[labelKey]
       } else {
         const childLabel: ReactNode = findLabel(value, item?.children, treeNodeLabelProp)
         if (childLabel) return childLabel
@@ -149,10 +197,15 @@ export const TextTreeSelect: FC<PropsWithChildren<TreeSelectProps<any>>> = obser
   const getLabels = () => {
     const selected = getSelected()
     if (!selected?.length) return <Tag>{placeholder}</Tag>
-    return selected.map(({ value, label }, key) => {
-      /* eslint-disable-next-line react/no-array-index-key */
-      return <Tag key={key}>{findLabel(value, dataSource, props.treeNodeLabelProp) || label || placeholder}</Tag>
-    })
+    return (
+      <ReadPrettyTags
+        maxTagCount={props.maxTagCount}
+        tags={selected.map(({ value, label }, key) => ({
+          key: value ?? key,
+          label: findLabel(value, dataSource, props.treeNodeLabelProp) || label || placeholder,
+        }))}
+      />
+    )
   }
   return (
     <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
@@ -191,17 +244,20 @@ export const TextCascader: FC<PropsWithChildren<CascaderProps<any>>> = observer(
   const getSelected = () => {
     const val = toArr(props.value)
     // unified conversion to multi selection mode
-    return props.multiple ? val : [val]
+    return props.multiple ? val : val.length ? [val] : []
   }
   const getLabels = () => {
-    const selected = getSelected()
-    const values = findSelectedItems(dataSource, selected)
-    const labels = values
-      .map((val: Array<DefaultOptionType>) => {
-        return val.map(item => item.label).join('/')
-      })
-      .join(' ')
-    return labels || placeholder
+    const values = findSelectedItems(dataSource, getSelected()).filter(val => val.length)
+    if (!values.length) return placeholder
+    return (
+      <ReadPrettyTags
+        maxTagCount={props.maxTagCount}
+        tags={values.map((val, key) => ({
+          key,
+          label: val.map(item => item.label).join('/'),
+        }))}
+      />
+    )
   }
   return (
     <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>

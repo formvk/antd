@@ -30,12 +30,13 @@ export const createFormGrid = (props: IFormGridProps) => {
 export { useFormGrid } from '../../hooks'
 
 const InternalFormGrid = observer(
-  ({ children, className, style, ...props }: PropsWithChildren<IFormGridProps>) => {
+  (props: PropsWithChildren<IFormGridProps>) => {
+    const { children, className, style, ...restProps } = props
     const layout = useFormLayout()
     const options = {
       columnGap: layout?.gridColumnGap ?? 8,
       rowGap: layout?.gridRowGap ?? 4,
-      ...props,
+      ...restProps,
     }
     // 以 Grid.id 序列化结果作为重建依据（对齐参考实现 useMemo([Grid.id(options)]) 的语义），
     // 用渲染期 state 调整替代 effect/useMemo 复杂依赖表达式，满足 react-hooks 静态检查
@@ -52,10 +53,10 @@ const InternalFormGrid = observer(
     }
     const grid = gridState.grid
     const ref = useRef<HTMLDivElement>(null)
-    const prefixCls = usePrefixCls('formvk-grid', props)
+    const prefixCls = usePrefixCls('formvk-grid', restProps)
 
     const [hashId, cssVarCls] = useStyle(prefixCls)
-    const dataProps = pickDataProps(props)
+    const dataProps = pickDataProps(restProps)
     useLayoutEffect(() => {
       if (ref.current) {
         return grid.connect(ref.current)
@@ -83,9 +84,10 @@ const InternalFormGrid = observer(
   }
 )
 
-export const GridColumn: FC<PropsWithChildren<IGridColumnProps>> = observer(({ gridSpan = 1, children, ...props }) => {
+export const GridColumn: FC<PropsWithChildren<IGridColumnProps>> = observer(props => {
+  const { gridSpan = 1, children, ...restProps } = props
   return (
-    <div {...props} style={props.style} data-grid-span={gridSpan}>
+    <div {...restProps} style={props.style} data-grid-span={gridSpan}>
       {children}
     </div>
   )

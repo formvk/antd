@@ -20,7 +20,8 @@ export interface ISortableContainerProps {
 export function SortableContainer<T extends HTMLAttributes<HTMLElement>>(
   Component: ReactFC<T>
 ): ReactFC<ISortableContainerProps & T> {
-  return function SortableContainerComponent({ list, start = 0, accessibility, onSortStart, onSortEnd, ...props }) {
+  return function SortableContainerComponent(props: ISortableContainerProps & T) {
+    const { list, start = 0, accessibility, onSortStart, onSortEnd, ...restProps } = props
     const handleSortEnd = (event: DragEndEvent) => {
       const { active, over } = event
       if (!over) return
@@ -35,7 +36,7 @@ export function SortableContainer<T extends HTMLAttributes<HTMLElement>>(
     return (
       <DndContext accessibility={accessibility} onDragStart={onSortStart} onDragEnd={handleSortEnd}>
         <SortableContext items={list.map((_, index) => index + start + 1)} strategy={verticalListSortingStrategy}>
-          <Component {...(props as unknown as T)}>{props.children}</Component>
+          <Component {...(restProps as unknown as T)}>{props.children}</Component>
         </SortableContext>
       </DndContext>
     )
@@ -50,7 +51,8 @@ export interface ISortableElementProps {
 export function SortableElement<T extends HTMLAttributes<HTMLElement>>(
   Component: ReactFC<T>
 ): ReactFC<T & ISortableElementProps> {
-  return function SortableElementComponent({ index = 0, lockAxis, ...props }) {
+  return function SortableElementComponent(props: T & ISortableElementProps) {
+    const { index = 0, lockAxis, ...restProps } = props
     const sortable = useSortable({
       id: index + 1,
     })
@@ -103,7 +105,7 @@ export function SortableElement<T extends HTMLAttributes<HTMLElement>>(
       <SortableItemContext.Provider value={sortable}>
         {
           Component({
-            ...props,
+            ...restProps,
             style,
             ref: setNodeRef,
           } as unknown as T) as ReactElement

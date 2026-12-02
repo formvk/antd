@@ -66,7 +66,8 @@ const insertActiveKeys = (activeKeys: string[], index: number) => {
   }, [])
 }
 
-const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(({ itemSchemaMode, renderTitle, ...props }) => {
+const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
+  const { itemSchemaMode, renderTitle, ...restProps } = props
   const field = useField<ArrayField>()
   if (!field) return null
   const dataSource = Array.isArray(field.value) ? field.value : []
@@ -104,7 +105,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(({ itemSche
   const renderItems = () => {
     return (
       <Collapse
-        {...props}
+        {...restProps}
         activeKey={activeKeys}
         onChange={(keys: string[]) => {
           setActiveKeys(toArr(keys))

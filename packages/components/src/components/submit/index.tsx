@@ -13,13 +13,14 @@ export interface ISubmitProps extends ButtonProps {
 }
 
 export const Submit: FC<PropsWithChildren<ISubmitProps>> = observer(
-  ({ onSubmit, onSubmitFailed, onSubmitSuccess, ...props }: ISubmitProps) => {
+  (props: ISubmitProps) => {
+    const { onSubmit, onSubmitFailed, onSubmitSuccess, ...restProps } = props
     const form = useParentForm()
     return (
       <Button
         htmlType={onSubmit ? 'button' : 'submit'}
         type="primary"
-        {...props}
+        {...restProps}
         loading={props.loading !== undefined ? props.loading : form?.submitting}
         onClick={e => {
           if (props.onClick) {

@@ -23,8 +23,12 @@ const useIsDark = () => {
   return isDark
 }
 
+interface IDemoThemeProps {
+  children?: ReactNode
+}
+
 /** 让 demo 跟随 VitePress 明暗模式，在沙箱中回退为 antd 默认亮色主题 */
-export const DemoTheme: FC<{ children?: ReactNode }> = ({ children }) => {
+export const DemoTheme: FC<IDemoThemeProps> = props => {
   const isDark = useIsDark()
 
   return (
@@ -34,7 +38,7 @@ export const DemoTheme: FC<{ children?: ReactNode }> = ({ children }) => {
         token: { fontFamily: 'inherit' },
       }}
     >
-      <OptionsProvider>{children}</OptionsProvider>
+      <OptionsProvider>{props.children}</OptionsProvider>
     </ConfigProvider>
   )
 }

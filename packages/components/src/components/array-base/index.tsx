@@ -77,8 +77,9 @@ const InternalArrayBase: ReactFC<IArrayBaseProps> = props => {
   return <ArrayBaseContext.Provider value={contextValue}>{props.children}</ArrayBaseContext.Provider>
 }
 
-export const ArrayBaseItem: ReactFC<IArrayBaseItemProps> = ({ children, ...props }) => {
-  return <ItemContext.Provider value={props}>{children}</ItemContext.Provider>
+export const ArrayBaseItem: ReactFC<IArrayBaseItemProps> = props => {
+  const { children, ...restProps } = props
+  return <ItemContext.Provider value={restProps}>{children}</ItemContext.Provider>
 }
 
 const InternalSortHandle = SortableHandle(props => {
@@ -153,7 +154,8 @@ export const Addition = observer<IAdditionProps>(
   { displayName: 'Addition' }
 )
 export const Copy = observer<CopyProps & { ref?: Ref<HTMLButtonElement> }, { forwardRef: true; displayName: string }>(
-  ({ ref, copyRecord, ...props }) => {
+  (props: CopyProps & { ref?: Ref<HTMLButtonElement> }) => {
+    const { ref, copyRecord, ...restProps } = props
     const self = useField()
     const array = useArray()
     const index = useIndex(props.index) || 0
@@ -164,7 +166,7 @@ export const Copy = observer<CopyProps & { ref?: Ref<HTMLButtonElement> }, { for
     return (
       <Button
         type="text"
-        {...props}
+        {...restProps}
         style={{
           padding: '0 0 0 6px',
           width: 'auto',
@@ -212,7 +214,8 @@ export const Remove = observer<
   CommonProps & { ref?: Ref<HTMLButtonElement> },
   { forwardRef: true; displayName: string }
 >(
-  ({ ref, ...props }) => {
+  (props: CommonProps & { ref?: Ref<HTMLButtonElement> }) => {
+    const { ref, ...restProps } = props
     const index = useIndex(props.index)
     const self = useField()
     const array = useArray()
@@ -224,7 +227,7 @@ export const Remove = observer<
     return (
       <Button
         type="text"
-        {...props}
+        {...restProps}
         style={{
           padding: '0 0 0 6px',
           width: 'auto',
@@ -263,7 +266,8 @@ export const MoveDown = observer<
   CommonProps & { ref?: Ref<HTMLButtonElement> },
   { forwardRef: true; displayName: string }
 >(
-  ({ ref, ...props }) => {
+  (props: CommonProps & { ref?: Ref<HTMLButtonElement> }) => {
+    const { ref, ...restProps } = props
     const index = useIndex(props.index)
     const self = useField()
     const array = useArray()
@@ -273,7 +277,7 @@ export const MoveDown = observer<
     return (
       <Button
         type="text"
-        {...props}
+        {...restProps}
         style={{
           padding: '0 0 0 6px',
           width: 'auto',
@@ -310,7 +314,8 @@ export const MoveUp = observer<
   CommonProps & { ref?: Ref<HTMLButtonElement> },
   { forwardRef: true; displayName: string }
 >(
-  ({ ref, ...props }) => {
+  (props: CommonProps & { ref?: Ref<HTMLButtonElement> }) => {
+    const { ref, ...restProps } = props
     const index = useIndex(props.index)
     const self = useField()
     const array = useArray()
@@ -320,7 +325,7 @@ export const MoveUp = observer<
     return (
       <Button
         type="text"
-        {...props}
+        {...restProps}
         style={{
           padding: '0 0 0 6px',
           width: 'auto',

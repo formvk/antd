@@ -40,56 +40,55 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
   return tab
 })
 
-export const ArrayTabs: FC<PropsWithChildren<IArrayTabsProps>> = observer(
-  ({ itemSchemaMode, renderTitle, ...props }) => {
-    const field = useField<ArrayField>()
-    const schema = useFieldSchema()
-    const [activeKey, setActiveKey] = useState('tab-0')
-    if (!field) return null
-    const value = Array.isArray(field.value) ? field.value : []
-    const dataSource = value?.length ? value : [{}]
-    const getKey = (index: number) => String(field.getRecordKey(index))
-    const tabKeys = dataSource.map((_, index) => getKey(index))
-    const onEdit = (targetKey: any, type: 'add' | 'remove') => {
-      if (type === 'add') {
-        const id = dataSource.length
-        if (field?.value?.length) {
-          field.push(null)
-        } else {
-          field.push(null, null)
-        }
-        setActiveKey(getKey(id))
-      } else if (type === 'remove') {
-        const index = dataSource.findIndex((_, i) => getKey(i) === String(targetKey))
-        if (index < 0) return
-        if (index - 1 > -1) {
-          setActiveKey(getKey(index - 1))
-        }
-        field.remove(index)
+export const ArrayTabs: FC<PropsWithChildren<IArrayTabsProps>> = observer(props => {
+  const { itemSchemaMode, renderTitle, ...restProps } = props
+  const field = useField<ArrayField>()
+  const schema = useFieldSchema()
+  const [activeKey, setActiveKey] = useState('tab-0')
+  if (!field) return null
+  const value = Array.isArray(field.value) ? field.value : []
+  const dataSource = value?.length ? value : [{}]
+  const getKey = (index: number) => String(field.getRecordKey(index))
+  const tabKeys = dataSource.map((_, index) => getKey(index))
+  const onEdit = (targetKey: any, type: 'add' | 'remove') => {
+    if (type === 'add') {
+      const id = dataSource.length
+      if (field?.value?.length) {
+        field.push(null)
+      } else {
+        field.push(null, null)
       }
+      setActiveKey(getKey(id))
+    } else if (type === 'remove') {
+      const index = dataSource.findIndex((_, i) => getKey(i) === String(targetKey))
+      if (index < 0) return
+      if (index - 1 > -1) {
+        setActiveKey(getKey(index - 1))
+      }
+      field.remove(index)
     }
-
-    return (
-      <Tabs
-        {...props}
-        activeKey={tabKeys.includes(activeKey) ? activeKey : tabKeys[0]}
-        onChange={key => {
-          setActiveKey(key)
-        }}
-        type="editable-card"
-        onEdit={onEdit}
-        items={dataSource?.map((_, index) => {
-          const items = getArrayItemSchema(schema?.items, index, itemSchemaMode)
-          const key = getKey(index)
-          return {
-            key,
-            label: <FeedbackBadge index={index} title={renderTitle ? renderTitle(field, index) : undefined} />,
-            forceRender: true,
-            closable: index !== 0,
-            children: items ? <RecursionField schema={items} name={index} /> : null,
-          }
-        })}
-      />
-    )
   }
-)
+
+  return (
+    <Tabs
+      {...restProps}
+      activeKey={tabKeys.includes(activeKey) ? activeKey : tabKeys[0]}
+      onChange={key => {
+        setActiveKey(key)
+      }}
+      type="editable-card"
+      onEdit={onEdit}
+      items={dataSource?.map((_, index) => {
+        const items = getArrayItemSchema(schema?.items, index, itemSchemaMode)
+        const key = getKey(index)
+        return {
+          key,
+          label: <FeedbackBadge index={index} title={renderTitle ? renderTitle(field, index) : undefined} />,
+          forceRender: true,
+          closable: index !== 0,
+          children: items ? <RecursionField schema={items} name={index} /> : null,
+        }
+      })}
+    />
+  )
+})

@@ -55,47 +55,46 @@ export interface IArrayItemsProps extends Omit<HTMLAttributes<HTMLDivElement>, k
   itemSchemaMode?: ArrayItemSchemaMode
 }
 
-const InternalArrayItems: ReactFC<IArrayItemsProps> = observer(
-  ({ itemSchemaMode, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...props }) => {
-    const field = useField<ArrayField>()
-    const prefixCls = usePrefixCls('formvk-array-items')
-    const [hashId, cssVarCls] = useStyle(prefixCls)
-    const schema = useFieldSchema()
-    const addition = useAddition()
-    if (!field) return null
-    if (!schema) throw new Error('can not found schema object')
-    const dataSource = Array.isArray(field.value) ? field.value : []
-    return (
-      <ArrayBase onAdd={onAdd} onCopy={onCopy} onRemove={onRemove} onMoveUp={onMoveUp} onMoveDown={onMoveDown}>
-        <div {...props} onChange={() => {}} className={cls(prefixCls, hashId, cssVarCls, props.className)}>
-          <SortableList
-            list={dataSource.slice()}
-            className={`${prefixCls}-sort-helper`}
-            onSortEnd={event => {
-              const { oldIndex, newIndex } = event
-              field.move(oldIndex, newIndex)
-            }}
-          >
-            {dataSource?.map((_, index) => {
-              const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
-              return (
-                // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
-                <ArrayBaseItem key={field.getRecordKey(index)} index={index} record={() => field.value?.[index]}>
-                  <SortableItem lockAxis="y" index={index}>
-                    <div className={`${prefixCls}-item-inner`}>
-                      {items ? <RecursionField schema={items} name={index} /> : null}
-                    </div>
-                  </SortableItem>
-                </ArrayBaseItem>
-              )
-            })}
-          </SortableList>
-          {addition}
-        </div>
-      </ArrayBase>
-    )
-  }
-)
+const InternalArrayItems: ReactFC<IArrayItemsProps> = observer(props => {
+  const { itemSchemaMode, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...restProps } = props
+  const field = useField<ArrayField>()
+  const prefixCls = usePrefixCls('formvk-array-items')
+  const [hashId, cssVarCls] = useStyle(prefixCls)
+  const schema = useFieldSchema()
+  const addition = useAddition()
+  if (!field) return null
+  if (!schema) throw new Error('can not found schema object')
+  const dataSource = Array.isArray(field.value) ? field.value : []
+  return (
+    <ArrayBase onAdd={onAdd} onCopy={onCopy} onRemove={onRemove} onMoveUp={onMoveUp} onMoveDown={onMoveDown}>
+      <div {...restProps} onChange={() => {}} className={cls(prefixCls, hashId, cssVarCls, props.className)}>
+        <SortableList
+          list={dataSource.slice()}
+          className={`${prefixCls}-sort-helper`}
+          onSortEnd={event => {
+            const { oldIndex, newIndex } = event
+            field.move(oldIndex, newIndex)
+          }}
+        >
+          {dataSource?.map((_, index) => {
+            const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
+            return (
+              // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
+              <ArrayBaseItem key={field.getRecordKey(index)} index={index} record={() => field.value?.[index]}>
+                <SortableItem lockAxis="y" index={index}>
+                  <div className={`${prefixCls}-item-inner`}>
+                    {items ? <RecursionField schema={items} name={index} /> : null}
+                  </div>
+                </SortableItem>
+              </ArrayBaseItem>
+            )
+          })}
+        </SortableList>
+        {addition}
+      </div>
+    </ArrayBase>
+  )
+})
 
 export const ArrayItemsItem: ReactFC<
   HTMLAttributes<HTMLDivElement> & {

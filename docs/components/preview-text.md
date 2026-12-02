@@ -19,7 +19,7 @@
 | `TextInputNumber` | InputNumber | 纯数字，保留 `formatter` 格式化 |
 | `TextSelect` | Select / RadioGroup / CheckboxGroup | 回显选项 `label`，多值以 Tag 展示 |
 | `TextTreeSelect` | TreeSelect | 递归查找节点并展示 `title` |
-| `TextCascader` | Cascader | 级联路径以 `/` 连接 |
+| `TextCascader` | Cascader | 级联路径以 `/` 连接，每个选中项以 Tag 展示 |
 | `TextDatePicker` | DatePicker | 按 `format` 格式化日期 |
 | `TextDateRangePicker` | DateRangePicker | 日期区间，以 `~` 连接 |
 | `TextTimePicker` | TimePicker | 按 `format` 格式化时间 |

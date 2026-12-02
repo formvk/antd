@@ -26,13 +26,13 @@ type IFormButtonGroupProps = Omit<SpaceProps, 'align' | 'size'> & {
   gutter?: number
 }
 
+interface IFormButtonGroupItemProps extends IFormItemProps {
+  gutter?: number
+}
+
 type ComposedButtonGroup = ReactFC<IFormButtonGroupProps> & {
   Sticky: ReactFC<PropsWithChildren<IStickyProps>>
-  FormItem: ReactFC<
-    IFormItemProps & {
-      gutter?: number
-    }
-  >
+  FormItem: ReactFC<IFormButtonGroupItemProps>
 }
 
 function getInheritedBackgroundColor(el: HTMLElement) {
@@ -61,11 +61,12 @@ function getDefaultBackground() {
   return bg
 }
 
-export const FormButtonGroup = (({ align = 'left', gutter, ...props }) => {
+export const FormButtonGroup = ((props: IFormButtonGroupProps) => {
+  const { align = 'left', gutter, ...restProps } = props
   const prefixCls = usePrefixCls('formvk-button-group')
   return (
     <Space
-      {...props}
+      {...restProps}
       size={gutter}
       className={cls(prefixCls, props.className)}
       style={{
@@ -79,10 +80,11 @@ export const FormButtonGroup = (({ align = 'left', gutter, ...props }) => {
   )
 }) as ComposedButtonGroup
 
-FormButtonGroup.FormItem = ({ gutter, ...props }) => {
+FormButtonGroup.FormItem = (props: PropsWithChildren<IFormButtonGroupItemProps>) => {
+  const { gutter, ...restProps } = props
   return (
     <BaseItem
-      {...props}
+      {...restProps}
       label=" "
       style={{
         margin: 0,
@@ -101,7 +103,8 @@ FormButtonGroup.FormItem = ({ gutter, ...props }) => {
   )
 }
 
-FormButtonGroup.Sticky = ({ align = 'left', ...props }) => {
+FormButtonGroup.Sticky = (props: PropsWithChildren<IStickyProps>) => {
+  const { align = 'left', ...restProps } = props
   const ref = useRef<HTMLDivElement>(null)
   const [color, setColor] = useState('transparent')
   const prefixCls = usePrefixCls('formvk-button-group')
@@ -117,7 +120,7 @@ FormButtonGroup.Sticky = ({ align = 'left', ...props }) => {
   }, [color])
   return (
     <StickyBox
-      {...props}
+      {...restProps}
       className={cls(`${prefixCls}-sticky`, hashId, cssVarCls, props.className)}
       style={{
         backgroundColor: color,

@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { Form, FormItem } from '../index'
+import { createFormCollapse, createFormStep, Form, FormItem } from '../index'
 import type { RequiredMark } from '../index'
 import { getSchemaComponentProps } from '../shared/component'
 import { f, SchemaField } from './helpers'
@@ -73,6 +73,106 @@ describe('SchemaField 基础渲染', () => {
 
     expect(html).toContain('ant-tag')
     expect(html).toContain('管理员')
+    expect(html).not.toContain('<input ')
+  })
+
+  it('readPretty 下 TreeSelect 递归查找节点 title，并支持 0 值', () => {
+    const treeData = [
+      { title: '研发部', value: 'dev', children: [{ title: '前端组', value: 'fe' }] },
+      { title: '零号节点', value: 0 },
+    ]
+    const form = createForm({ values: { dept: 'fe', zero: 0, checkable: ['dev'] }, readPretty: true })
+    const schema = createSchema({
+      dept: f.TreeSelect({ title: '部门', enum: treeData }),
+      zero: f.TreeSelect({ title: '零值', enum: treeData }),
+      checkable: f.TreeSelect({ title: '勾选', enum: treeData, componentProps: { treeCheckable: true } }),
+    })
+
+    const html = render(
+      <Form form={form}>
+        <SchemaField schema={schema} />
+      </Form>
+    )
+
+    expect(html).toContain('前端组')
+    expect(html).toContain('零号节点')
+    expect(html).toContain('研发部')
+    expect(html).not.toContain('<input ')
+  })
+
+  it('readPretty 下 Cascader 每个选中项渲染为 Tag', () => {
+    const options = [
+      { label: '浙江', value: 'zj', children: [{ label: '杭州', value: 'hz' }] },
+      { label: '江苏', value: 'js', children: [{ label: '南京', value: 'nj' }] },
+    ]
+    const form = createForm({
+      values: {
+        region: ['zj', 'hz'],
+        regions: [
+          ['zj', 'hz'],
+          ['js', 'nj'],
+        ],
+      },
+      readPretty: true,
+    })
+    const schema = createSchema({
+      region: f.Cascader({ title: '地区', enum: options }),
+      regions: f.Cascader({ title: '多地区', enum: options, componentProps: { multiple: true } }),
+    })
+
+    const html = render(
+      <Form form={form}>
+        <SchemaField schema={schema} />
+      </Form>
+    )
+
+    expect(html).toContain('ant-tag')
+    expect(html).toContain('浙江/杭州')
+    expect(html).toContain('江苏/南京')
+    expect(html).not.toContain('<input ')
+  })
+
+  it('readPretty 下 maxTagCount 超出部分折叠为 +N', () => {
+    const options = [
+      { label: '浙江', value: 'zj', children: [{ label: '杭州', value: 'hz' }] },
+      { label: '江苏', value: 'js', children: [{ label: '南京', value: 'nj' }] },
+    ]
+    const form = createForm({
+      values: {
+        roles: ['admin', 'guest', 'user'],
+        regions: [
+          ['zj', 'hz'],
+          ['js', 'nj'],
+        ],
+      },
+      readPretty: true,
+    })
+    const schema = createSchema({
+      roles: f.Select({
+        title: '角色',
+        enum: [
+          { label: '管理员', value: 'admin' },
+          { label: '访客', value: 'guest' },
+          { label: '用户', value: 'user' },
+        ],
+        componentProps: { mode: 'multiple', maxTagCount: 1 },
+      }),
+      regions: f.Cascader({
+        title: '地区',
+        enum: options,
+        componentProps: { multiple: true, maxTagCount: 1 },
+      }),
+    })
+
+    const html = render(
+      <Form form={form}>
+        <SchemaField schema={schema} />
+      </Form>
+    )
+
+    expect(html).toContain('管理员')
+    expect(html).toContain('浙江/杭州')
+    expect(html).toContain('+2')
     expect(html).not.toContain('<input ')
   })
 
@@ -232,5 +332,74 @@ describe('getSchemaComponentProps', () => {
         dataIndex: 'name',
       })
     ).toEqual({ width: 120, dataIndex: 'name' })
+  })
+})
+
+describe('FormCollapse', () => {
+  it('CollapsePanel 的 key 默认取属性名，header 默认取 schema title', () => {
+    const formCollapse = createFormCollapse('base')
+    const form = createForm()
+    const schema = createSchema({
+      panels: f.FormCollapse({
+        componentProps: { formCollapse },
+        properties: {
+          base: f.CollapsePanel({
+            title: '基本信息',
+            properties: { name: f.Input({ title: '姓名' }) },
+          }),
+          contact: f.CollapsePanel({
+            title: '联系方式',
+            properties: { email: f.Input({ title: '邮箱' }) },
+          }),
+        },
+      }),
+    })
+
+    const html = render(
+      <Form form={form}>
+        <SchemaField schema={schema} />
+      </Form>
+    )
+
+    expect(html).toContain('基本信息')
+    expect(html).toContain('联系方式')
+    // key 默认取属性名，activeKey 'base' 能命中并渲染对应面板内容
+    expect(html).toContain('姓名')
+  })
+})
+
+describe('FormStep', () => {
+  it('步骤标题与描述直接读取 StepPane schema，componentProps 可覆盖', () => {
+    const formStep = createFormStep()
+    const form = createForm()
+    const schema = createSchema({
+      steps: f.FormStep({
+        componentProps: { formStep },
+        properties: {
+          first: f.StepPane({
+            title: '基本信息',
+            description: '填写账号信息',
+            properties: { username: f.Input() },
+          }),
+          second: f.StepPane({
+            title: '联系方式',
+            description: '填写联系信息',
+            componentProps: { title: '覆盖标题' },
+            properties: { email: f.Input() },
+          }),
+        },
+      }),
+    })
+
+    const html = render(
+      <Form form={form}>
+        <SchemaField schema={schema} />
+      </Form>
+    )
+
+    expect(html).toContain('基本信息')
+    expect(html).toContain('填写账号信息')
+    expect(html).toContain('覆盖标题')
+    expect(html).toContain('填写联系信息')
   })
 })

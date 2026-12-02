@@ -117,9 +117,10 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
 }
 
 export const FormStep = connect(
-  observer(({ formStep, className, ...props }: IFormStepProps) => {
+  observer((props: IFormStepProps) => {
+    const { formStep, className, ...restProps } = props
     const field = useField<VoidField>()
-    const prefixCls = usePrefixCls('formvk-step', props)
+    const prefixCls = usePrefixCls('formvk-step', restProps)
     const schema = useFieldSchema()
     const steps = useMemo(() => (schema ? parseSteps(schema) : []), [schema])
     // connect 会写入响应式 env，必须放在渲染之后执行，否则会在渲染期触发订阅更新导致死循环
@@ -131,11 +132,13 @@ export const FormStep = connect(
     return (
       <div className={cls(prefixCls, className)}>
         <Steps
-          {...props}
+          {...restProps}
           style={{ marginBottom: 10, ...props.style }}
           current={current}
-          items={steps.map(({ props: stepProps }, key) => ({
+          items={steps.map(({ props: stepProps, schema: stepSchema }, key) => ({
             key,
+            title: stepSchema.title,
+            description: stepSchema.description,
             ...stepProps,
           }))}
         />

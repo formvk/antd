@@ -56,7 +56,8 @@ export interface IArrayCardsProps extends CardProps {
   renderTitle?: ArrayTitleRender
 }
 
-export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode, renderTitle, ...props }) => {
+export const ArrayCards: ReactFC<IArrayCardsProps> = observer(props => {
+  const { itemSchemaMode, renderTitle, ...restProps } = props
   const field = useField<ArrayField>()
   const schema = useFieldSchema()
   if (!field) return null
@@ -116,7 +117,7 @@ export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode,
         // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
         <ArrayBaseItem key={field.getRecordKey(index)} index={index} record={() => field.value?.[index]}>
           <Card
-            {...props}
+            {...restProps}
             onChange={() => {}}
             className={cls(`${prefixCls}-item`, hashId, cssVarCls, props.className)}
             title={title}
@@ -142,7 +143,7 @@ export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode,
     if (dataSource?.length) return
     return (
       <Card
-        {...props}
+        {...restProps}
         onChange={() => {}}
         className={cls(`${prefixCls}-item`, hashId, cssVarCls, props.className)}
         title={props.title || field.title}

@@ -16,19 +16,19 @@ interface IPriceInputProps {
   onChange?: (value: IPriceValue) => void
 }
 
-const PriceInputBase: FC<IPriceInputProps> = ({ value, onChange }) => {
-  const current = value ?? {}
+const PriceInputBase: FC<IPriceInputProps> = props => {
+  const current = props.value ?? {}
   return (
     <Space.Compact style={{ width: '100%' }}>
       <InputNumber
         style={{ width: '100%' }}
         value={current.amount}
-        onChange={amount => onChange?.({ ...current, amount: amount ?? undefined })}
+        onChange={amount => props.onChange?.({ ...current, amount: amount ?? undefined })}
       />
       <Select
         style={{ width: 90 }}
         value={current.currency ?? 'CNY'}
-        onChange={currency => onChange?.({ ...current, currency })}
+        onChange={currency => props.onChange?.({ ...current, currency })}
         options={[
           { label: '¥', value: 'CNY' },
           { label: '$', value: 'USD' },

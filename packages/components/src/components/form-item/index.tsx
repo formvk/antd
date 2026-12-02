@@ -38,10 +38,11 @@ const responsiveColKeys = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'] as const
 const hasColSize = (col?: ColProps) =>
   !!col && (col.span !== undefined || col.flex !== undefined || responsiveColKeys.some(key => col[key] !== undefined))
 
-export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...props }) => {
+export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = props => {
+  const { children, ...restProps } = props
   const [active, setActive] = useState(false)
   const [formLocale] = useLocale('Form')
-  const formLayout = useFormItemLayout(props)
+  const formLayout = useFormItemLayout(restProps)
   const { containerRef, contentRef, overflow } = useOverflow<HTMLDivElement, HTMLSpanElement>()
   const {
     label,
@@ -79,7 +80,7 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
   } = formLayout
   const labelStyle = { ...formLayout.labelStyle }
   const wrapperStyle = { ...formLayout.wrapperStyle }
-  const prefixCls = usePrefixCls('formvk-item', props)
+  const prefixCls = usePrefixCls('formvk-item', restProps)
   const [hashId, cssVarCls] = useStyle(prefixCls)
   // 固定宽度
   let enableCol = false
@@ -257,7 +258,7 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
 
   return (
     <div
-      {...pickDataProps(props)}
+      {...pickDataProps(restProps)}
       data-formvk-item
       style={{
         ...style,

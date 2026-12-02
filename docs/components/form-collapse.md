@@ -24,7 +24,7 @@
 
 | 子组件 | 说明 |
 | --- | --- |
-| `CollapsePanel` | 面板，`componentProps` 同 antd [`CollapsePanelProps`](https://ant.design/components/collapse-cn#collapsepanel)（`key`、`header` 等） |
+| `CollapsePanel` | 面板；`key` 默认取属性名，`header` 默认读取 schema `title`，`componentProps` 可覆盖，其余同 antd [`CollapsePanelProps`](https://ant.design/components/collapse-cn#collapsepanel) |
 
 ### 受控实例
 
@@ -49,7 +49,7 @@ const schema = createSchema({
     componentProps: { formCollapse: collapse, accordion: true },
     properties: {
       base: f.CollapsePanel({
-        componentProps: { key: 'base', header: '基本信息' },
+        title: '基本信息',
         properties: {
           name: f.Input({ title: '姓名' }),
         },

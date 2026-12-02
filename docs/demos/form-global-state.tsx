@@ -20,8 +20,13 @@ const schema = createSchema<FormValues>({
   }),
 })
 
+interface IValuesSyncProps {
+  onChange: (values: Record<string, unknown>) => void
+}
+
 // 把表单值同步到上层组件的 state
-const ValuesSync = ({ onChange }: { onChange: (values: Record<string, unknown>) => void }) => {
+const ValuesSync = (props: IValuesSyncProps) => {
+  const { onChange } = props
   const effects = useCallback(
     (form: FormType) => {
       onFormValuesChange(() => onChange(form.values))

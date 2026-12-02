@@ -32,7 +32,7 @@ const schema = createSchema<FormValues>({
   multiple: f.TreeSelect({
     title: '多选',
     enum: treeData,
-    componentProps: { multiple: true, treeDefaultExpandAll: true },
+    componentProps: { multiple: true, maxTagCount: 1, treeDefaultExpandAll: true },
   }),
   checkable: f.TreeSelect({
     title: '可勾选',

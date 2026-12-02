@@ -23,21 +23,24 @@ const schema = createSchema<FormValues>({
     componentProps: { formStep },
     properties: {
       first: f.StepPane({
-        componentProps: { title: '基本信息', description: '填写账号信息' },
+        title: '基本信息',
+        description: '填写账号信息',
         properties: {
           username: f.Input({ title: '用户名', required: true }),
           password: f.Input({ title: '密码', required: true }),
         },
       }),
       second: f.StepPane({
-        componentProps: { title: '联系方式', description: '填写联系信息' },
+        title: '联系方式',
+        description: '填写联系信息',
         properties: {
           email: f.Input({ title: '邮箱', required: true }),
           mobile: f.Input({ title: '手机号' }),
         },
       }),
       third: f.StepPane({
-        componentProps: { title: '完成', description: '确认并提交' },
+        title: '完成',
+        description: '确认并提交',
         properties: {
           remark: f.Input({ title: '备注' }),
         },

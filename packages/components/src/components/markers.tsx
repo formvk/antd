@@ -19,7 +19,7 @@ export type IStepPaneProps = NonNullable<StepsProps['items']>[number]
  * 折叠面板结构标记。
  * 实际面板由 FormCollapse / ArrayCollapse 读取 schema 后渲染，这里只透传 children。
  */
-export const CollapsePanel: FC<PropsWithChildren<ICollapsePanelProps>> = ({ children }) => children
+export const CollapsePanel: FC<PropsWithChildren<ICollapsePanelProps>> = props => props.children
 CollapsePanel.displayName = 'CollapsePanel'
 
 /**
@@ -33,12 +33,12 @@ Column.displayName = 'Column'
  * 标签页面板结构标记。
  * 实际面板由 FormTab 读取 schema 后渲染，这里只透传 children。
  */
-export const TabPane: FC<PropsWithChildren<ITabPaneProps>> = ({ children }) => children
+export const TabPane: FC<PropsWithChildren<ITabPaneProps>> = props => props.children
 TabPane.displayName = 'TabPane'
 
 /**
  * 步骤面板结构标记。
  * 实际步骤由 FormStep 读取 schema 后渲染，这里只透传 children。
  */
-export const StepPane: FC<PropsWithChildren<IStepPaneProps>> = ({ children }) => children
+export const StepPane: FC<PropsWithChildren<IStepPaneProps>> = props => props.children
 StepPane.displayName = 'StepPane'
