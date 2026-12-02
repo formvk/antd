@@ -87,7 +87,7 @@ f.ArrayItems(f.Object({ /* ... */ }), {
 
 ## 表格选择：SelectTable
 
-`SelectTable` 的候选数据来自 `componentProps.dataSource`，列通过 `Column` 声明：
+`SelectTable` 的候选数据通过 Schema 的 `enum` 指定，列通过 `Column` 声明：
 
 ```tsx
 import { Column, SelectTable } from '@formvk/antd'
@@ -102,16 +102,14 @@ const schema = createSchema({
   users: f.SelectTable(
     f.Object({
       name: f.Column({
-        componentProps: { key: 'name', dataIndex: 'name', title: '名称' },
+        title: '名称',
       }),
     }),
     {
-      componentProps: {
-        dataSource: [
-          { key: 1, name: 'A' },
-          { key: 2, name: 'B' },
-        ],
-      },
+      enum: [
+        { key: 1, name: 'A' },
+        { key: 2, name: 'B' },
+      ],
     }
   ),
 })

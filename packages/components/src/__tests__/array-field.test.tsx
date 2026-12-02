@@ -52,3 +52,33 @@ describe('ArrayItems', () => {
     expect(html).toContain('value="y"')
   })
 })
+
+describe('renderTitle', () => {
+  it('ArrayCards / ArrayCollapse / ArrayTabs 使用自定义标题', () => {
+    const form = createForm({
+      values: { cards: [{}], collapse: [{}], tabs: [{}] },
+    })
+    const renderTitle = (prefix: string) => (_field: unknown, index: number) => `${prefix}-${index}`
+    const schema = createSchema({
+      cards: f.ArrayCards(f.Object({ name: f.Input() }), {
+        componentProps: { renderTitle: renderTitle('卡片') },
+      }),
+      collapse: f.ArrayCollapse(f.Object({ name: f.Input() }), {
+        componentProps: { renderTitle: renderTitle('面板') },
+      }),
+      tabs: f.ArrayTabs(f.Object({ name: f.Input() }), {
+        componentProps: { renderTitle: renderTitle('标签') },
+      }),
+    })
+
+    const html = render(
+      <Form form={form}>
+        <SchemaField schema={schema} />
+      </Form>
+    )
+
+    expect(html).toContain('卡片-0')
+    expect(html).toContain('面板-0')
+    expect(html).toContain('标签-0')
+  })
+})

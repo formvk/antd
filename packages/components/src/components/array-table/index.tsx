@@ -14,7 +14,7 @@ import cls from 'classnames'
 import { createContext, createElement, forwardRef, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import type { HTMLAttributes, ReactElement, ReactNode, Ref } from 'react'
 
-import { isComponentOf, SortableContainer, SortableElement, usePrefixCls } from '../../shared'
+import { getSchemaComponentProps, isComponentOf, SortableContainer, SortableElement, usePrefixCls } from '../../shared'
 import type { ISortableContainerProps } from '../../shared'
 import { Addition, ArrayBase, ArrayBaseItem, useArray } from '../array-base'
 import type { IAdditionProps } from '../array-base'
@@ -78,29 +78,29 @@ const isAdditionComponent = (schema: Schema) => {
 const useArrayTableSources = () => {
   const arrayField = useField()
   const schema = useFieldSchema()
-  const parseSources = (columnSchema: Schema): ObservableColumnSource[] => {
+  const parseSources = (columnSchema: Schema, propertyKey?: string | number): ObservableColumnSource[] => {
     if (isColumnComponent(columnSchema) || isOperationsComponent(columnSchema) || isAdditionComponent(columnSchema)) {
-      if (!columnSchema.componentProps?.['dataIndex'] && !columnSchema['name']) return []
-      const name = columnSchema.componentProps?.['dataIndex'] || columnSchema['name']
-      const field = arrayField?.query(arrayField.address.concat(name)).take()
-      const columnProps = (field?.component as any[] | undefined)?.[1] || columnSchema.componentProps || {}
+      const schemaProps = getSchemaComponentProps(columnSchema.componentProps)
+      const name = schemaProps.dataIndex || columnSchema['name'] || propertyKey
+      if (!name) return []
+      const field = arrayField?.query(arrayField.address.concat(String(name))).take()
+      const columnName = String(name)
+      const columnProps = (field?.component as any[] | undefined)?.[1] || schemaProps
       const display = field?.display || columnSchema.display
       return [
         {
-          name,
+          name: columnName,
           display,
           field,
           schema: columnSchema,
-          columnProps,
+          columnProps: {
+            ...columnProps,
+            title: columnProps.title || field?.title || columnSchema.title,
+          },
         },
       ]
     } else if (columnSchema.properties) {
-      return columnSchema.reduceProperties<ObservableColumnSource[], ObservableColumnSource[]>(
-        (buf, propertySchema) => {
-          return buf.concat(parseSources(propertySchema))
-        },
-        []
-      )
+      return columnSchema.mapProperties((propertySchema, key) => parseSources(propertySchema, key)).flat()
     }
     return []
   }
@@ -128,14 +128,14 @@ const useArrayTableColumns = (
   field: ArrayField,
   sources: ObservableColumnSource[]
 ): ColumnsType<any> => {
-  return sources.reduce<ColumnsType<any>>((buf, { name, columnProps, schema, display }, key) => {
+  return sources.reduce<ColumnsType<any>>((buf, { name, columnProps, schema, display }) => {
     // SSR 首帧字段尚未挂载时 display 为 undefined，内核默认 display 即 visible，
     // 此处不能把 undefined 误判为隐藏，否则列会在首帧被过滤掉
     if (display && display !== 'visible') return buf
     if (!isColumnComponent(schema)) return buf
     return buf.concat({
       ...columnProps,
-      key,
+      key: name,
       dataIndex: name,
       render: (_value: any, record: any) => {
         const index = record[indexKey]

@@ -18,19 +18,23 @@ const schema = createSchema<FormValues>({
   users: f.ArrayTable(
     f.Object({
       name: f.Column({
-        componentProps: { title: '姓名', dataIndex: 'name', width: 180 },
+        title: '姓名',
+        componentProps: { width: 180 },
         properties: { name: f.Input({ required: true }) },
       }),
       email: f.Column({
-        componentProps: { title: '邮箱', dataIndex: 'email', width: 240 },
+        title: '邮箱',
+        componentProps: { width: 240 },
         properties: { email: f.Input() },
       }),
       age: f.Column({
-        componentProps: { title: '年龄', dataIndex: 'age', width: 120 },
+        title: '年龄',
+        componentProps: { width: 120 },
         properties: { age: f.Input() },
       }),
       actions: f.Column({
-        componentProps: { title: '操作', dataIndex: 'actions', width: 160, fixed: 'right' },
+        title: '操作',
+        componentProps: { width: 160, fixed: 'right' },
         properties: {
           action: f.FormItem({
             properties: {

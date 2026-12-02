@@ -43,11 +43,13 @@ const schema = createSchema({
   users: f.ArrayTable(
     f.Object({
       name: f.Column({
-        componentProps: { title: '姓名', dataIndex: 'name', width: 180 },
+        title: '姓名',
+        componentProps: { width: 180 },
         properties: { name: f.Input({ required: true }) },
       }),
       actions: f.Column({
-        componentProps: { title: '操作', dataIndex: 'actions', width: 160, fixed: 'right' },
+        title: '操作',
+        componentProps: { width: 160, fixed: 'right' },
         properties: {
           action: f.FormItem({
             properties: {
@@ -82,4 +84,4 @@ const schema = createSchema({
 ## 注意事项
 
 - `SortHandle` 配合 `Index` 可实现拖拽排序；操作列建议设置 `fixed: 'right'`，横向滚动时保持可见。
-- 列的 `dataIndex` 需要与列内字段名对应，否则表格无法收集到列定义。
+- 列的字段名与标题直接取自 Schema：属性 key 作为列的 `dataIndex` / `key`；列标题优先取 `componentProps.title`，未设置时回退到 Schema 的 `title`，无需重复声明。

@@ -19,10 +19,11 @@
 | `tabPosition` | `'top' \| 'right' \| 'bottom' \| 'left'` | 标签位置 |
 | `size` | `'small' \| 'middle' \| 'large'` | 尺寸 |
 | `centered` | `boolean` | 标签是否居中 |
+| `renderTitle` | `(field: ArrayField, index: number) => ReactNode` | 自定义标签标题，优先于字段 `title` + 序号 |
 
 通用数组属性（`disabled` / `onAdd` / `onCopy` / `onRemove` / `onMoveUp` / `onMoveDown`）见 [ArrayBase](/components/array-base#数组属性)。
 
 ## 注意事项
 
-- 标签文案取自字段 `title` 与序号，如 `成员 1`；字段校验失败时，对应标签上会展示错误数量。
+- 标签文案取自字段 `title` 与序号，如 `成员 1`；可通过 `componentProps.renderTitle` 自定义，字段校验失败时错误数量角标仍会叠加在标题上。
 - 第一个面板不可关闭，点击标签栏的 `+` 会自动向数组追加一项。

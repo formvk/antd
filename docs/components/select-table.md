@@ -12,12 +12,13 @@
 
 ## 属性
 
+候选数据通过 Schema 的 `enum` 指定，数组项直接作为表格行记录，不再通过 `componentProps.dataSource` 传入。
+
 继承 antd [`TableProps`](https://ant.design/components/table-cn#api)，并扩展：
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `mode` | `'multiple' \| 'single'` | `'multiple'` | 单选 / 多选 |
-| `dataSource` | `any[]` | — | 表格候选数据 |
 | `optionAsValue` | `boolean` | `false` | 为 `true` 时以整行数据作为字段值，否则只取主键 |
 | `valueType` | `'all' \| 'parent' \| 'child' \| 'path'` | `'all'` | 树形数据的取值方式 |
 | `showSearch` | `boolean` | `false` | 是否显示搜索框 |
@@ -30,7 +31,7 @@
 
 ## 列组件
 
-`Column` 的 `componentProps` 支持 antd `Table` 的列属性（`ColumnType`），并通过 `dataIndex` 与字段名绑定，`key` 为必填。
+`Column` 的字段名与标题直接取自 Schema：属性 key 作为列的 `dataIndex` / `key`；列标题优先取 `componentProps.title`，未设置时回退到 Schema 的 `title`。`componentProps` 其余项用于传入 width、fixed 等 antd 列属性（`ColumnType`）。
 
 ## 用法
 
@@ -47,15 +48,15 @@ const schema = createSchema({
   users: f.SelectTable(
     f.Object({
       name: f.Column({
-        componentProps: { key: 'name', dataIndex: 'name', title: '姓名' },
+        title: '姓名',
       }),
     }),
     {
+      enum: [
+        { key: 1, name: 'Alice' },
+        { key: 2, name: 'Bob' },
+      ],
       componentProps: {
-        dataSource: [
-          { key: 1, name: 'Alice' },
-          { key: 2, name: 'Bob' },
-        ],
         showSearch: true,
       },
     }

@@ -9,7 +9,7 @@ import type { CollapsePanelProps, CollapseProps } from 'antd/es/collapse'
 import cls from 'classnames'
 import { useEffect, useState } from 'react'
 
-import type { ArrayItemSchemaMode } from '../../shared'
+import type { ArrayItemSchemaMode, ArrayTitleRender } from '../../shared'
 import { getArrayItemSchema, isComponentOf, usePrefixCls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import { useStyle } from './style'
@@ -21,6 +21,8 @@ export interface IArrayCollapseProps extends CollapseProps {
    * @default 'first'
    */
   itemSchemaMode?: ArrayItemSchemaMode
+  /** 自定义面板标题，缺省渲染 panel header / 字段 title */
+  renderTitle?: ArrayTitleRender
 }
 
 const isAdditionComponent = (schema: ISchema) => {
@@ -64,7 +66,7 @@ const insertActiveKeys = (activeKeys: string[], index: number) => {
   }, [])
 }
 
-const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(({ itemSchemaMode, ...props }) => {
+const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(({ itemSchemaMode, renderTitle, ...props }) => {
   const field = useField<ArrayField>()
   if (!field) return null
   const dataSource = Array.isArray(field.value) ? field.value : []
@@ -115,7 +117,9 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(({ itemSche
           const panelProps = field.query(`${field.address}.${index}`).get('componentProps')
           const panelSchemaProps: CollapsePanelProps = items.componentProps ?? {}
           const header = () => {
-            const headerText = panelProps?.header || panelSchemaProps.header || field.title
+            const headerText = renderTitle
+              ? renderTitle(field, index)
+              : panelProps?.header || panelSchemaProps.header || field.title
 
             const path = field.address.concat(index)
             const errors = field.form.queryFeedbacks({

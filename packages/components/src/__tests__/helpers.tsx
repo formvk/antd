@@ -2,7 +2,10 @@ import { createSchemaOptions, SchemaField as BaseSchemaField } from '@formvk/rea
 import type { ComponentProps } from 'react'
 
 import {
+  ArrayCards,
+  ArrayCollapse,
   ArrayItems,
+  ArrayTabs,
   CollapsePanel,
   Column,
   FormCollapse,
@@ -26,7 +29,7 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
     CollapsePanel,
     Column,
   },
-  arrayComponents: { ArrayItems, SelectTable },
+  arrayComponents: { ArrayCards, ArrayCollapse, ArrayItems, ArrayTabs, SelectTable },
   defaultDecorator: 'FormItem',
 })
 

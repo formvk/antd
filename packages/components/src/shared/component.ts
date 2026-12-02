@@ -1,4 +1,23 @@
-import { isStr } from '@formvk/shared'
+import { isPlainObj, isStr } from '@formvk/shared'
+
+const ExpressionRE = /^\s*\{\{[\s\S]*\}\}\s*$/
+
+/** 判断 schema 中的值是否为尚未编译的 `{{...}}` 表达式 */
+export const isSchemaExpression = (value: unknown): boolean => isStr(value) && ExpressionRE.test(value)
+
+/**
+ * 读取尚未挂载为字段的 schema.componentProps。
+ * componentProps 自身可能是表达式，此时无法同步求值，返回空对象；
+ * 对象内部值为表达式的属性也会被过滤，避免把 `{{...}}` 原样透传给 antd。
+ */
+export const getSchemaComponentProps = (componentProps: unknown): Record<string, any> => {
+  if (!isPlainObj(componentProps)) return {}
+  const props = componentProps as Record<string, any>
+  return Object.keys(props).reduce<Record<string, any>>((result, key) => {
+    if (!isSchemaExpression(props[key])) result[key] = props[key]
+    return result
+  }, {})
+}
 
 /**
  * 判断 schema.component 是否指向某类内置组件（Column / Addition / TabPane 等）。

@@ -16,6 +16,7 @@
 | 属性 | 类型 | 说明 |
 | --- | --- | --- |
 | `title` | `ReactNode` | 卡片标题，缺省时取字段 `title` |
+| `renderTitle` | `(field: ArrayField, index: number) => ReactNode` | 自定义卡片标题，优先于 `title` / 字段 `title` |
 | `extra` | `ReactNode` | 卡片右上角内容，与操作组件组合渲染 |
 | `bordered` | `boolean` | 是否带边框 |
 | `size` | `'default' \| 'small'` | 卡片尺寸 |
@@ -44,6 +45,14 @@ const schema = createSchema({
 ```
 
 `Index` 与 `Remove` 等操作组件会自动渲染到卡片标题 / 右上角区域。
+
+自定义标题时，在 `componentProps` 中传入 `renderTitle`：
+
+```tsx
+componentProps: {
+  renderTitle: (field, index) => `第 ${index + 1} 项`,
+}
+```
 
 ## 主题 Token
 

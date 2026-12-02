@@ -16,6 +16,7 @@
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `defaultOpenPanelCount` | `number` | `5` | 初始化时默认展开的面板数量 |
+| `renderTitle` | `(field: ArrayField, index: number) => ReactNode` | — | 自定义面板标题，优先于 panel header / 字段 `title` |
 | `accordion` | `boolean` | — | 是否手风琴模式（同一时间只展开一个面板） |
 | `defaultActiveKey` | `string \| string[]` | — | 默认展开的面板 key |
 | `bordered` | `boolean` | — | 是否带边框 |
@@ -45,7 +46,7 @@ const schema = createSchema({
 })
 ```
 
-`Index` 与操作组件会渲染在面板标题区，面板标题缺省取字段 `title`。子面板组件为 `CollapsePanel`。
+`Index` 与操作组件会渲染在面板标题区，面板标题缺省取字段 `title`，可通过 `componentProps.renderTitle` 自定义。子面板组件为 `CollapsePanel`。
 
 ## 主题 Token
 

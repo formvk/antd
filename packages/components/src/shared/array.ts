@@ -1,7 +1,12 @@
+import type { ArrayField } from '@formvk/core'
 import type { Schema } from '@formvk/react'
+import type { ReactNode } from 'react'
 
 /** 数组项 schema 超出元组长度时的取用策略 */
 export type ArrayItemSchemaMode = 'first' | 'loop'
+
+/** 自定义数组项标题：返回 null / undefined 时不渲染标题内容 */
+export type ArrayTitleRender = (field: ArrayField, index: number) => ReactNode
 
 /**
  * 取数组项对应的 schema：

@@ -73,10 +73,10 @@ describe('数组组件支持 items 数组（元组）', () => {
     const html = renderUsers(
       f.ArrayTable([
         f.Object({
-          name: f.Column({ componentProps: { title: '姓名', dataIndex: 'name' }, properties: { name: f.Input() } }),
+          name: f.Column({ title: '姓名', properties: { name: f.Input() } }),
         }),
         f.Object({
-          email: f.Column({ componentProps: { title: '邮箱', dataIndex: 'email' }, properties: { email: f.Input() } }),
+          email: f.Column({ title: '邮箱', properties: { email: f.Input() } }),
         }),
       ]),
       [{ name: 'alice' }, { email: 'bob@example.com' }]

@@ -21,16 +21,16 @@ const schema = createSchema<FormValues>({
   users: f.SelectTable(
     f.Object({
       name: f.Column({
-        componentProps: { key: 'name', dataIndex: 'name', title: '姓名' },
+        title: '姓名',
       }),
       age: f.Column({
-        componentProps: { key: 'age', dataIndex: 'age', title: '年龄' },
+        title: '年龄',
       }),
     }),
     {
       title: '成员（多选）',
+      enum: dataSource,
       componentProps: {
-        dataSource,
         showSearch: true,
         searchProps: { placeholder: '搜索姓名' },
         // 自定义过滤：按姓名包含关键词
@@ -45,14 +45,14 @@ const schema = createSchema<FormValues>({
   single: f.SelectTable(
     f.Object({
       name: f.Column({
-        componentProps: { key: 'name', dataIndex: 'name', title: '姓名' },
+        title: '姓名',
       }),
     }),
     {
       title: '负责人（单选）',
+      enum: dataSource,
       componentProps: {
         mode: 'single',
-        dataSource,
         // valueType 控制输出值的形态：all / parent / child / path
         valueType: 'all',
       },

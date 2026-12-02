@@ -7,7 +7,7 @@ import { Card, Empty } from 'antd'
 import type { CardProps } from 'antd/es/card'
 import cls from 'classnames'
 
-import type { ArrayItemSchemaMode } from '../../shared'
+import type { ArrayItemSchemaMode, ArrayTitleRender } from '../../shared'
 import { getArrayItemSchema, isComponentOf, usePrefixCls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import { useStyle } from './style'
@@ -52,9 +52,11 @@ export interface IArrayCardsProps extends CardProps {
    * @default 'first'
    */
   itemSchemaMode?: ArrayItemSchemaMode
+  /** 自定义数组项标题，缺省渲染 `title` / 字段 title */
+  renderTitle?: ArrayTitleRender
 }
 
-export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode, ...props }) => {
+export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode, renderTitle, ...props }) => {
   const field = useField<ArrayField>()
   const schema = useFieldSchema()
   if (!field) return null
@@ -80,7 +82,7 @@ export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode,
               onlyRenderProperties
             />
           ) : null}
-          {props.title || field.title}
+          {renderTitle ? renderTitle(field, index) : props.title || field.title}
         </span>
       )
       const extra = (
