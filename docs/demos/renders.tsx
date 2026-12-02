@@ -89,6 +89,7 @@ const Demo = () => {
     <CrudTable
       table={table}
       rowKey="id"
+      scroll={{ x: 'max-content' }}
       edit={editSchema}
       editProps={{ title: '编辑任务' }}
       popupProps={{ type: 'modal', width: 480 }}
@@ -107,6 +108,7 @@ const Demo = () => {
         {
           title: '操作',
           key: 'actions',
+          fixed: 'right',
           render: (_: unknown, record: ITask) => (
             <Space>
               <Button type="link" onClick={() => table.editPopup.open(record)}>

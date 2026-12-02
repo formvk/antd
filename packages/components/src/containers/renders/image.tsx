@@ -7,7 +7,7 @@ import type { RenderProps } from './types'
 
 export interface ImageRenderOptions<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 > {
   /** 空值占位符，默认继承 CrudTable 的 placeholder */
@@ -23,7 +23,7 @@ export interface ImageRenderOptions<
 /** 图片渲染：把 URL 渲染为固定尺寸的缩略图 */
 export function image<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 >(options: ImageRenderOptions<Model, Scope, Record> | ImageRenderOptions<Model, Scope, Record>['format'] = {}) {
   const config = typeof options === 'function' ? { format: options } : options

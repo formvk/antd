@@ -11,7 +11,7 @@ import type { ColumnRender, ColumnRenderProps, RenderProps } from './types'
  */
 export function createRender<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Value = any,
   Record extends object = Model['records'][number],
 >(Component: FC<RenderProps<Model, Scope, Value, Record>>): ColumnRender<Record, Value> {

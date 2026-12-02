@@ -8,7 +8,7 @@ import type { RenderProps } from './types'
 
 export interface TimeRenderOptions<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 > {
   /** 空值占位符，默认继承 CrudTable 的 placeholder */
@@ -20,7 +20,7 @@ export interface TimeRenderOptions<
 /** 时间渲染，默认格式 `YYYY-MM-DD HH:mm:ss` */
 export function time<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 >(options: TimeRenderOptions<Model, Scope, Record> | TimeRenderOptions<Model, Scope, Record>['format'] = {}) {
   const config = typeof options === 'string' || typeof options === 'function' ? { format: options } : options

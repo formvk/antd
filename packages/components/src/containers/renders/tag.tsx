@@ -10,7 +10,7 @@ import { findOption, renderPlaceholder } from './utils'
 
 export interface TagRenderOptions<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 > {
   /** 空值占位符，默认继承 CrudTable 的 placeholder */
@@ -26,7 +26,7 @@ export interface TagRenderOptions<
 /** 枚举标签渲染：把值渲染为 Tag */
 export function tag<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 >(_config: TagRenderOptions<Model, Scope, Record> | TagRenderOptions<Model, Scope, Record>['options']) {
   const config = Array.isArray(_config) || typeof _config === 'function' ? { options: _config } : _config

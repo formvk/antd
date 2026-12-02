@@ -8,7 +8,7 @@ import { renderPlaceholder } from './utils'
 
 export interface LinkRenderOptions<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 > extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   /** 空值占位符，默认继承 CrudTable 的 placeholder */
@@ -20,7 +20,7 @@ export interface LinkRenderOptions<
 /** 链接渲染，默认新窗口打开 */
 export function link<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 >(options: LinkRenderOptions<Model, Scope, Record> | LinkRenderOptions<Model, Scope, Record>['format'] = {}) {
   const config = typeof options === 'function' ? { format: options } : options

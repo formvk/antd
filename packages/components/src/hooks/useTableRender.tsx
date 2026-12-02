@@ -66,7 +66,7 @@ export function useTablePlaceholder(value?: ReactNode) {
 /** 合并表达式作用域与单元格上下文，作为渲染器的完整入参 */
 export function useTableRenderProps<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 >(props: ColumnRenderProps<Record>): RenderProps<Model, Scope, any, Record> {
   const { table, scope } = useTableRenderContext<Model>()

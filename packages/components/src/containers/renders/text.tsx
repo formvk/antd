@@ -9,7 +9,7 @@ import type { RenderProps } from './types'
 
 export interface TextRenderOptions<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 > {
   /** 空值占位符，默认继承 CrudTable 的 placeholder */
@@ -24,7 +24,7 @@ export interface TextRenderOptions<
 /** 纯文本渲染，支持占位符、省略与自定义格式化 */
 export function text<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 >(options: TextRenderOptions<Model, Scope, Record> | TextRenderOptions<Model, Scope, Record>['format'] = {}) {
   const config = typeof options === 'function' ? { format: options } : options

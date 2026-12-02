@@ -17,7 +17,7 @@ export interface ColumnRenderProps<IRecord extends object = any, Value = any> {
 /** 渲染器入参：单元格上下文 + 表格模型 + 自定义作用域 */
 export type RenderProps<
   Model extends TableModel = TableModel,
-  Scope extends object = any,
+  Scope extends object = { [key: string]: any },
   Value = any,
   Record extends object = Model['records'][number],
 > = ColumnRenderProps<Record, Value> & {
