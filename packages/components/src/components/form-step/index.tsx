@@ -37,7 +37,7 @@ const parseSteps = (schema: Schema) => {
     if (isComponentOf(stepSchema.component, 'StepPane')) {
       steps.push({
         name,
-        props: stepSchema.componentProps,
+        props: stepSchema.get('componentProps') || {},
         schema: stepSchema,
       })
     }
@@ -137,8 +137,8 @@ export const FormStep = connect(
           current={current}
           items={steps.map(({ props: stepProps, schema: stepSchema }, key) => ({
             key,
-            title: stepSchema.title,
-            description: stepSchema.description,
+            title: stepSchema.get('title'),
+            description: stepSchema.get('description'),
             ...stepProps,
           }))}
         />

@@ -14,7 +14,7 @@ import cls from 'classnames'
 import { createContext, createElement, forwardRef, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import type { HTMLAttributes, ReactElement, ReactNode, Ref } from 'react'
 
-import { getSchemaComponentProps, isComponentOf, SortableContainer, SortableElement, usePrefixCls } from '../../shared'
+import { isComponentOf, SortableContainer, SortableElement, usePrefixCls } from '../../shared'
 import type { ISortableContainerProps } from '../../shared'
 import { Addition, ArrayBase, ArrayBaseItem, useArray } from '../array-base'
 import type { IAdditionProps } from '../array-base'
@@ -83,13 +83,13 @@ const useArrayTableSources = () => {
   const schema = useFieldSchema()
   const parseSources = (columnSchema: Schema, propertyKey?: string | number): ObservableColumnSource[] => {
     if (isColumnComponent(columnSchema) || isOperationsComponent(columnSchema) || isAdditionComponent(columnSchema)) {
-      const schemaProps = getSchemaComponentProps(columnSchema.componentProps)
+      const schemaProps = columnSchema.get('componentProps') || {}
       const name = schemaProps.dataIndex || columnSchema['name'] || propertyKey
       if (!name) return []
       const field = arrayField?.query(arrayField.address.concat(String(name))).take()
       const columnName = String(name)
       const columnProps = (field?.component as any[] | undefined)?.[1] || schemaProps
-      const display = field?.display || columnSchema.display
+      const display = field?.display || columnSchema.get('display')
       return [
         {
           name: columnName,
@@ -98,7 +98,7 @@ const useArrayTableSources = () => {
           schema: columnSchema,
           columnProps: {
             ...columnProps,
-            title: columnProps.title || field?.title || columnSchema.title,
+            title: columnProps.title || field?.title || columnSchema.get('title'),
           },
         },
       ]

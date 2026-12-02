@@ -5,7 +5,7 @@ import type { ReactFC } from '@formvk/reactive-react'
 import type { ISchema } from '@formvk/schema'
 import { toArr } from '@formvk/shared'
 import { Badge, Card, Collapse, Empty } from 'antd'
-import type { CollapsePanelProps, CollapseProps } from 'antd/es/collapse'
+import type { CollapseProps } from 'antd/es/collapse'
 import cls from 'classnames'
 import { useEffect, useState } from 'react'
 
@@ -116,7 +116,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
 
           if (!items) return []
           const panelProps = field.query(`${field.address}.${index}`).get('componentProps')
-          const panelSchemaProps: CollapsePanelProps = items.componentProps ?? {}
+          const panelSchemaProps = items.get('componentProps') || {}
           const header = () => {
             const headerText = renderTitle
               ? renderTitle(field, index)

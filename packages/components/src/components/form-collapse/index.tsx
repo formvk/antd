@@ -37,8 +37,8 @@ const usePanels = () => {
     if (field?.display === 'none' || field?.display === 'hidden') return
     if (isComponentOf(panelSchema.component, 'CollapsePanel')) {
       const props = {
-        header: panelSchema.title,
-        ...panelSchema?.componentProps,
+        header: panelSchema.get('title') || field?.title,
+        ...(panelSchema.get('componentProps') || {}),
         ...field?.componentProps,
       }
       const key = props.key || name

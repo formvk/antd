@@ -11,7 +11,7 @@ import cls from 'classnames'
 import { cloneElement, createElement, useMemo, useState } from 'react'
 import type { ReactElement } from 'react'
 
-import { getSchemaComponentProps, isComponentOf, usePrefixCls } from '../../shared'
+import { isComponentOf, usePrefixCls } from '../../shared'
 import { checkSlackly, flattenOptions, getIndeterminate, getSize, getTitleAddon, useFilterOptions } from './hooks'
 import { useStyle } from './style'
 import { getOutputData, getUISelected } from './utils'
@@ -53,13 +53,13 @@ const useSources = () => {
   const schema = useFieldSchema()
   const parseSources = (columnSchema: Schema, propertyKey?: string | number): ObservableColumnSource[] => {
     if (isColumnComponent(columnSchema)) {
-      const schemaProps = getSchemaComponentProps(columnSchema.componentProps)
+      const schemaProps = columnSchema.get('componentProps') || {}
       const name = schemaProps.dataIndex || columnSchema['name'] || propertyKey
       if (!name) return []
       const field = arrayField?.query(arrayField.address.concat(String(name))).take()
       const columnName = String(name)
       const columnProps = (field?.component as any[] | undefined)?.[1] || schemaProps
-      const display = field?.display || columnSchema.display
+      const display = field?.display || columnSchema.get('display')
       return [
         {
           name: columnName,
@@ -68,7 +68,7 @@ const useSources = () => {
           schema: columnSchema,
           columnProps: {
             ...columnProps,
-            title: columnProps.title || field?.title || columnSchema.title,
+            title: columnProps.title || field?.title || columnSchema.get('title'),
           },
         },
       ]

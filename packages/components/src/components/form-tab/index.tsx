@@ -34,11 +34,12 @@ const useTabs = () => {
     const field = tabsField.query(tabsField.address.concat(name)).take()
     if (field?.display === 'none' || field?.display === 'hidden') return
     if (isComponentOf(tabSchema.component, 'TabPane')) {
-      const key = field?.componentProps?.key || tabSchema?.componentProps?.key || name
+      const schemaProps = tabSchema.get('componentProps') || {}
+      const key = field?.componentProps?.key || schemaProps.key || name
       tabs.push({
         name,
         props: {
-          ...tabSchema?.componentProps,
+          ...schemaProps,
           ...field?.componentProps,
           key,
         },

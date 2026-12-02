@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest'
 
 import { createFormCollapse, createFormStep, Form, FormItem } from '../index'
 import type { RequiredMark } from '../index'
-import { getSchemaComponentProps } from '../shared/component'
 import { f, SchemaField } from './helpers'
 
 const render = (node: ReactElement) => renderToStaticMarkup(node)
@@ -319,19 +318,6 @@ describe('SelectTable', () => {
 
     expect(html).toContain('ant-table')
     expect(html).toContain('名称')
-  })
-})
-
-describe('getSchemaComponentProps', () => {
-  it('过滤表达式形态的 componentProps 与表达式属性', () => {
-    expect(getSchemaComponentProps('{{ $columnProps }}')).toEqual({})
-    expect(
-      getSchemaComponentProps({
-        title: '{{ $columnTitle }}',
-        width: 120,
-        dataIndex: 'name',
-      })
-    ).toEqual({ width: 120, dataIndex: 'name' })
   })
 })
 
