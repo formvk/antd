@@ -34,4 +34,4 @@
 
 ## 阅读态
 
-`RadioGroup` 在 `readPretty` 模式下自动切换为 `TextSelect`，将值回显为选项标签。单独的 `Radio` 不内置阅读态切换，详情场景请使用 `RadioGroup` 或自行配合 [Text](/components/preview-text) 渲染。
+`RadioGroup` 在 `readPretty` 模式下自动切换为 `TextSelect`，将值以 Tag 回显。单独的 `Radio` 不内置阅读态切换，详情场景请使用 `RadioGroup` 或自行配合 [Text](/components/preview-text) 渲染。

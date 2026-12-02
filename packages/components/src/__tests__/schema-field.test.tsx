@@ -3,7 +3,8 @@ import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { Form } from '../index'
+import { Form, FormItem } from '../index'
+import type { RequiredMark } from '../index'
 import { f, SchemaField } from './helpers'
 
 const render = (node: ReactElement) => renderToStaticMarkup(node)
@@ -31,6 +32,7 @@ describe('SchemaField 基础渲染', () => {
     expect(html).toContain('value="alice"')
     expect(html).toContain('ant-select')
     expect(html).toContain('姓名')
+    expect(html).toContain('data-formvk-item')
     expect(html).not.toContain('slots=')
   })
 
@@ -48,6 +50,81 @@ describe('SchemaField 基础渲染', () => {
 
     expect(html).toContain('bob')
     expect(html).not.toContain('<input ')
+  })
+
+  it('readPretty 下 Select 单选也渲染为 Tag', () => {
+    const form = createForm({ values: { role: 'admin' }, readPretty: true })
+    const schema = createSchema({
+      role: f.Select({
+        title: '角色',
+        enum: [
+          { label: '管理员', value: 'admin' },
+          { label: '访客', value: 'guest' },
+        ],
+      }),
+    })
+
+    const html = render(
+      <Form form={form}>
+        <SchemaField schema={schema} />
+      </Form>
+    )
+
+    expect(html).toContain('ant-tag')
+    expect(html).toContain('管理员')
+    expect(html).not.toContain('<input ')
+  })
+
+  it('requiredMark 支持 optional / false / 自定义渲染', () => {
+    const form = createForm({ values: {} })
+    const schema = createSchema({
+      username: f.Input({ title: '用户名', required: true }),
+      nickname: f.Input({ title: '昵称' }),
+    })
+    const renderForm = (requiredMark: RequiredMark) =>
+      render(
+        <Form form={form} requiredMark={requiredMark}>
+          <SchemaField schema={schema} />
+        </Form>
+      )
+
+    const optionalHtml = renderForm('optional')
+    expect(optionalHtml).not.toContain('ant-formvk-item-asterisk')
+    expect(optionalHtml).toContain('(optional)')
+
+    const hiddenHtml = renderForm(false)
+    expect(hiddenHtml).not.toContain('ant-formvk-item-asterisk')
+    expect(hiddenHtml).not.toContain('(optional)')
+
+    const customHtml = renderForm((label, { required }: { required: boolean }) => (
+      <span data-required={required}>{label}</span>
+    ))
+    expect(customHtml).toContain('data-required="true"')
+    expect(customHtml).toContain('data-required="false"')
+  })
+
+  it('variant / size 通过 ConfigProvider 下发给字段控件', () => {
+    const form = createForm({ values: {} })
+    const schema = createSchema({
+      name: f.Input({ title: '姓名' }),
+    })
+
+    const html = render(
+      <Form form={form} variant="filled" size="large">
+        <SchemaField schema={schema} />
+      </Form>
+    )
+
+    expect(html).toContain('ant-input-filled')
+    expect(html).toContain('ant-input-lg')
+  })
+
+  it('FormItem.Help 渲染标准错误提示并带滚动标记', () => {
+    const html = render(<FormItem.Help status="error" text="请输入名称" />)
+
+    expect(html).toContain('data-formvk-help="error"')
+    expect(html).toContain('ant-formvk-item-error-help')
+    expect(html).toContain('请输入名称')
   })
 
   it('容器组件通过 f 构造（FormGrid / TabPane / CollapsePanel）', () => {

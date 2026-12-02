@@ -59,7 +59,7 @@ label 宽度、对齐与换行（对应 antd 的 `labelWrap` / `labelCol` / `wra
 
 ## 尺寸、禁用与变体
 
-`size` 通过 `Form` 下发；禁用与阅读态既可以整体切换表单实例，也可以按字段声明：
+`size` 通过 `Form` 下发，内部使用 `ConfigProvider` 的 `componentSize` 同步给表单内所有 antd 控件；禁用与阅读态既可以整体切换表单实例，也可以按字段声明：
 
 <demo react="../demos/form-size-pattern.tsx" title="size / editable / disabled / readPretty" description="切换表单尺寸，并通过 form.setPattern 整体切换交互模式" />
 
@@ -76,22 +76,26 @@ f.Input({ title: '姓名', readPretty: true })
 
 <demo react="../demos/form-disabled.tsx" title="表单禁用" description="切换 Checkbox 统一启用 / 禁用输入、选择、日期、开关、多选与单选" />
 
-antd 的 `variant` 通过字段的 `componentProps.variant` 下发，可用 `setFieldState` 批量切换：
+`variant` 通过 `Form` / `FormLayout` 的 `variant` 属性下发，内部使用 `ConfigProvider` 的 `variant` 同步给表单内所有 antd 控件，可选 `outlined` / `filled` / `borderless` / `underlined`：
 
 <demo react="../demos/form-variant.tsx" title="表单变体" description="outlined / filled / borderless / underlined 四种控件形态批量切换" />
 
 ## 必选样式
 
-antd 的 `requiredMark` 可以全局切换必填星号、可选标记与自定义渲染；本包通过 `FormItem` 的 `asterisk` 控制星号，可以用表达式按字段的 `required` 状态批量派生：
-
-<demo react="../demos/form-required-mark.tsx" title="必选样式" description="默认只给必填字段显示星号，也可以整体隐藏" />
+`requiredMark` 支持 antd 的全部形态：`true`（默认，必填字段显示星号）、`false`（隐藏）、`'optional'`（可选字段追加可选文案）以及自定义渲染函数。函数接收 label 与 required 状态，返回值作为 label 内容：
 
 ```tsx
-// 只有 required 字段在 requiredMark 为 true 时显示星号
-decoratorProps: { asterisk: '{{$values.requiredMark ? $self.required : false}}' }
+const customRequiredMark: RequiredMark = (label, { required }) => (
+  <>
+    <Tag color={required ? 'error' : 'warning'}>{required ? 'Required' : 'optional'}</Tag>
+    {label}
+  </>
+)
+
+<SchemaForm schema={schema} form={form} requiredMark={customRequiredMark} />
 ```
 
-> `requiredMark: 'optional'` 与自定义渲染函数没有直接对应实现，需要可选标记时可在 label 中自行拼接 `Tag` 等节点。
+<demo react="../demos/form-required-mark.tsx" title="必选样式" description="默认必填星号、可选标记、隐藏标记与自定义 Tag 四种形态" />
 
 ## 字段监听
 
@@ -148,6 +152,8 @@ antd 的 `Form.useWatch` 对应「在 `observer` 组件中读取字段值」：�
 `Form` 支持 `scrollToFirstError`，提交校验失败后会按错误提示找到第一个错误字段并滚动到可视区域。默认使用 `block: 'center'` + `behavior: 'smooth'`，也可以传入 `scrollIntoView` 配置覆盖，或用 `focus: true` 在滚动后聚焦控件：
 
 <demo react="../demos/form-scroll-to-error.tsx" title="滑动到错误字段" description="提交失败后滚动到第一个错误字段，也可以主动滚动到指定字段" />
+
+自定义字段组件可以渲染 `FormItem.Help` 输出标准错误提示，`Form` 会通过 `data-formvk-help` 标记找到它，并默认滚动其父节点。
 
 ### 静态反馈状态
 
@@ -247,9 +253,9 @@ antd 的 `Form.Provider` 与 `onFormFinish` 由「多个独立的 `createForm` �
 | `Form.Item validateStatus` / `help` | `decoratorProps.feedbackStatus` / `feedbackText` |
 | `Form.Item hasFeedback` | `decoratorProps.feedbackIcon` |
 | `Form.Item tooltip` / `extra` | `decoratorProps.tooltip` / `extra`，tooltip 图标用 `tooltipIcon` |
-| `variant` | 字段 `componentProps.variant`，可用 `setFieldState` 批量下发 |
+| `variant` | `Form` / `FormLayout` 的 `variant` 属性，内部经 `ConfigProvider` 下发给所有控件；也可在字段 `componentProps.variant` 单独覆盖 |
 | `disabled`（表单级） | `form.setPattern('disabled')` |
-| `requiredMark` | `FormItem` 的 `asterisk`，仅支持显示 / 隐藏星号 |
+| `requiredMark` | `Form` / `FormLayout` 的 `requiredMark`，支持 `boolean` / `'optional'` / 自定义渲染函数 |
 | `fields` / `onFieldsChange` | `onFormValuesChange` effect + 外部 state，见「表单数据存储于上层组件」 |
 | `scrollToFirstError` | `Form` 内置，支持 `boolean` 或 `scrollIntoView` 配置（含 `focus`），提交失败后自动滚动到第一个错误字段 |
 | `validateMessages` | `createForm({ validateMessages })`，按规则 key 覆盖全局文案，支持字段标题与规则字段插值；`messageVariables` 等价于在规则上直接声明变量字段 |

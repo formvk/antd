@@ -26,4 +26,4 @@
 
 ## 阅读态
 
-`readPretty` 模式下自动切换为 `TextSelect`，结合 `options` / `dataSource` 将值回显为选项标签：单值展示文本，多值以 Tag 列表展示；找不到对应选项或值为空时展示 `previewTextPlaceholder`。
+`readPretty` 模式下自动切换为 `TextSelect`，结合 `options` / `dataSource` 将值回显为选项标签：单选与多选均以 Tag 展示，多选时多个 Tag 自动保留间距；找不到对应选项或值为空时展示 `previewTextPlaceholder`。

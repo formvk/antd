@@ -1,3 +1,4 @@
+import { ConfigProvider } from 'antd'
 import cls from 'classnames'
 import { useMemo } from 'react'
 import type { CSSProperties, FC, PropsWithChildren, ReactNode } from 'react'
@@ -5,6 +6,12 @@ import type { CSSProperties, FC, PropsWithChildren, ReactNode } from 'react'
 import { FormLayoutDeepContext, FormLayoutShallowContext, useFormDeepLayout } from '../../hooks'
 import { usePrefixCls } from '../../shared'
 import { useResponsiveFormLayout } from './useResponsiveFormLayout'
+
+/** 必填标记的展示方式，与 antd Form 的 requiredMark 一致 */
+export type RequiredMark = boolean | 'optional' | ((label: ReactNode, info: { required: boolean }) => ReactNode)
+
+/** 表单内控件的变体形态，与 antd Form 的 variant 一致 */
+export type FormVariant = 'outlined' | 'filled' | 'borderless' | 'underlined'
 
 /**
  * FormLayout 与 FormItem 共用的布局属性。
@@ -44,6 +51,10 @@ export interface IFormItemBaseProps {
   wrapperWidth?: number | string
   /** 布局方向 */
   layout?: 'vertical' | 'horizontal' | 'inline'
+  /** 必填标记的展示方式 */
+  requiredMark?: RequiredMark
+  /** 控件变体形态 */
+  variant?: FormVariant
   /** 标签对齐方式 */
   labelAlign?: 'left' | 'right'
   /** 包裹组件对齐方式 */
@@ -138,16 +149,25 @@ export const FormLayout: FC<PropsWithChildren<IFormLayoutProps>> = ({
       if (props.colon) {
         layout.colon = props.colon
       }
+      if (props.requiredMark !== undefined) {
+        layout.requiredMark = props.requiredMark
+      }
+      if (props.variant !== undefined) {
+        layout.variant = props.variant
+      }
     }
     return layout
   }, [deepLayout, props, shallow])
   const renderChildren = () => {
+    // 通过 antd 原生的 ConfigProvider 下发尺寸与变体，控件由 useSize / useVariant 统一消费
     return (
-      <FormLayoutDeepContext.Provider value={newDeepLayout}>
-        <FormLayoutShallowContext.Provider value={shallow ? props : undefined}>
-          {children}
-        </FormLayoutShallowContext.Provider>
-      </FormLayoutDeepContext.Provider>
+      <ConfigProvider componentSize={props.size === 'default' ? undefined : props.size} variant={props.variant}>
+        <FormLayoutDeepContext.Provider value={newDeepLayout}>
+          <FormLayoutShallowContext.Provider value={shallow ? props : undefined}>
+            {children}
+          </FormLayoutShallowContext.Provider>
+        </FormLayoutDeepContext.Provider>
+      </ConfigProvider>
     )
   }
   return (

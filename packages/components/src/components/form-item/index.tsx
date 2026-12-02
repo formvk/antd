@@ -2,7 +2,8 @@ import { CheckCircleOutlined, CloseCircleOutlined, ExclamationCircleOutlined } f
 import { isVoidField } from '@formvk/core'
 import { connect, mapProps } from '@formvk/react'
 import type { ReactFC } from '@formvk/reactive-react'
-import { Popover, Tooltip } from 'antd'
+import { ConfigProvider, Popover, Tooltip } from 'antd'
+import { useLocale } from 'antd/es/locale'
 import cls from 'classnames'
 import { useState } from 'react'
 import type { CSSProperties, FC, PropsWithChildren, ReactNode } from 'react'
@@ -15,6 +16,7 @@ import { useStyle } from './style'
 import type { IFormItemProps } from './types'
 
 export * from './hooks'
+export type { IHelpProps } from './Help'
 export * from './types'
 
 const ICON_MAP = {
@@ -28,6 +30,7 @@ const EMPTY_LAYOUT = {}
 
 export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...props }) => {
   const [active, setActive] = useState(false)
+  const [formLocale] = useLocale('Form')
   const formLayout = useFormItemLayout(props)
   const { containerRef, contentRef, overflow } = useOverflow<HTMLDivElement, HTMLSpanElement>()
   const {
@@ -54,6 +57,8 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
     labelAlign,
     wrapperAlign = 'left',
     size,
+    requiredMark,
+    variant,
     labelWrap,
     wrapperWrap,
     tooltipLayout,
@@ -123,11 +128,19 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
   }
 
   const renderLabelText = () => {
+    const mergedRequiredMark = requiredMark === undefined ? true : requiredMark
+    const isCustomRequiredMark = typeof mergedRequiredMark === 'function'
+    const showAsterisk = asterisk && mergedRequiredMark !== false && mergedRequiredMark !== 'optional'
     const labelChildren = (
       <div className={`${prefixCls}-label-content`} ref={containerRef}>
         <span ref={contentRef}>
-          {asterisk && <span className={`${prefixCls}-asterisk`}>{'*'}</span>}
-          <label>{label}</label>
+          {!isCustomRequiredMark && showAsterisk && <span className={`${prefixCls}-asterisk`}>{'*'}</span>}
+          <label>
+            {isCustomRequiredMark ? mergedRequiredMark(label, { required: !!asterisk }) : label}
+            {mergedRequiredMark === 'optional' && !asterisk && (
+              <span className={`${prefixCls}-optional`}>{formLocale?.optional || '(optional)'}</span>
+            )}
+          </label>
         </span>
       </div>
     )
@@ -175,6 +188,7 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
   return wrapSSR(
     <div
       {...pickDataProps(props)}
+      data-formvk-item
       style={{
         ...style,
         ...gridStyles,
@@ -228,7 +242,11 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
               [`${prefixCls}-control-content-component-has-feedback-icon`]: !!feedbackIcon,
             })}
           >
-            <FormLayoutShallowContext.Provider value={EMPTY_LAYOUT}>{formatChildren}</FormLayoutShallowContext.Provider>
+            <ConfigProvider variant={variant}>
+              <FormLayoutShallowContext.Provider value={EMPTY_LAYOUT}>
+                {formatChildren}
+              </FormLayoutShallowContext.Provider>
+            </ConfigProvider>
             {feedbackIcon && <div className={cls(`${prefixCls}-feedback-icon`)}>{feedbackIcon}</div>}
           </div>
           {addonAfter && <div className={cls(`${prefixCls}-addon-after`)}>{addonAfter}</div>}
@@ -243,7 +261,7 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
 }
 
 // 适配
-export const FormItem: ReactFC<IFormItemProps> = connect(
+const InnerFormItem: ReactFC<IFormItemProps> = connect(
   BaseItem,
   mapProps((props, field) => {
     if (isVoidField(field))
@@ -288,3 +306,6 @@ export const FormItem: ReactFC<IFormItemProps> = connect(
     }
   })
 )
+
+// Help 同时作为静态属性暴露，便于自定义组件复用标准错误提示与 scrollToFirstError 定位
+export const FormItem = Object.assign(InnerFormItem, { Help })

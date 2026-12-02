@@ -21,6 +21,8 @@ export const useFormItemLayout = (props: IFormItemProps) => {
     wrapperWrap: props.wrapperWrap ?? layout.wrapperWrap,
     fullness: props.fullness ?? layout.fullness,
     size: props.size ?? layout.size,
+    requiredMark: props.requiredMark ?? layout.requiredMark,
+    variant: props.variant ?? layout.variant,
     inset: props.inset ?? layout.inset,
     asterisk: props.asterisk,
     bordered: props.bordered ?? layout.bordered,

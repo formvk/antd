@@ -402,13 +402,21 @@ const genLabelStyle: GenerateStyle = token => {
 }
 
 const genFormItemStyle: GenerateStyle = token => {
-  const { componentCls, fontSize, marginLG } = token
+  const { componentCls, fontSize, margin, marginLG } = token
   return {
     [componentCls]: {
       display: 'flex',
       position: 'relative',
       marginBottom: marginLG,
       fontSize: fontSize,
+
+      [`&${componentCls}-layout-inline`]: {
+        display: 'inline-flex',
+        flex: 'none',
+        verticalAlign: 'top',
+        marginInlineEnd: margin,
+        marginBottom: 0,
+      },
 
       [`${componentCls}-label`]: genLabelStyle(token),
 

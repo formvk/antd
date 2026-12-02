@@ -3,7 +3,6 @@ import { FormProvider, useParentForm } from '@formvk/react'
 import { createElement, useRef } from 'react'
 import type { ElementType, FC, FormEvent, PropsWithChildren, ReactNode } from 'react'
 
-import { usePrefixCls } from '../../shared'
 import type { IFormLayoutProps } from '../form-layout'
 import { FormLayout } from '../form-layout'
 import { Placeholder } from '../preview-text'
@@ -34,21 +33,20 @@ export const Form: FC<PropsWithChildren<FormProps>> = ({
 }) => {
   const top = useParentForm()
   const formRef = useRef<HTMLElement>(null)
-  const itemPrefixCls = usePrefixCls('formvk-item', props)
   const handleScrollToFirstError = () => {
     if (!scrollToFirstError) return
     requestAnimationFrame(() => {
       const errorHelp = formRef.current?.querySelector<HTMLElement>(
-        `.${itemPrefixCls}-error-help:not([aria-hidden="true"])`
+        '[data-formvk-help="error"]:not([aria-hidden="true"])'
       )
       if (!errorHelp) return
       const { focus, ...options } = typeof scrollToFirstError === 'object' ? scrollToFirstError : {}
-      errorHelp.scrollIntoView({ block: 'center', behavior: 'smooth', ...options })
+      // 默认滚动错误提示的父节点：FormItem 下为控件容器，自定义组件下为组件自身容器
+      const scrollTarget = errorHelp.parentElement ?? errorHelp
+      scrollTarget.scrollIntoView({ block: 'center', behavior: 'smooth', ...options })
       if (focus) {
-        errorHelp
-          .closest<HTMLElement>(`.${itemPrefixCls}`)
-          ?.querySelector<HTMLElement>('input, textarea, select, [tabindex]')
-          ?.focus()
+        const focusContainer = errorHelp.closest<HTMLElement>('[data-formvk-item]') ?? errorHelp.parentElement
+        focusContainer?.querySelector<HTMLElement>('input, textarea, select, [tabindex]')?.focus()
       }
     })
   }

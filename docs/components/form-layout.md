@@ -34,6 +34,8 @@ antd 参考：[Form](https://ant.design/components/form-cn#api) 的布局相关�
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `layout` | `'vertical' \| 'horizontal' \| 'inline'` 及数组 | `'horizontal'` | 布局方向 |
+| `requiredMark` | `boolean \| 'optional' \| (label, { required }) => ReactNode` | `true` | 必填标记展示方式 |
+| `variant` | `'outlined' \| 'filled' \| 'borderless' \| 'underlined'` | `'outlined'` | 控件变体，经 `ConfigProvider` 下发给表单内所有 antd 控件 |
 | `labelAlign` | `'right' \| 'left'` 及数组 | `'right'` | label 对齐方式 |
 | `labelWrap` | `boolean` | `false` | label 是否可换行 |
 | `labelWidth` | `number` | — | label 固定宽度 |

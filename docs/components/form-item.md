@@ -56,6 +56,18 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 
 <demo react="../demos/form-item-advanced.tsx" title="layout / size / tooltipLayout / tooltipIcon / labelCol / labelStyle / getPopupContainer" description="单项级别的布局与样式覆盖" />
 
+## 自定义组件中的错误提示
+
+`FormItem.Help` 复用 FormItem 的标准帮助信息结构与展开/收起动画，适用于没有包在 `FormItem` 里的自定义字段组件：
+
+```tsx
+<FormItem.Help status="error" text="请输入名称" />
+```
+
+- `prefixCls` 可省略，默认与 `FormItem` 保持一致；样式类沿用 `-help` / `-error-help` / `-help-open` 规则。
+- 容器带有 `data-formvk-help="error"` 标记，`Form` 的 `scrollToFirstError` 会据此定位第一个错误提示。
+- 默认滚动错误提示的父节点：自定义组件应把 `FormItem.Help` 渲染在需要滚动的组件容器内；`focus: true` 时会在最近的 `[data-formvk-item]` 容器或提示父节点内查找控件并聚焦。
+
 ## 属性
 
 antd 参考：[Form.Item](https://ant.design/components/form-cn#formitem)。

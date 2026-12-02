@@ -98,7 +98,6 @@ export const TextSelect: FC<PropsWithChildren<SelectProps<any>>> = observer(prop
   const getLabels = () => {
     const selected = getSelected()
     if (!selected.length) return placeholder
-    if (selected.length === 1) return getLabel(selected[0])
     return selected.map((item, key) => {
       /* eslint-disable-next-line react/no-array-index-key */
       return <Tag key={key}>{getLabel(item)}</Tag>

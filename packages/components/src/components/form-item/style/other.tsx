@@ -380,6 +380,12 @@ export const genOtherStyle: GenerateStyle = token => {
         fontFamily: 'SimSun, sans-serif',
       },
 
+      [`${componentCls}-optional`]: {
+        display: 'inline-block',
+        marginInlineStart: 4,
+        color: token.colorTextDescription,
+      },
+
       [`${componentCls}-colon`]: {
         marginInlineStart: 2,
         marginInlineEnd: 8,

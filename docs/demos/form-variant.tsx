@@ -1,5 +1,5 @@
 import { SchemaForm } from '@formvk/antd'
-import { createForm, createSchema } from '@formvk/react'
+import { createForm, createSchema, observer } from '@formvk/react'
 import type { Dayjs } from 'dayjs'
 import { useState } from 'react'
 
@@ -24,18 +24,10 @@ interface FormValues {
 }
 
 const schema = createSchema<FormValues>({
-  // 顶部配置字段，值变化时把 variant 批量下发到其余字段
+  // 顶部配置字段，直接消费表单数据驱动表单变体
   variant: f.Segmented({
     title: '表单变体',
     enum: variantOptions,
-    reactions: [
-      field => {
-        field.form.query('*').forEach((target, address) => {
-          if (String(address) === 'variant') return
-          target.setComponentProps({ variant: field.value as Variant })
-        })
-      },
-    ],
   }),
   input: f.Input({ title: 'Input', required: true }),
   number: f.InputNumber({
@@ -55,10 +47,10 @@ const schema = createSchema<FormValues>({
   password: f.Password({ title: 'Password' }),
 })
 
-const Demo = () => {
+const Demo = observer(() => {
   const [form] = useState(() => createForm<FormValues>({ values: { variant: 'outlined' } }))
 
-  return <SchemaForm schema={schema} form={form} layout="vertical" />
-}
+  return <SchemaForm schema={schema} form={form} layout="vertical" variant={form.values.variant} />
+})
 
 export default Demo

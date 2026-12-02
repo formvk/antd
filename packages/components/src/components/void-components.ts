@@ -13,10 +13,10 @@ export { FormGrid, GridColumn } from './form-grid'
 export type { IFormGridProps, IGridColumnProps } from './form-grid'
 
 export { BaseItem, FormItem } from './form-item'
-export type { IFormItemProps } from './form-item'
+export type { IFormItemProps, IHelpProps } from './form-item'
 
 export { FormLayout } from './form-layout'
-export type { IFormItemBaseProps, IFormLayoutContext, IFormLayoutProps } from './form-layout'
+export type { FormVariant, IFormItemBaseProps, IFormLayoutContext, IFormLayoutProps, RequiredMark } from './form-layout'
 
 export { FormStep } from './form-step'
 export type { IFormStep, IFormStepProps } from './form-step'
