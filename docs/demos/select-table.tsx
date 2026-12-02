@@ -34,7 +34,7 @@ const schema = createSchema<FormValues>({
         showSearch: true,
         searchProps: { placeholder: '搜索姓名' },
         // 自定义过滤：按姓名包含关键词
-        filterOption: (option: any, keyword: string) => option.name.includes(keyword),
+        filterOption: (keyword: string, option: any) => option.name.includes(keyword),
         // 按照年龄倒序
         filterSort: (a: any, b: any) => b.age - a.age,
         // 选中项以整行数据作为值

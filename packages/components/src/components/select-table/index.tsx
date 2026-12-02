@@ -26,7 +26,7 @@ interface ObservableColumnSource {
   name: string
 }
 
-type IFilterOption = boolean | ((option: any, keyword: string) => boolean)
+type IFilterOption = boolean | ((keyword: string, option: any) => boolean)
 
 type IFilterSort = (optionA: any, optionB: any) => number
 
@@ -202,7 +202,7 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer(props => {
   const readPrettyDataSource = useFilterOptions(
     orderedFilteredDataSource,
     selected,
-    (val: any[], item: any) => !!(primaryKey && val.includes(item[primaryKey]))
+    (val: any, item: any) => !!(primaryKey && val.includes(item[primaryKey]))
   )
 
   const onInnerSearch = (searchText?: string) => {

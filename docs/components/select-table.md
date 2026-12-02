@@ -24,7 +24,7 @@
 | `showSearch` | `boolean` | `false` | 是否显示搜索框 |
 | `searchProps` | `SearchProps` | — | 搜索框属性 |
 | `primaryKey` | `string \| ((record) => string)` | `'key'` | 主键字段名或取值函数 |
-| `filterOption` | `(option, keyword) => boolean` | — | 自定义搜索过滤 |
+| `filterOption` | `(keyword, option) => boolean` | — | 自定义搜索过滤 |
 | `filterSort` | `(a, b) => number` | — | 搜索结果排序 |
 | `onSearch` | `(keyword) => void` | — | 搜索回调，用于受控远程搜索 |
 | `onChange` | `(value, options) => void` | — | 选择变化回调 |

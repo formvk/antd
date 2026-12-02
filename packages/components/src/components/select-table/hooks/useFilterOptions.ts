@@ -2,7 +2,7 @@ import { isArr, isFn } from '@formvk/shared'
 import type { ReactNode } from 'react'
 import { isValidElement, useMemo } from 'react'
 
-type IFilterOption = boolean | ((option: any, keyword: string) => boolean)
+type IFilterOption = boolean | ((keyword: string, option: any) => boolean)
 
 function includes(test: ReactNode, search: string) {
   return toArray(test).join('').toUpperCase().includes(search)
@@ -51,6 +51,8 @@ const useFilterOptions = (
     const filterFunc = isFn(filterOption)
       ? filterOption
       : (value: any, option: any) => includesOption(option, value.toUpperCase())
+    // 阅读态把已选值数组作为 searchValue 传入，由自定义 filterOption 处理
+    const keyword = searchValue as string
 
     const doFilter = (arr: any[]): any[] => {
       const filterArr: any[] = []
@@ -59,11 +61,11 @@ const useFilterOptions = (
           const filterChildren = doFilter(item.children)
           if (filterChildren.length) {
             filterArr.push({ ...item, children: filterChildren })
-          } else if (filterFunc(searchValue, item) && checkStrictly !== false) {
+          } else if (filterFunc(keyword, item) && checkStrictly !== false) {
             // 父子关系启用时，没有可用子元素，不添加父元素
             filterArr.push({ ...item, children: [] })
           }
-        } else if (filterFunc(searchValue, item)) {
+        } else if (filterFunc(keyword, item)) {
           filterArr.push(item)
         }
       })
