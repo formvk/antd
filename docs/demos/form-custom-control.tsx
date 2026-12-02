@@ -1,5 +1,5 @@
 import { SchemaForm } from '@formvk/antd'
-import { connect, createForm, createSchema, mapProps } from '@formvk/react'
+import { createForm, createSchema } from '@formvk/react'
 import { InputNumber, Select, Space } from 'antd'
 import type { FC } from 'react'
 import { useState } from 'react'
@@ -16,7 +16,7 @@ interface IPriceInputProps {
   onChange?: (value: IPriceValue) => void
 }
 
-const PriceInputBase: FC<IPriceInputProps> = props => {
+const PriceInput: FC<IPriceInputProps> = props => {
   const current = props.value ?? {}
   return (
     <Space.Compact style={{ width: '100%' }}>
@@ -38,11 +38,8 @@ const PriceInputBase: FC<IPriceInputProps> = props => {
   )
 }
 
-// 通过 connect 注入 value / onChange，mapProps 负责把字段状态映射到组件
-const PriceInput = connect(
-  PriceInputBase,
-  mapProps((props: IPriceInputProps) => props)
-)
+// PriceInput 遵循 value / onChange 约定，SchemaField 会自动注入字段值与变更事件，可直接作为组件使用；
+// 只有需要把字段状态映射成其他 props（如 checked、options）或转换值格式时，才需要 connect + mapProps 桥接。
 
 interface FormValues {
   product?: string

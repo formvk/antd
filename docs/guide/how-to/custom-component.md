@@ -40,9 +40,9 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 })
 ```
 
-## 方式二：connect + mapProps（推荐）
+## 方式二：connect + mapProps（用于 props 映射与转换）
 
-可复用的桥接组件推荐使用 `connect`，内核会自动注入 `value` / `onChange`，并用 `mapProps` 描述字段到组件的 props 映射。映射对象的键值含义为 `字段侧属性: 组件侧属性`：
+字段渲染时会自动向组件注入 `value` / `onChange`，因此符合该约定的控件直接传入 `component` 即可。只有需要把字段状态映射成其他 props（如 `checked`、`options`、`fileList`）或转换值格式时，才需要用 `connect` + `mapProps` 桥接。映射对象的键值含义为 `字段侧属性: 组件侧属性`：
 
 ```tsx
 import { isVoidField } from '@formvk/core'

@@ -19,11 +19,12 @@
 渲染期间，`SchemaField` 会为每个数据字段在内核中创建一个 `Field`（数组是 `ArrayField`，对象是 `ObjectField`，纯布局是 `VoidField`）。组件本身不保存业务状态：
 
 ```text
-field.value  ←→  connect/mapProps  ←→  antd 组件的 value/onChange
+field.value  ←→  SchemaField（注入 value / onChange）  ←→  antd 组件
 ```
 
 - 用户操作组件 → `onChange` 写入 `field.value`；
 - 联动、校验、重置都直接作用于 field，而不是组件；
+- 控件需要的 props 不叫 `value` / `onChange`（如 `checked`、`options`）或值格式需要转换时，用 `connect` + `mapProps` 做映射，见[接入自定义组件](/guide/how-to/custom-component)；
 - 因此同一份 Schema 换一套桥接组件（如 antd → 其他 UI 库），状态逻辑可以完全复用。
 
 字段之间通过路径（如 `users.0.name`）组织成字段图，联动中的 `field.query('.country')` 就是在这张图上查找同级字段。

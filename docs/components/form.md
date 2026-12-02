@@ -195,9 +195,9 @@ antd 的 `Form.List` 在本包中对应数组组件，增删、复制、上下�
 
 ## 自定义表单控件
 
-任意 React 控件都可以通过 `connect` + `mapProps` 接入 Schema：值映射、事件转换与阅读态都在桥接层完成。
+遵循 `value` / `onChange` 约定的 React 控件可以直接作为字段组件使用，字段值变更会自动写回；只有需要把字段状态映射成其他 props（如 `checked`、`options`）或转换值格式时，才需要用 `connect` + `mapProps` 做桥接。
 
-<demo react="../demos/form-custom-control.tsx" title="自定义表单控件" description="价格 + 币种的复合控件，通过 connect 注入 value / onChange" />
+<demo react="../demos/form-custom-control.tsx" title="自定义表单控件" description="价格 + 币种的复合控件，按 value / onChange 约定直接接入" />
 
 表单存储格式与控件需要的格式不一致时（例如存时间戳、控件用 Dayjs），在 `mapProps` 中做双向转换，等价于 antd 的 `getValueProps` + `normalize`：
 
