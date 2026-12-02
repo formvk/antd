@@ -16,7 +16,15 @@ export { BaseItem, FormItem } from './form-item'
 export type { IFormItemProps, IHelpProps } from './form-item'
 
 export { FormLayout } from './form-layout'
-export type { FormVariant, IFormItemBaseProps, IFormLayoutContext, IFormLayoutProps, RequiredMark } from './form-layout'
+export type {
+  FormVariant,
+  IFormItemBaseProps,
+  IFormLayoutContext,
+  IFormLayoutProps,
+  IFormSemanticClassNames,
+  IFormSemanticStyles,
+  RequiredMark,
+} from './form-layout'
 
 export { FormStep } from './form-step'
 export type { IFormStep, IFormStepProps } from './form-step'

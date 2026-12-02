@@ -105,7 +105,7 @@ FormButtonGroup.Sticky = ({ align = 'left', ...props }) => {
   const ref = useRef<HTMLDivElement>(null)
   const [color, setColor] = useState('transparent')
   const prefixCls = usePrefixCls('formvk-button-group')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls, `${prefixCls}-sticky`)
 
   useLayoutEffect(() => {
     if (ref.current) {
@@ -115,10 +115,10 @@ FormButtonGroup.Sticky = ({ align = 'left', ...props }) => {
       }
     }
   }, [color])
-  return wrapSSR(
+  return (
     <StickyBox
       {...props}
-      className={cls(`${prefixCls}-sticky`, hashId, props.className)}
+      className={cls(`${prefixCls}-sticky`, hashId, cssVarCls, props.className)}
       style={{
         backgroundColor: color,
         ...props.style,

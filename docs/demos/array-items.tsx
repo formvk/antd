@@ -18,11 +18,11 @@ const schema = createSchema<FormValues>({
     f.Object({
       name: f.Input({ title: '姓名', required: true }),
       email: f.Input({ title: '邮箱' }),
-      remove: f.Remove({ title: '删除' }),
+      remove: f.Remove({ content: '删除' }),
     }),
     {
       properties: {
-        add: f.Addition({ title: '新增成员' }),
+        add: f.Addition({ content: '新增成员' }),
       },
     }
   ),

@@ -26,7 +26,7 @@ const schema = createSchema<FormValues>({
   }),
   skills: f.ArrayItems(f.Input({ title: '技能' }), {
     properties: {
-      add: f.Addition({ title: '新增技能' }),
+      add: f.Addition({ content: '新增技能' }),
     },
   }),
 })

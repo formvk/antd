@@ -1,13 +1,16 @@
 import { isArr, isValid } from '@formvk/shared'
+import type { ColProps } from 'antd'
 import type { RefObject } from 'react'
 import { useEffect, useRef, useState } from 'react'
+
+type ColValue = number | ColProps
 
 interface IProps {
   breakpoints?: number[]
   layout?: 'vertical' | 'horizontal' | 'inline' | ('vertical' | 'horizontal' | 'inline')[]
-  labelCol?: number | number[]
-  wrapperCol?: number | number[]
-  labelAlign?: 'right' | 'left' | ('right' | 'left')[]
+  labelCol?: ColValue | ColValue[]
+  wrapperCol?: ColValue | ColValue[]
+  labelAlign?: 'right' | 'left' | 'start' | 'end' | ('right' | 'left' | 'start' | 'end')[]
   wrapperAlign?: 'right' | 'left' | ('right' | 'left')[]
   [props: string]: any
 }

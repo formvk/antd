@@ -17,9 +17,9 @@
 | 属性 | 说明 |
 | --- | --- |
 | `layout` | `horizontal`（默认）/ `vertical` / `inline` |
-| `labelAlign` / `wrapperAlign` | label / 控件对齐 |
+| `labelAlign` / `wrapperAlign` | label / 控件对齐，label 支持 `start` / `end` |
 | `labelWidth` / `wrapperWidth` | 固定宽度，传 `'auto'` 自适应 |
-| `labelCol` / `wrapperCol` | 类栅格列宽 |
+| `labelCol` / `wrapperCol` | 栅格配置，数字等价于 `span`，对象支持完整 `ColProps` |
 | `colon` / `bordered` / `inset` / `fullness` | 冒号、边框、留白与撑满 |
 | `feedbackLayout` | 校验信息布局：`loose` / `terse` / `popover` / `none` |
 | `size` | 控件尺寸：`small` / `default` / `large` |

@@ -22,7 +22,7 @@ const schema = createSchema({
     {
       recordKey: 'id',
       properties: {
-        add: f.Addition({ title: '新增成员' }),
+        add: f.Addition({ content: '新增成员' }),
       },
     }
   ),
@@ -80,7 +80,7 @@ f.ArrayCards(items, { recordKey: (record, index) => record.id ?? index })
 
 ```tsx
 f.Copy({
-  title: '复制',
+  content: '复制',
   componentProps: {
     copyRecord: record => ({ ...record, id: createId() }),
   },

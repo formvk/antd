@@ -1,12 +1,11 @@
-import type { CSSInterpolation, CSSObject } from '@ant-design/cssinjs'
-import { useStyleRegister } from '@ant-design/cssinjs'
-import { merge } from '@formvk/shared'
-import type { ComponentTokenMap, GlobalToken } from 'antd/es/theme/interface'
-import type { ReactElement, ReactNode } from 'react'
+import type { CSSInterpolation } from '@ant-design/cssinjs'
+import type { ComponentTokenMap } from 'antd/es/theme/interface'
+import type { GenStyleFn, GetDefaultToken, GlobalToken, TokenWithCommonCls } from 'antd/es/theme/internal'
+import { genStyleHooks } from 'antd/es/theme/internal'
 
-import { useConfig, useToken } from '../hooks'
+import type { AllComponentTokens } from './component-token'
 
-export type OverrideComponent = keyof ComponentTokenMap | (string & {})
+export type { TokenWithCommonCls }
 
 export interface StyleInfo {
   hashId: string
@@ -15,91 +14,19 @@ export interface StyleInfo {
   iconPrefixCls: string
 }
 
-export type TokenWithCommonCls<T> = T & {
-  /** Wrap component class with `.` prefix */
-  componentCls: string
-  /** Origin prefix which do not have `.` prefix */
-  prefixCls: string
-  /** Wrap icon class with `.` prefix */
-  iconCls: string
-  /** Wrap ant prefixCls class with `.` prefix */
-  antCls: string
-}
-
 export type GenerateStyle<
-  ComponentToken extends object = TokenWithCommonCls<GlobalToken>,
+  ComponentToken extends object = TokenWithCommonCls<GlobalToken & AllComponentTokens>,
   ReturnType = CSSInterpolation,
-> = (token: ComponentToken, options?: any) => ReturnType
+> = (token: ComponentToken, options?: StyleInfo) => ReturnType
 
-export const genCommonStyle = (token: any, componentPrefixCls: string): CSSObject => {
-  const { fontFamily, fontSize } = token
+// 直接复用 antd 装配好的 genStyleHooks：
+// antd 已在内部把 genStyleUtils 与 useToken（含 CSS 变量 token map）、usePrefix、
+// useCSP、reset/common 样式、unitless 白名单接通，这里只保留这一个内部入口，
+// 避免自行维护同一套接线逻辑。类型签名与 genStyleHooks 保持一致。
+export type GenStyleHook = <C extends keyof ComponentTokenMap>(
+  component: C | [C, string],
+  styleFn: GenStyleFn<C>,
+  getDefaultToken?: GetDefaultToken<C>
+) => (prefixCls: string, rootCls?: string) => readonly [string, string]
 
-  const rootPrefixSelector = `[class^="${componentPrefixCls}"], [class*=" ${componentPrefixCls}"]`
-
-  return {
-    [rootPrefixSelector]: {
-      fontFamily,
-      fontSize,
-      boxSizing: 'border-box',
-
-      '&::before, &::after': {
-        boxSizing: 'border-box',
-      },
-
-      [rootPrefixSelector]: {
-        boxSizing: 'border-box',
-
-        '&::before, &::after': {
-          boxSizing: 'border-box',
-        },
-      },
-    },
-  }
-}
-
-export type UseComponentStyleResult = [(node: ReactNode) => ReactElement, string]
-
-/**
- * cssinjs v2 的 useStyleRegister 不再返回 wrapSSR（样式在 hook 内部自动注入，
- * SSR 场景由 extractStyle 统一抽取），这里以恒等函数保持参考实现的二元组返回形态。
- */
-const identityWrapSSR = (node: ReactNode): ReactElement => node as ReactElement
-
-export const genStyleHook = <ComponentName extends OverrideComponent>(
-  component: ComponentName,
-  styleFn: (token: TokenWithCommonCls<GlobalToken>, info: StyleInfo) => CSSInterpolation
-) => {
-  return (prefixCls: string): UseComponentStyleResult => {
-    const { theme, token, hashId } = useToken()
-    const { getPrefixCls, iconPrefixCls, csp } = useConfig()
-    const rootPrefixCls = getPrefixCls()
-    useStyleRegister(
-      {
-        nonce: csp?.nonce,
-        theme,
-        token,
-        hashId,
-        path: ['formvk-antd', component, prefixCls, iconPrefixCls],
-      },
-      () => {
-        const componentCls = `.${prefixCls}`
-        const mergedToken: TokenWithCommonCls<GlobalToken> = merge(token, {
-          ...(token as any)['Form'], // Merge the antd form token
-          componentCls,
-          prefixCls,
-          iconCls: `.${iconPrefixCls}`,
-          antCls: `.${rootPrefixCls}`,
-        })
-
-        const styleInterpolation = styleFn(mergedToken, {
-          hashId,
-          prefixCls,
-          rootPrefixCls,
-          iconPrefixCls,
-        })
-        return [genCommonStyle(token, prefixCls), styleInterpolation]
-      }
-    )
-    return [identityWrapSSR, hashId]
-  }
-}
+export const genStyleHook: GenStyleHook = genStyleHooks

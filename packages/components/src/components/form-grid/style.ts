@@ -1,5 +1,5 @@
 import { genStyleHook } from '../../shared'
-export const useStyle = genStyleHook('form-grid', token => {
+export const useStyle = genStyleHook('FormGrid', token => {
   const { componentCls } = token
   return {
     [`${componentCls}-layout`]: {

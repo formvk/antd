@@ -1,6 +1,7 @@
 import { QuestionCircleOutlined } from '@ant-design/icons'
 
 import type { IFormItemProps } from '../components/form-item/types'
+import { mergeFormClassNames, mergeFormStyles } from '../components/form-layout/semantic'
 import { useFormLayout } from './useFormLayout'
 
 export const useFormItemLayout = (props: IFormItemProps) => {
@@ -8,6 +9,8 @@ export const useFormItemLayout = (props: IFormItemProps) => {
   const layoutType = props.layout ?? layout.layout ?? 'horizontal'
   return {
     ...props,
+    classNames: mergeFormClassNames(layout.classNames, props.classNames),
+    styles: mergeFormStyles(layout.styles, props.styles),
     layout: layoutType,
     colon: props.colon ?? layout.colon,
     labelAlign:

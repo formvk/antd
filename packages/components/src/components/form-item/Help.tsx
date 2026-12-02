@@ -1,6 +1,6 @@
 import cls from 'classnames'
 import { useState } from 'react'
-import type { FC, ReactNode } from 'react'
+import type { CSSProperties, FC, ReactNode } from 'react'
 
 import { usePrefixCls } from '../../shared'
 import { useHelpStyle } from './style/help'
@@ -10,13 +10,19 @@ export interface IHelpProps {
   prefixCls?: string
   status?: string
   text: ReactNode
+  /** 语义化样式：帮助信息容器 */
+  className?: string
+  style?: CSSProperties
+  /** 语义化样式：单条帮助信息 */
+  contentClassName?: string
+  contentStyle?: CSSProperties
 }
 
 // 帮助信息收起 / 展开动画：容器常驻，切换 open 类触发 grid-template-rows 过渡；
 // 收起时保留上一次的文本，保证收缩过程中内容仍然可见。
-export const Help: FC<IHelpProps> = ({ prefixCls, status, text }) => {
+export const Help: FC<IHelpProps> = ({ prefixCls, status, text, className, style, contentClassName, contentStyle }) => {
   const resolvedPrefixCls = usePrefixCls('formvk-item', { prefixCls })
-  const [wrapSSR, hashId] = useHelpStyle(resolvedPrefixCls)
+  const [hashId, cssVarCls] = useHelpStyle(resolvedPrefixCls, `${resolvedPrefixCls}-help`)
   // 记录上一次非空文本，用于收起动画期间继续展示
   const [lastText, setLastText] = useState<ReactNode>(text)
   if (text && text !== lastText) {
@@ -25,7 +31,7 @@ export const Help: FC<IHelpProps> = ({ prefixCls, status, text }) => {
   const open = !!text
   const displayText = text || lastText
 
-  return wrapSSR(
+  return (
     <div
       aria-hidden={!open}
       data-formvk-help={status || undefined}
@@ -35,10 +41,15 @@ export const Help: FC<IHelpProps> = ({ prefixCls, status, text }) => {
           [`${resolvedPrefixCls}-${status}-help`]: !!status,
           [`${resolvedPrefixCls}-help-open`]: open,
         },
-        hashId
+        className,
+        hashId,
+        cssVarCls
       )}
+      style={style}
     >
-      <div className={`${resolvedPrefixCls}-help-content`}>{displayText}</div>
+      <div className={cls(`${resolvedPrefixCls}-help-content`, contentClassName)} style={contentStyle}>
+        {displayText}
+      </div>
     </div>
   )
 }

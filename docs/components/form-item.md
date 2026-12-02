@@ -56,6 +56,12 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 
 <demo react="../demos/form-item-advanced.tsx" title="layout / size / tooltipLayout / tooltipIcon / labelCol / labelStyle / getPopupContainer" description="单项级别的布局与样式覆盖" />
 
+## 语义化样式
+
+`classNames` / `styles` 按语义部位配置，键与 antd Form 一致：`root` / `label` / `content` / `help` / `helpItem` / `extra`。表单级配置会先合并，字段级同名配置在类型与样式上覆盖表单级：
+
+<demo react="../demos/form-item-semantic.tsx" title="classNames / styles" description="表单级语义样式 + 单个字段覆盖 label 与 content" />
+
 ## 自定义组件中的错误提示
 
 `FormItem.Help` 复用 FormItem 的标准帮助信息结构与展开/收起动画，适用于没有包在 `FormItem` 里的自定义字段组件：
@@ -67,6 +73,52 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 - `prefixCls` 可省略，默认与 `FormItem` 保持一致；样式类沿用 `-help` / `-error-help` / `-help-open` 规则。
 - 容器带有 `data-formvk-help="error"` 标记，`Form` 的 `scrollToFirstError` 会据此定位第一个错误提示。
 - 默认滚动错误提示的父节点：自定义组件应把 `FormItem.Help` 渲染在需要滚动的组件容器内；`focus: true` 时会在最近的 `[data-formvk-item]` 容器或提示父节点内查找控件并聚焦。
+
+## 主题 Token
+
+组件样式基于 antd 的 cssinjs 与 CSS 变量生成，可通过 `ConfigProvider` 的 `theme.components.<组件名>` 覆写。未覆写时使用下表中的默认值，默认值引用 antd 主题 token，明暗主题切换时自动跟随：
+
+```tsx
+<ConfigProvider
+  theme={{
+    components: {
+      FormItem: {
+        itemMarginBottom: 16,
+        labelColor: '#1677ff',
+      },
+      FormHelp: {
+        helpErrorColor: '#ff4d4f',
+      },
+    },
+  }}
+>
+  <SchemaForm schema={schema} form={form} />
+</ConfigProvider>
+```
+
+### FormItem
+
+| Token | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `labelRequiredMarkColor` | `string` | `colorError` | 必填星号颜色 |
+| `labelColor` | `string` | `colorTextHeading` | 标签文字颜色 |
+| `labelFontSize` | `number` | `fontSize` | 标签字号 |
+| `labelHeight` | `number` | `controlHeight` | 标签行高与最小高度基准 |
+| `labelColonMarginInlineStart` | `number` | `marginXXS / 2` | 冒号前间距 |
+| `labelColonMarginInlineEnd` | `number` | `marginXS` | 冒号后间距 |
+| `itemMarginBottom` | `number` | `marginLG` | 表单项下间距 |
+| `verticalLabelPadding` | `string \| number` | `0 0 paddingXS px` | `layout="vertical"` 时标签内边距 |
+
+### FormHelp
+
+`FormItem.Help` 的 token 通过 `theme.components.FormHelp` 配置：
+
+| Token | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `helpColor` | `string` | `colorTextDescription` | 默认帮助文本颜色 |
+| `helpErrorColor` | `string` | `colorError` | 错误态帮助文本颜色 |
+| `helpWarningColor` | `string` | `colorWarning` | 警告态帮助文本颜色 |
+| `helpSuccessColor` | `string` | `colorSuccess` | 成功态帮助文本颜色 |
 
 ## 属性
 
@@ -80,15 +132,17 @@ antd 参考：[Form.Item](https://ant.design/components/form-cn#formitem)。
 | `tooltipIcon` | `ReactNode` | 提示图标，默认问号图标 |
 | `tooltipLayout` | `'icon' \| 'text'` | 提示展示方式 |
 | `layout` | `'vertical' \| 'horizontal' \| 'inline'` | 单项布局，覆盖 FormLayout 配置 |
-| `labelAlign` | `'left' \| 'right'` | label 对齐方式 |
+| `labelAlign` | `'left' \| 'right' \| 'start' \| 'end'` | label 对齐方式，`start` / `end` 跟随 LTR / RTL 方向 |
 | `labelWrap` | `boolean` | label 是否允许换行 |
 | `labelWidth` | `number \| string` | label 宽度，`'auto'` 为自适应 |
-| `labelCol` | `number` | label 栅格宽度 |
+| `labelCol` | `number \| ColProps` | label 栅格配置；数字等价于 `span`，对象支持 `offset` / `flex` / `order` 与响应式断点 |
 | `labelStyle` | `CSSProperties` | label 自定义样式 |
 | `wrapperAlign` | `'left' \| 'right'` | 控件对齐方式 |
 | `wrapperWidth` | `number \| string` | 控件宽度，`'auto'` 为自适应 |
 | `wrapperWrap` | `boolean` | 控件是否允许换行 |
-| `wrapperCol` | `number` | 控件栅格宽度 |
+| `wrapperCol` | `number \| ColProps` | 控件栅格配置；数字等价于 `span` |
+| `classNames` | `{ root?, label?, content?, help?, helpItem?, extra? }` | 语义化类名 |
+| `styles` | `{ root?, label?, content?, help?, helpItem?, extra? }` | 语义化样式 |
 | `wrapperStyle` | `CSSProperties` | 控件自定义样式 |
 | `fullness` | `boolean` | 控件是否撑满整行 |
 | `inset` | `boolean` | 隐藏两侧留白，并去掉内部控件边框，呈现内联编辑样式 |

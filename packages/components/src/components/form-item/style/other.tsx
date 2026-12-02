@@ -25,8 +25,15 @@ export const genOtherStyle: GenerateStyle = token => {
     colorErrorOutline,
     colorWarningOutline,
     colorTextSecondary,
+    colorTextDescription,
     paddingXS,
     borderRadius,
+    labelColonMarginInlineStart,
+    labelColonMarginInlineEnd,
+    labelRequiredMarkColor,
+    verticalLabelPadding,
+    calc,
+    max,
   } = token
 
   const hover = (color = colorPrimaryBorderHover): CSSProperties => ({
@@ -38,10 +45,10 @@ export const genOtherStyle: GenerateStyle = token => {
     borderColor: color,
     borderInlineEndWidth: lineWidth,
     outline: 0,
-    boxShadow: `0 0 0 ${controlOutlineWidth}px ${outlineColor}`,
+    boxShadow: `0 0 0 ${controlOutlineWidth} ${outlineColor}`,
   })
 
-  const extraLabelHeight = controlHeightSM - 2
+  const extraLabelHeight = calc(controlHeightSM).sub(2).equal()
 
   return {
     [componentCls]: {
@@ -49,9 +56,9 @@ export const genOtherStyle: GenerateStyle = token => {
         display: 'block',
 
         [`${componentCls}-label`]: {
-          minHeight: lineHeight * fontSize + paddingXS,
+          minHeight: calc(lineHeight).mul(fontSize).add(paddingXS).equal(),
           lineHeight,
-          padding: `0 0 ${paddingXS}px`,
+          padding: verticalLabelPadding,
 
           '&-content': {
             whiteSpace: 'initial',
@@ -60,7 +67,7 @@ export const genOtherStyle: GenerateStyle = token => {
         },
 
         [`${antCls}-label`]: {
-          minHeight: controlHeight - 10,
+          minHeight: calc(controlHeight).sub(10).equal(),
           lineHeight,
         },
       },
@@ -231,7 +238,7 @@ export const genOtherStyle: GenerateStyle = token => {
         '&-loose': {
           marginBottom: marginLG,
           [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-            marginBottom: Math.max(marginLG - extraLabelHeight, 0),
+            marginBottom: max(calc(marginLG).sub(controlHeightSM).add(2).equal(), 0),
           },
         },
 
@@ -374,7 +381,7 @@ export const genOtherStyle: GenerateStyle = token => {
       },
 
       [`${componentCls}-asterisk`]: {
-        color: colorError,
+        color: labelRequiredMarkColor,
         marginInlineEnd: '4px',
         display: 'inline-block',
         fontFamily: 'SimSun, sans-serif',
@@ -387,13 +394,17 @@ export const genOtherStyle: GenerateStyle = token => {
       },
 
       [`${componentCls}-colon`]: {
-        marginInlineStart: 2,
-        marginInlineEnd: 8,
+        marginInlineStart: labelColonMarginInlineStart,
+        marginInlineEnd: labelColonMarginInlineEnd,
       },
 
       [`${componentCls}-control`]: {
-        flex: 1,
         maxWidth: '100%',
+
+        // 未声明栅格宽度时占满剩余空间；声明宽度时交给 antd Col 控制 flex
+        [`&:not(${componentCls}-control-col)`]: {
+          flex: 1,
+        },
 
         [`${componentCls}-control-content`]: {
           display: 'flex',
@@ -401,7 +412,7 @@ export const genOtherStyle: GenerateStyle = token => {
           [`${componentCls}-control-content-component`]: {
             width: '100%',
             minHeight: controlHeight,
-            lineHeight: `${controlHeight}px`,
+            lineHeight: controlHeight,
 
             [`&-has-feedback-icon`]: {
               flex: 1,
@@ -429,25 +440,25 @@ export const genOtherStyle: GenerateStyle = token => {
         },
 
         [`${componentCls}-help-content`]: {
-          lineHeight: `${extraLabelHeight}px`,
+          lineHeight: extraLabelHeight,
         },
 
         [`${componentCls}-extra`]: {
-          lineHeight: `${extraLabelHeight}px`,
+          lineHeight: extraLabelHeight,
           color: colorTextSecondary,
         },
       },
 
       [`${componentCls}-help`]: {
         clear: 'both',
-        color: 'rgba(0, 0, 0, 0.45)',
+        color: colorTextDescription,
         paddingTop: 0,
       },
 
       [`${componentCls}-extra`]: {
         clear: 'both',
         minHeight: extraLabelHeight,
-        color: 'rgba(0, 0, 0, 0.45)',
+        color: colorTextDescription,
         transition: 'color 0.3s cubic-bezier(0.215, 0.61, 0.355, 1)',
         paddingTop: 0,
       },

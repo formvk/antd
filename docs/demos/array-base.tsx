@@ -25,10 +25,10 @@ const schema = createSchema<FormValues>({
       index: f.Index(),
       name: f.Input({ title: '姓名', required: true }),
       sort: f.SortHandle(),
-      copy: f.Copy({ title: '复制' }),
-      remove: f.Remove({ title: '删除' }),
-      up: f.MoveUp({ title: '上移' }),
-      down: f.MoveDown({ title: '下移' }),
+      copy: f.Copy({ content: '复制' }),
+      remove: f.Remove({ content: '删除' }),
+      up: f.MoveUp({ content: '上移' }),
+      down: f.MoveDown({ content: '下移' }),
     }),
     {
       // onAdd / onCopy / onRemove / onMoveUp / onMoveDown 均来自 ArrayBase 的 IArrayBaseProps
@@ -40,7 +40,7 @@ const schema = createSchema<FormValues>({
         onMoveDown: '{{ (index) => $recordAction("onMoveDown", index) }}',
       },
       properties: {
-        add: f.Addition({ title: '新增成员' }),
+        add: f.Addition({ content: '新增成员' }),
       },
     }
   ),
@@ -48,13 +48,13 @@ const schema = createSchema<FormValues>({
     f.Object({
       index: f.Index(),
       name: f.Input({ title: '姓名' }),
-      remove: f.Remove({ title: '删除' }),
+      remove: f.Remove({ content: '删除' }),
     }),
     {
       title: '已归档（disabled）',
       componentProps: { disabled: true },
       properties: {
-        add: f.Addition({ title: '新增成员' }),
+        add: f.Addition({ content: '新增成员' }),
       },
     }
   ),

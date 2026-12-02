@@ -32,6 +32,14 @@
 </FormButtonGroup.Sticky>
 ```
 
+## 主题 Token
+
+可通过 `theme.components.FormButtonGroup` 覆写，配置方式见 [FormItem 的主题 Token](/components/form-item#主题-token)：
+
+| Token | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `stickyPadding` | `string \| number` | `'10px 0'` | `Sticky` 吸附容器的内边距 |
+
 ## 注意事项
 
 - `Sticky` 依赖父级滚动容器工作，且会自动继承父级背景色，避免滚动内容透出。

@@ -1,6 +1,7 @@
 export * from '../hooks'
 export * from './array'
 export * from './component'
+export * from './component-token'
 export * from './dayjs'
 export * from './loading'
 export * from './pickDataProps'

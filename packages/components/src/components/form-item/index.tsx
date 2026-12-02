@@ -2,7 +2,8 @@ import { CheckCircleOutlined, CloseCircleOutlined, ExclamationCircleOutlined } f
 import { isVoidField } from '@formvk/core'
 import { connect, mapProps } from '@formvk/react'
 import type { ReactFC } from '@formvk/reactive-react'
-import { ConfigProvider, Popover, Tooltip } from 'antd'
+import { Col, ConfigProvider, Popover, Tooltip } from 'antd'
+import type { ColProps } from 'antd'
 import { useLocale } from 'antd/es/locale'
 import cls from 'classnames'
 import { useState } from 'react'
@@ -28,6 +29,15 @@ const ICON_MAP = {
 // 空布局对象保持模块级引用稳定，避免每次渲染构造新的 context value
 const EMPTY_LAYOUT = {}
 
+// 数字沿用历史语义，等价于 antd Col 的 span
+const normalizeCol = (col?: number | ColProps): ColProps | undefined => (typeof col === 'number' ? { span: col } : col)
+
+const responsiveColKeys = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'] as const
+
+// 是否声明了宽度类栅格；未声明宽度时仍让控件占满剩余空间
+const hasColSize = (col?: ColProps) =>
+  !!col && (col.span !== undefined || col.flex !== undefined || responsiveColKeys.some(key => col[key] !== undefined))
+
 export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...props }) => {
   const [active, setActive] = useState(false)
   const [formLocale] = useLocale('Form')
@@ -36,6 +46,8 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
   const {
     label,
     style,
+    classNames,
+    styles,
     layout,
     colon = true,
     addonBefore,
@@ -68,7 +80,7 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
   const labelStyle = { ...formLayout.labelStyle }
   const wrapperStyle = { ...formLayout.wrapperStyle }
   const prefixCls = usePrefixCls('formvk-item', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   // 固定宽度
   let enableCol = false
   if (labelWidth || wrapperWidth) {
@@ -87,6 +99,14 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
       enableCol = true
     }
   }
+  // 数字按 span 处理，其余配置直接交给 antd Col（span / offset / flex / order / 响应式对象）
+  const labelColProps = enableCol ? normalizeCol(labelCol) : undefined
+  const wrapperColProps = enableCol ? normalizeCol(wrapperCol) : undefined
+  const controlClassName = cls({
+    [`${prefixCls}-control`]: true,
+    // 栅格声明了宽度时由 Col 控制 flex，避免被控件的 flex: 1 覆盖
+    [`${prefixCls}-control-col`]: hasColSize(wrapperColProps),
+  })
 
   const formatChildren =
     feedbackLayout === 'popover' ? (
@@ -169,33 +189,85 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
 
   const renderLabel = () => {
     if (!label) return null
-    return (
-      <div
-        className={cls({
-          [`${prefixCls}-label`]: true,
-          [`${prefixCls}-label-tooltip`]: (tooltip && tooltipLayout === 'text') || overflow,
-          [`${prefixCls}-item-col-${labelCol}`]: enableCol && !!labelCol,
-        })}
-        style={labelStyle}
-      >
+    const labelClassName = cls(
+      {
+        [`${prefixCls}-label`]: true,
+        [`${prefixCls}-label-tooltip`]: (tooltip && tooltipLayout === 'text') || overflow,
+      },
+      classNames?.label
+    )
+    const mergedLabelStyle = { ...labelStyle, ...styles?.label }
+    const labelContent = (
+      <>
         {renderLabelText()}
         {renderTooltipIcon()}
         {label !== ' ' && <span className={`${prefixCls}-colon`}>{colon ? ':' : ''}</span>}
+      </>
+    )
+    return labelColProps ? (
+      <Col {...labelColProps} className={labelClassName} style={mergedLabelStyle}>
+        {labelContent}
+      </Col>
+    ) : (
+      <div className={labelClassName} style={mergedLabelStyle}>
+        {labelContent}
       </div>
     )
   }
 
-  return wrapSSR(
+  const controlContent = (
+    <>
+      <div className={cls(`${prefixCls}-control-content`)}>
+        {addonBefore && <div className={cls(`${prefixCls}-addon-before`)}>{addonBefore}</div>}
+        <div
+          style={{ ...wrapperStyle, ...styles?.content }}
+          className={cls(
+            {
+              [`${prefixCls}-control-content-component`]: true,
+              [`${prefixCls}-control-content-component-has-feedback-icon`]: !!feedbackIcon,
+            },
+            classNames?.content
+          )}
+        >
+          <ConfigProvider variant={variant}>
+            <FormLayoutShallowContext.Provider value={EMPTY_LAYOUT}>{formatChildren}</FormLayoutShallowContext.Provider>
+          </ConfigProvider>
+          {feedbackIcon && <div className={cls(`${prefixCls}-feedback-icon`)}>{feedbackIcon}</div>}
+        </div>
+        {addonAfter && <div className={cls(`${prefixCls}-addon-after`)}>{addonAfter}</div>}
+      </div>
+      {feedbackLayout !== 'popover' && feedbackLayout !== 'none' && (
+        <Help
+          prefixCls={prefixCls}
+          status={feedbackStatus}
+          text={feedbackText}
+          className={classNames?.help}
+          style={styles?.help}
+          contentClassName={classNames?.helpItem}
+          contentStyle={styles?.helpItem}
+        />
+      )}
+      {extra && (
+        <div className={cls(`${prefixCls}-extra`, classNames?.extra)} style={styles?.extra}>
+          {extra}
+        </div>
+      )}
+    </>
+  )
+
+  return (
     <div
       {...pickDataProps(props)}
       data-formvk-item
       style={{
         ...style,
         ...gridStyles,
+        ...styles?.root,
       }}
       data-grid-span={props.gridSpan}
       className={cls(
         props.className,
+        classNames?.root,
         {
           [`${prefixCls}`]: true,
           [`${prefixCls}-layout-${layout}`]: true,
@@ -213,7 +285,8 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
           [`${prefixCls}-control-wrap`]: !!wrapperWrap,
           [`${prefixCls}-bordered-none`]: bordered === false || !!inset || !!feedbackIcon,
         },
-        hashId
+        hashId,
+        cssVarCls
       )}
       onFocus={() => {
         if (feedbackIcon || inset) {
@@ -227,35 +300,13 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = ({ children, ...p
       }}
     >
       {renderLabel()}
-      <div
-        className={cls({
-          [`${prefixCls}-control`]: true,
-          [`${prefixCls}-item-col-${wrapperCol}`]: enableCol && !!wrapperCol && label,
-        })}
-      >
-        <div className={cls(`${prefixCls}-control-content`)}>
-          {addonBefore && <div className={cls(`${prefixCls}-addon-before`)}>{addonBefore}</div>}
-          <div
-            style={wrapperStyle}
-            className={cls({
-              [`${prefixCls}-control-content-component`]: true,
-              [`${prefixCls}-control-content-component-has-feedback-icon`]: !!feedbackIcon,
-            })}
-          >
-            <ConfigProvider variant={variant}>
-              <FormLayoutShallowContext.Provider value={EMPTY_LAYOUT}>
-                {formatChildren}
-              </FormLayoutShallowContext.Provider>
-            </ConfigProvider>
-            {feedbackIcon && <div className={cls(`${prefixCls}-feedback-icon`)}>{feedbackIcon}</div>}
-          </div>
-          {addonAfter && <div className={cls(`${prefixCls}-addon-after`)}>{addonAfter}</div>}
-        </div>
-        {feedbackLayout !== 'popover' && feedbackLayout !== 'none' && (
-          <Help prefixCls={prefixCls} status={feedbackStatus} text={feedbackText} />
-        )}
-        {extra && <div className={cls(`${prefixCls}-extra`)}>{extra}</div>}
-      </div>
+      {wrapperColProps ? (
+        <Col {...wrapperColProps} className={controlClassName}>
+          {controlContent}
+        </Col>
+      ) : (
+        <div className={controlClassName}>{controlContent}</div>
+      )}
     </div>
   )
 }

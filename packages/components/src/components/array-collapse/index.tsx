@@ -73,7 +73,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(({ itemSche
   )
   const schema = useFieldSchema()
   const prefixCls = usePrefixCls('formvk-array-collapse', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls, `${prefixCls}-item`)
 
   useEffect(() => {
     if (!field.modified && dataSource.length) {
@@ -93,7 +93,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(({ itemSche
   const renderEmpty = () => {
     if (dataSource.length) return
     return (
-      <Card className={cls(`${prefixCls}-item`, hashId, props.className)}>
+      <Card className={cls(`${prefixCls}-item`, hashId, cssVarCls, props.className)}>
         <Empty />
       </Card>
     )
@@ -107,7 +107,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(({ itemSche
         onChange={(keys: string[]) => {
           setActiveKeys(toArr(keys))
         }}
-        className={cls(`${prefixCls}-item`, hashId, props.className)}
+        className={cls(`${prefixCls}-item`, hashId, cssVarCls, props.className)}
         items={dataSource.flatMap((item, index) => {
           const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
 
@@ -190,7 +190,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(({ itemSche
       />
     )
   }
-  return wrapSSR(
+  return (
     <ArrayBase
       onAdd={index => {
         if (field.recordKey) {

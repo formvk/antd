@@ -70,3 +70,7 @@ const grid = createFormGrid({ minWidth: 200, maxColumns: 3 })
 
 - 非 `strictAutoFit` 模式下，跨列节点会收缩到当前行的剩余列数；需要稳定跨列时，把节点放在行首，或开启 `strictAutoFit`。
 - 列 / 行间距缺省读取 `FormLayout` 的 `gridColumnGap` / `gridRowGap`，可在属性上直接覆盖。
+
+## 主题 Token
+
+栅格组件暂未提供组件级 token，列 / 行间距通过 `columnGap` / `rowGap` 属性控制，其余样式继承 antd 主题 token。

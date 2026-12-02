@@ -108,7 +108,7 @@ f.ArrayCards(f.Object({ id: f.Input(), name: f.Input() }), {
 
 ```tsx
 f.Copy({
-  title: '复制',
+  content: '复制',
   componentProps: {
     copyRecord: record => ({ ...record, id: createId() }),
   },
@@ -119,14 +119,14 @@ f.Copy({
 
 ### Addition 额外属性
 
-`Addition` 基于 antd `Button`，除 `title`、`icon`、`disabled` 外还支持：
+`Addition` 基于 antd `Button`，按钮文案通过 schema 的 `content` 设置，`title` 不再用于渲染文案。除 `icon`、`disabled` 外还支持：
 
 | 属性 | 类型 | 说明 |
 | --- | --- | --- |
 | `method` | `'push' \| 'unshift'` | 新增方式，默认追加到末尾，`unshift` 插入到开头 |
 | `defaultValue` | `any` | 新项的初始值；不传时按 Schema 自动推导（数组为 `[]`、对象为 `{}`） |
 
-其余操作组件（`Remove` / `Copy` / `MoveUp` / `MoveDown`）同样支持 `title`、`icon`、`disabled` 与 antd `Button` 的其余属性。
+其余操作组件（`Remove` / `Copy` / `MoveUp` / `MoveDown`）同样通过 schema 的 `content` 设置文案，并支持 `icon`、`disabled` 与 antd `Button` 的其余属性。
 
 ## 自定义数组组件
 
@@ -146,6 +146,14 @@ const MyArray = props => {
   )
 }
 ```
+
+## 主题 Token
+
+可通过 `theme.components.ArrayBase` 覆写，配置方式见 [FormItem 的主题 Token](/components/form-item#主题-token)：
+
+| Token | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `sortHandleColor` | `string` | `'#888'` | `SortHandle` 拖拽手柄图标颜色 |
 
 ## 注意事项
 

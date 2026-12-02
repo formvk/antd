@@ -46,6 +46,14 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 const form = createForm({ pattern: 'editable' })
 ```
 
+## 主题 Token
+
+可通过 `theme.components.Editable` 覆写，配置方式见 [FormItem 的主题 Token](/components/form-item#主题-token)：
+
+| Token | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `actionColor` | `string` | `'#aaa'` | 编辑 / 关闭按钮的默认颜色，hover 时切换为主题主色 |
+
 ## 注意事项
 
 - 编辑能力依赖父级（字段或表单）的 `pattern` 为 `editable`；处于 `readPretty` 时只展示只读文本，不出现编辑入口。

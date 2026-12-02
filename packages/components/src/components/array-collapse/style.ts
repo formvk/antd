@@ -1,11 +1,17 @@
 import { genStyleHook } from '../../shared'
-export const useStyle = genStyleHook('array-collapse', token => {
-  const { componentCls } = token
-  return {
-    [componentCls]: {
-      '&-item': {
-        marginBottom: '10px !important',
+export const useStyle = genStyleHook(
+  'ArrayCollapse',
+  token => {
+    const { componentCls, itemMarginBottom } = token
+    return {
+      [componentCls]: {
+        '&-item': {
+          marginBottom: `${itemMarginBottom} !important`,
+        },
       },
-    },
-  }
-})
+    }
+  },
+  () => ({
+    itemMarginBottom: 10,
+  })
+)

@@ -16,7 +16,6 @@ import { SortableHandle, usePrefixCls } from '../../shared'
 import { useStyle } from './style'
 
 export interface IAdditionProps extends ButtonProps {
-  title?: string
   method?: 'push' | 'unshift'
   defaultValue?: any
 }
@@ -84,11 +83,11 @@ export const ArrayBaseItem: ReactFC<IArrayBaseItemProps> = ({ children, ...props
 
 const InternalSortHandle = SortableHandle(props => {
   const prefixCls = usePrefixCls('formvk-array-base')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  return wrapSSR(
+  const [hashId, cssVarCls] = useStyle(prefixCls, `${prefixCls}-sort-handle`)
+  return (
     <MenuOutlined
       {...props}
-      className={cls(`${prefixCls}-sort-handle`, hashId, props.className)}
+      className={cls(`${prefixCls}-sort-handle`, hashId, cssVarCls, props.className)}
       style={{ ...props.style }}
     />
   )
@@ -107,9 +106,9 @@ export const SortHandle = observer<CommonProps>(
 export const Index: FC<HTMLAttributes<HTMLSpanElement>> = props => {
   const index = useIndex()
   const prefixCls = usePrefixCls('formvk-array-base')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  return wrapSSR(
-    <span {...props} className={cls(`${prefixCls}-index`, hashId)}>
+  const [hashId, cssVarCls] = useStyle(prefixCls)
+  return (
+    <span {...props} className={cls(`${prefixCls}-index`, hashId, cssVarCls)}>
       #{(index || 0) + 1}.
     </span>
   )
@@ -121,16 +120,16 @@ export const Addition = observer<IAdditionProps>(
     const self = useField()
     const array = useArray()
     const prefixCls = usePrefixCls('formvk-array-base')
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const [hashId, cssVarCls] = useStyle(prefixCls)
     if (!array) return null
     if (array.field?.pattern !== 'editable' && array.field?.pattern !== 'disabled') return null
-    return wrapSSR(
+    return (
       <Button
         type="dashed"
         block
         {...props}
         disabled={self?.disabled}
-        className={cls(`${prefixCls}-addition`, hashId, props.className)}
+        className={cls(`${prefixCls}-addition`, hashId, cssVarCls, props.className)}
         onClick={e => {
           if (array.props?.disabled) return
           const defaultValue = getDefaultValue(props.defaultValue, array.schema)
@@ -147,7 +146,7 @@ export const Addition = observer<IAdditionProps>(
         }}
         icon={isUndef(props.icon) ? <PlusOutlined /> : props.icon}
       >
-        {props.title || self?.title}
+        {props.children}
       </Button>
     )
   },
@@ -159,10 +158,10 @@ export const Copy = observer<CopyProps & { ref?: Ref<HTMLButtonElement> }, { for
     const array = useArray()
     const index = useIndex(props.index) || 0
     const prefixCls = usePrefixCls('formvk-array-base')
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const [hashId, cssVarCls] = useStyle(prefixCls)
     if (!array) return null
     if (array.field?.pattern !== 'editable') return null
-    return wrapSSR(
+    return (
       <Button
         type="text"
         {...props}
@@ -176,6 +175,7 @@ export const Copy = observer<CopyProps & { ref?: Ref<HTMLButtonElement> }, { for
         className={cls(
           `${prefixCls}-copy`,
           hashId,
+          cssVarCls,
           self?.disabled ? `${prefixCls}-copy-disabled` : '',
           props.className
         )}
@@ -201,7 +201,7 @@ export const Copy = observer<CopyProps & { ref?: Ref<HTMLButtonElement> }, { for
         }}
         icon={isUndef(props.icon) ? <CopyOutlined /> : props.icon}
       >
-        {props.title || self?.title}
+        {props.children}
       </Button>
     )
   },
@@ -217,11 +217,11 @@ export const Remove = observer<
     const self = useField()
     const array = useArray()
     const prefixCls = usePrefixCls('formvk-array-base')
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const [hashId, cssVarCls] = useStyle(prefixCls)
 
     if (!array) return null
     if (array.field?.pattern !== 'editable') return null
-    return wrapSSR(
+    return (
       <Button
         type="text"
         {...props}
@@ -235,6 +235,7 @@ export const Remove = observer<
         className={cls(
           `${prefixCls}-remove`,
           hashId,
+          cssVarCls,
           self?.disabled ? `${prefixCls}-remove-disabled` : '',
           props.className
         )}
@@ -251,7 +252,7 @@ export const Remove = observer<
         }}
         icon={isUndef(props.icon) ? <DeleteOutlined /> : props.icon}
       >
-        {props.title || self?.title}
+        {props.children}
       </Button>
     )
   },
@@ -298,7 +299,7 @@ export const MoveDown = observer<
         }}
         icon={isUndef(props.icon) ? <DownOutlined /> : props.icon}
       >
-        {props.title || self?.title}
+        {props.children}
       </Button>
     )
   },
@@ -341,7 +342,7 @@ export const MoveUp = observer<
         }}
         icon={isUndef(props.icon) ? <UpOutlined /> : props.icon}
       >
-        {props.title || self?.title}
+        {props.children}
       </Button>
     )
   },

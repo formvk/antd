@@ -26,9 +26,9 @@ export { Placeholder, PlaceholderContext, usePlaceholder } from '../../hooks'
 
 export const TextInput: FC<PropsWithChildren<InputProps>> = observer(props => {
   const prefixCls = usePrefixCls('form-text', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  return wrapSSR(
-    <Space className={cls(prefixCls, hashId, props.className)} style={props.style}>
+  const [hashId, cssVarCls] = useStyle(prefixCls)
+  return (
+    <Space className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
       {props.addonBefore}
       {props.prefix}
       {usePlaceholder(props.value)}
@@ -40,9 +40,9 @@ export const TextInput: FC<PropsWithChildren<InputProps>> = observer(props => {
 
 export const TextInputNumber: FC<PropsWithChildren<InputNumberProps>> = observer(props => {
   const prefixCls = usePrefixCls('form-text', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  return wrapSSR(
-    <Space className={cls(prefixCls, hashId, props.className)} style={props.style}>
+  const [hashId, cssVarCls] = useStyle(prefixCls)
+  return (
+    <Space className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
       {props.addonBefore}
       {props.prefix}
       {usePlaceholder(
@@ -62,7 +62,7 @@ export const TextInputNumber: FC<PropsWithChildren<InputNumberProps>> = observer
 export const TextSelect: FC<PropsWithChildren<SelectProps<any>>> = observer(props => {
   const field = useField<Field>()
   const prefixCls = usePrefixCls('form-text', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
 
   const dataSource: any[] = field?.dataSource?.length ? field.dataSource : props?.options?.length ? props.options : []
   const placeholder = usePlaceholder()
@@ -103,8 +103,8 @@ export const TextSelect: FC<PropsWithChildren<SelectProps<any>>> = observer(prop
       return <Tag key={key}>{getLabel(item)}</Tag>
     })
   }
-  return wrapSSR(
-    <div className={cls(prefixCls, hashId, props.className)} style={props.style}>
+  return (
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
       {getLabels()}
     </div>
   )
@@ -114,7 +114,7 @@ export const TextTreeSelect: FC<PropsWithChildren<TreeSelectProps<any>>> = obser
   const field = useField<Field>()
   const placeholder = usePlaceholder()
   const prefixCls = usePrefixCls('form-text', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   const dataSource = field?.dataSource?.length ? field.dataSource : props?.treeData?.length ? props.treeData : []
   const getSelected = () => {
     const value = props.value
@@ -154,8 +154,8 @@ export const TextTreeSelect: FC<PropsWithChildren<TreeSelectProps<any>>> = obser
       return <Tag key={key}>{findLabel(value, dataSource, props.treeNodeLabelProp) || label || placeholder}</Tag>
     })
   }
-  return wrapSSR(
-    <div className={cls(prefixCls, hashId, props.className)} style={props.style}>
+  return (
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
       {getLabels()}
     </div>
   )
@@ -165,7 +165,7 @@ export const TextCascader: FC<PropsWithChildren<CascaderProps<any>>> = observer(
   const field = useField<Field>()
   const placeholder = usePlaceholder()
   const prefixCls = usePrefixCls('form-text', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   const dataSource: any[] = field?.dataSource?.length ? field.dataSource : props?.options?.length ? props.options : []
   const findSelectedItem = (items: DefaultOptionType[], val: string | number) => {
     return items.find(item => item.value == val)
@@ -203,8 +203,8 @@ export const TextCascader: FC<PropsWithChildren<CascaderProps<any>>> = observer(
       .join(' ')
     return labels || placeholder
   }
-  return wrapSSR(
-    <div className={cls(prefixCls, hashId, props.className)} style={props.style}>
+  return (
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
       {getLabels()}
     </div>
   )

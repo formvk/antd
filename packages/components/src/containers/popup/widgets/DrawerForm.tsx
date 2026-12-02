@@ -12,7 +12,7 @@ import type { PopupTriggerEvent } from './ModalForm'
 export interface DrawerFormProps
   extends
     Omit<DrawerProps, 'open' | 'onClose' | 'footer' | 'size'>,
-    Omit<SchemaFormProps, 'form' | 'onAutoSubmit' | 'onAutoSubmitFailed'> {
+    Omit<SchemaFormProps, 'form' | 'onAutoSubmit' | 'onAutoSubmitFailed' | 'classNames' | 'styles'> {
   /** 弹窗表单模型，内部复用模型创建的 form 实例 */
   popup: PopupModel
   onOk?: (e: PopupTriggerEvent) => boolean | void | Promise<boolean | void>

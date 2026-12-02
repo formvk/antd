@@ -30,7 +30,7 @@ const schema = createSchema({
     f.Object({
       index: f.Index(),
       name: f.Input({ title: '姓名' }),
-      remove: f.Remove({ title: '删除' }),
+      remove: f.Remove({ content: '删除' }),
     }),
     {
       componentProps: {
@@ -38,7 +38,7 @@ const schema = createSchema({
         accordion: true,
       },
       properties: {
-        add: f.Addition({ title: '新增面板' }),
+        add: f.Addition({ content: '新增面板' }),
       },
     }
   ),
@@ -46,3 +46,11 @@ const schema = createSchema({
 ```
 
 `Index` 与操作组件会渲染在面板标题区，面板标题缺省取字段 `title`。子面板组件为 `CollapsePanel`。
+
+## 主题 Token
+
+可通过 `theme.components.ArrayCollapse` 覆写，配置方式见 [FormItem 的主题 Token](/components/form-item#主题-token)：
+
+| Token | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `itemMarginBottom` | `number` | `10` | 面板之间的下间距 |

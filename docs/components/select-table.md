@@ -64,3 +64,11 @@ const schema = createSchema({
 ```
 
 单选时设置 `componentProps.mode: 'single'`，值为主键；设置 `optionAsValue: true` 时值为整行数据。
+
+## 主题 Token
+
+可通过 `theme.components.SelectTable` 覆写，配置方式见 [FormItem 的主题 Token](/components/form-item#主题-token)：
+
+| Token | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `searchMarginBottom` | `number` | `marginXS` | 搜索框与表格之间的下间距 |

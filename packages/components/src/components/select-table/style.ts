@@ -1,12 +1,18 @@
 import { genStyleHook } from '../../shared'
 
-export const useStyle = genStyleHook('select-table', token => {
-  const { componentCls } = token
-  return {
-    [componentCls]: {
-      [`${componentCls}-search`]: {
-        marginBottom: 8,
+export const useStyle = genStyleHook(
+  'SelectTable',
+  token => {
+    const { componentCls, searchMarginBottom } = token
+    return {
+      [componentCls]: {
+        [`${componentCls}-search`]: {
+          marginBottom: searchMarginBottom,
+        },
       },
-    },
-  }
-})
+    }
+  },
+  token => ({
+    searchMarginBottom: token.marginXS,
+  })
+)

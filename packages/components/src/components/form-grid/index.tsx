@@ -54,7 +54,7 @@ const InternalFormGrid = observer(
     const ref = useRef<HTMLDivElement>(null)
     const prefixCls = usePrefixCls('formvk-grid', props)
 
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const [hashId, cssVarCls] = useStyle(prefixCls)
     const dataProps = pickDataProps(props)
     useLayoutEffect(() => {
       if (ref.current) {
@@ -63,20 +63,18 @@ const InternalFormGrid = observer(
     }, [grid])
     return (
       <FormGridContext.Provider value={grid}>
-        {wrapSSR(
-          <div
-            {...dataProps}
-            className={cls(`${prefixCls}-layout`, hashId, className)}
-            style={{
-              ...style,
-              gridTemplateColumns: grid.templateColumns,
-              gap: grid.gap,
-            }}
-            ref={ref}
-          >
-            {children}
-          </div>
-        )}
+        <div
+          {...dataProps}
+          className={cls(`${prefixCls}-layout`, hashId, cssVarCls, className)}
+          style={{
+            ...style,
+            gridTemplateColumns: grid.templateColumns,
+            gap: grid.gap,
+          }}
+          ref={ref}
+        >
+          {children}
+        </div>
       </FormGridContext.Provider>
     )
   },

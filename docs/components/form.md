@@ -227,7 +227,7 @@ antd 的 `Form.Provider` 与 `onFormFinish` 由「多个独立的 `createForm` �
 
 ## antd Form 能力对照
 
-本包基于 Schema 与表单实例工作，不渲染 antd `Form` 实例。常见能力对应关系如下：
+本包基于 Schema 与表单实例工作，不渲染 antd `Form` 实例。Form / FormItem / FormLayout 的逐项对照（含未支持能力与替代方案）见[与 antd Form 的能力对照](/guide/explanation/antd-form-diff)，下表只列常见能力对应关系：
 
 | antd Form | 本包 |
 | --- | --- |
@@ -259,7 +259,9 @@ antd 的 `Form.Provider` 与 `onFormFinish` 由「多个独立的 `createForm` �
 | `fields` / `onFieldsChange` | `onFormValuesChange` effect + 外部 state，见「表单数据存储于上层组件」 |
 | `scrollToFirstError` | `Form` 内置，支持 `boolean` 或 `scrollIntoView` 配置（含 `focus`），提交失败后自动滚动到第一个错误字段 |
 | `validateMessages` | `createForm({ validateMessages })`，按规则 key 覆盖全局文案，支持字段标题与规则字段插值；`messageVariables` 等价于在规则上直接声明变量字段 |
-| `classNames` 语义化样式 | 未提供；使用 `FormItem` 的 `style` / `className` 或样式覆盖 |
+| `classNames` / `styles` 语义化样式 | `Form` / `FormLayout` 支持 `root` / `label` / `content` / `help` / `helpItem` / `extra`，字段级同名配置可覆盖，见 [FormLayout 语义化样式](/components/form-layout#语义化样式) |
+| `labelAlign` | `left` / `right` / `start` / `end`，`start` / `end` 跟随 LTR / RTL 方向 |
+| `labelCol` / `wrapperCol` | `number \| ColProps`，数字等价于 `span`，对象支持 `offset` / `flex` / `order` 与响应式断点 |
 
 > `preserve`、`clearOnDestroy` 等字段 / 实例生命周期选项没有对应配置：数组项删除后值随之移除，弹窗表单建议交给 `PopupForm` 管理实例。
 
@@ -270,7 +272,7 @@ antd 参考：[Form](https://ant.design/components/form-cn#api)。
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `form` | `Form` | — | 由 `createForm` 创建的表单实例；不传时从父级上下文获取 |
-| `component` | `ElementType` | `'form'` | 渲染容器 |
+| `component` | `ElementType` | `'form'` | 根节点渲染容器，直接渲染为 `<form>`，不再额外包裹 `div` |
 | `onAutoSubmit` | `(values) => any` | — | 表单提交且校验通过后的回调 |
 | `onAutoSubmitFailed` | `(feedbacks) => void` | — | 提交校验失败后的回调 |
 | `previewTextPlaceholder` | `ReactNode` | `'N/A'` | 阅读态空值占位符，通过 `Placeholder` 上下文下发 |
@@ -279,6 +281,7 @@ antd 参考：[Form](https://ant.design/components/form-cn#api)。
 ## 注意事项
 
 - 既没有传入 `form`、也不存在父级表单上下文时，会抛出 `must pass form instance by createForm` 错误。
+- 默认根节点就是 `<form>`，`className` / `style` 直接作用在它上面，与 antd Form 的 DOM 结构一致。
 - 容器的原生 `onSubmit` 会被自动拦截（`preventDefault`），转而调用 `form.submit(onAutoSubmit)`，校验失败时进入 `onAutoSubmitFailed`。
 - [Submit](/components/submit) 在未传入 `onSubmit` 时以原生 submit 按钮工作，同样会触发这里的提交逻辑。
 - `Form` 的 `size`、`layout`、`colon` 等布局属性只影响 `FormItem` 的渲染，不改变字段值。

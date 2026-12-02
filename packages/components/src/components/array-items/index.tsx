@@ -14,10 +14,10 @@ import { useStyle } from './style'
 
 const SortableItem = SortableElement(props => {
   const prefixCls = usePrefixCls('formvk-array-items')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
 
-  return wrapSSR(
-    <div {...props} className={cls(`${prefixCls}-item`, hashId, props.className)}>
+  return (
+    <div {...props} className={cls(`${prefixCls}-item`, hashId, cssVarCls, props.className)}>
       {props.children}
     </div>
   )
@@ -25,9 +25,9 @@ const SortableItem = SortableElement(props => {
 
 const SortableList = SortableContainer(props => {
   const prefixCls = usePrefixCls('formvk-array-items')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  return wrapSSR(
-    <div {...props} className={cls(`${prefixCls}-list`, hashId, props.className)}>
+  const [hashId, cssVarCls] = useStyle(prefixCls)
+  return (
+    <div {...props} className={cls(`${prefixCls}-list`, hashId, cssVarCls, props.className)}>
       {props.children}
     </div>
   )
@@ -59,15 +59,15 @@ const InternalArrayItems: ReactFC<IArrayItemsProps> = observer(
   ({ itemSchemaMode, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...props }) => {
     const field = useField<ArrayField>()
     const prefixCls = usePrefixCls('formvk-array-items')
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const [hashId, cssVarCls] = useStyle(prefixCls)
     const schema = useFieldSchema()
     const addition = useAddition()
     if (!field) return null
     if (!schema) throw new Error('can not found schema object')
     const dataSource = Array.isArray(field.value) ? field.value : []
-    return wrapSSR(
+    return (
       <ArrayBase onAdd={onAdd} onCopy={onCopy} onRemove={onRemove} onMoveUp={onMoveUp} onMoveDown={onMoveDown}>
-        <div {...props} onChange={() => {}} className={cls(prefixCls, hashId, props.className)}>
+        <div {...props} onChange={() => {}} className={cls(prefixCls, hashId, cssVarCls, props.className)}>
           <SortableList
             list={dataSource.slice()}
             className={`${prefixCls}-sort-helper`}
@@ -103,12 +103,12 @@ export const ArrayItemsItem: ReactFC<
   }
 > = props => {
   const prefixCls = usePrefixCls('formvk-array-items')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
-  return wrapSSR(
+  const [hashId, cssVarCls] = useStyle(prefixCls)
+  return (
     <div
       {...props}
       onChange={() => {}}
-      className={cls(`${prefixCls}-${props.type || 'card'}`, hashId, props.className)}
+      className={cls(`${prefixCls}-${props.type || 'card'}`, hashId, cssVarCls, props.className)}
     >
       {props.children}
     </div>

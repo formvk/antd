@@ -61,7 +61,7 @@ const InternalEditable: ReactFC<IFormItemProps> = observer(props => {
   const field = useField<Field>()
   const basePrefixCls = usePrefixCls()
   const prefixCls = usePrefixCls('formvk-editable')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   const ref = useRef<boolean | undefined>(undefined)
   const innerRef = useRef<HTMLDivElement>(null)
   const recover = () => {
@@ -113,8 +113,8 @@ const InternalEditable: ReactFC<IFormItemProps> = observer(props => {
 
   ref.current = editable
 
-  return wrapSSR(
-    <div className={cls(prefixCls, hashId)} ref={innerRef} onClick={onClick}>
+  return (
+    <div className={cls(prefixCls, hashId, cssVarCls)} ref={innerRef} onClick={onClick}>
       <div className={`${prefixCls}-content`}>
         <BaseItem {...props} {...itemProps}>
           {props.children}
@@ -131,7 +131,7 @@ const Popover = observer((props: PopoverProps) => {
   const pattern = useParentPattern()
   const [open, setOpen] = useState(false)
   const prefixCls = usePrefixCls('formvk-editable')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   if (!field) return null
   const closePopover = async () => {
     try {
@@ -150,12 +150,12 @@ const Popover = observer((props: PopoverProps) => {
   const openPopover = () => {
     setOpen(true)
   }
-  return wrapSSR(
+  return (
     <AntdPopover
       {...props}
       title={props.title || field.title}
       open={open}
-      className={cls(prefixCls, hashId, props.className)}
+      className={cls(prefixCls, hashId, cssVarCls, props.className)}
       content={props.children}
       trigger="click"
       destroyOnHidden

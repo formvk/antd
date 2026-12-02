@@ -34,7 +34,7 @@ const schema = createSchema<FormValues>({
         properties: {
           action: f.FormItem({
             properties: {
-              remove: f.Remove({ title: '删除' }),
+              remove: f.Remove({ content: '删除' }),
               up: f.MoveUp(),
               down: f.MoveDown(),
             },
@@ -48,7 +48,7 @@ const schema = createSchema<FormValues>({
         pagination: { pageSize: 2 },
       },
       properties: {
-        add: f.Addition({ title: '新增一行' }),
+        add: f.Addition({ content: '新增一行' }),
       },
     }
   ),

@@ -51,7 +51,7 @@ const schema = createSchema({
         properties: {
           action: f.FormItem({
             properties: {
-              remove: f.Remove({ title: '删除' }),
+              remove: f.Remove({ content: '删除' }),
               up: f.MoveUp(),
               down: f.MoveDown(),
             },
@@ -62,12 +62,22 @@ const schema = createSchema({
     {
       componentProps: { pagination: { pageSize: 2 } },
       properties: {
-        add: f.Addition({ title: '新增一行' }),
+        add: f.Addition({ content: '新增一行' }),
       },
     }
   ),
 })
 ```
+
+## 主题 Token
+
+可通过 `theme.components.ArrayTable` 覆写，配置方式见 [FormItem 的主题 Token](/components/form-item#主题-token)：
+
+| Token | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `helpBackgroundColor` | `string` | `colorBgBase` | 单元格内校验提示的背景色 |
+| `helpBorderRadius` | `number` | `3` | 单元格内校验提示的圆角 |
+| `helpShadow` | `string` | `0 0 10px colorBorder` | 单元格内校验提示的阴影 |
 
 ## 注意事项
 

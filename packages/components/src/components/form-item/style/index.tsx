@@ -5,37 +5,37 @@ import { getGridStyle } from './grid'
 import { genOtherStyle } from './other'
 
 const genSmallStyle: GenerateStyle = token => {
-  const { componentCls, antCls, controlHeightSM, marginLG, fontSizeSM, lineHeightSM } = token
+  const { componentCls, antCls, controlHeightSM, marginLG, fontSizeSM, lineHeightSM, calc } = token
   return {
     fontSize: fontSizeSM,
     lineHeight: controlHeightSM,
     [`${componentCls}-label`]: {
-      lineHeight: `${controlHeightSM}px`,
-      minHeight: controlHeightSM - 4,
+      lineHeight: controlHeightSM,
+      minHeight: calc(controlHeightSM).sub(4).equal(),
 
       '> label': {
-        height: controlHeightSM - 2,
+        height: calc(controlHeightSM).sub(2).equal(),
       },
     },
 
     [`${componentCls}-control-content`]: {
       ' &-component': {
-        minHeight: controlHeightSM - 4,
+        minHeight: calc(controlHeightSM).sub(4).equal(),
         lineHeight: lineHeightSM,
       },
     },
 
     [`${componentCls}-help-content`]: {
-      lineHeight: `${controlHeightSM - 4}px`,
+      lineHeight: calc(controlHeightSM).sub(4).equal(),
     },
 
     [`${componentCls}-extra`]: {
-      minHeight: controlHeightSM - 4,
-      lineHeight: `${controlHeightSM - 4}px`,
+      minHeight: calc(controlHeightSM).sub(4).equal(),
+      lineHeight: calc(controlHeightSM).sub(4).equal(),
     },
 
     [`${componentCls}-control-content`]: {
-      minHeight: controlHeightSM - 4,
+      minHeight: calc(controlHeightSM).sub(4).equal(),
     },
 
     [`${antCls}-input-affix-wrapper,
@@ -44,72 +44,72 @@ const genSmallStyle: GenerateStyle = token => {
       padding: `0px 11px`,
 
       input: {
-        height: controlHeightSM - 4,
+        height: calc(controlHeightSM).sub(4).equal(),
         fontSize: fontSizeSM,
       },
     },
 
     [`${antCls}-cascader-picker`]: {
-      height: controlHeightSM - 4,
+      height: calc(controlHeightSM).sub(4).equal(),
 
       input: {
         padding: '0 7px',
-        height: controlHeightSM - 4,
+        height: calc(controlHeightSM).sub(4).equal(),
         fontSize: fontSizeSM,
       },
     },
 
     [`${antCls}-select-single:not(${antCls}-select-customize-input) ${antCls}-select-selector`]: {
       padding: `0px 11px`,
-      height: controlHeightSM - 4,
+      height: calc(controlHeightSM).sub(4).equal(),
       fontSize: fontSizeSM,
-      lineHeight: `${controlHeightSM}px`,
+      lineHeight: controlHeightSM,
 
       [`${antCls}-select-selection-search`]: {
         height: controlHeightSM,
-        lineHeight: `${controlHeightSM - 4}px`,
+        lineHeight: calc(controlHeightSM).sub(4).equal(),
 
         '&-input': {
-          height: controlHeightSM - 4,
-          lineHeight: `${controlHeightSM - 4}px`,
+          height: calc(controlHeightSM).sub(4).equal(),
+          lineHeight: calc(controlHeightSM).sub(4).equal(),
         },
       },
 
       [`${antCls}-select-selection-placeholder`]: {
         height: controlHeightSM,
-        lineHeight: `${controlHeightSM - 4}px`,
+        lineHeight: calc(controlHeightSM).sub(4).equal(),
       },
 
       [`${antCls}-select-selection-item`]: {
         height: controlHeightSM,
-        lineHeight: `${controlHeightSM - 4}px`,
+        lineHeight: calc(controlHeightSM).sub(4).equal(),
       },
       [`${antCls}-select-multiple:not(${antCls}-select-customize-input)
           ${antCls}-select-selector`]: {
         padding: '0px 2px',
-        height: controlHeightSM - 4,
+        height: calc(controlHeightSM).sub(4).equal(),
         fontSize: fontSizeSM,
-        lineHeight: `${controlHeightSM}px`,
+        lineHeight: controlHeightSM,
 
         '&::after': {
-          height: controlHeightSM - 8,
-          lineHeight: `${controlHeightSM - 8}px`,
+          height: calc(controlHeightSM).sub(8).equal(),
+          lineHeight: calc(controlHeightSM).sub(8).equal(),
         },
 
         [`${antCls}-select-selection-search`]: {
-          height: controlHeightSM - 8,
-          lineHeight: `${controlHeightSM - 8}px`,
+          height: calc(controlHeightSM).sub(8).equal(),
+          lineHeight: calc(controlHeightSM).sub(8).equal(),
           marginInlineStart: 0,
 
           '&-input': {
             height: controlHeightSM,
-            lineHeight: `${controlHeightSM - 4}px`,
+            lineHeight: calc(controlHeightSM).sub(4).equal(),
           },
         },
 
         [`${antCls}-select-selection-placeholder`]: {
-          height: controlHeightSM - 4,
-          lineHeight: `${controlHeightSM}px`,
+          height: calc(controlHeightSM).sub(4).equal(),
+          lineHeight: controlHeightSM,
           marginInlineStart: 4,
         },
 
@@ -117,8 +117,8 @@ const genSmallStyle: GenerateStyle = token => {
           alignSelf: 'flex-start',
 
           [`${antCls}-select-selection-item`]: {
-            lineHeight: `${controlHeightSM - 10}px`,
-            height: controlHeightSM - 8,
+            lineHeight: calc(controlHeightSM).sub(10).equal(),
+            height: calc(controlHeightSM).sub(8).equal(),
           },
         },
       },
@@ -143,13 +143,13 @@ const genSmallStyle: GenerateStyle = token => {
 }
 
 const genLargeStyle: GenerateStyle = token => {
-  const { componentCls, antCls, fontSizeLG, controlHeightLG, controlHeightSM, marginLG, lineHeightLG } = token
+  const { componentCls, antCls, fontSizeLG, controlHeightLG, controlHeightSM, marginLG, lineHeightLG, calc } = token
   return {
     fontSize: fontSizeLG,
-    lineHeight: `${controlHeightLG}px`,
+    lineHeight: controlHeightLG,
     [`${componentCls}-label`]: {
-      lineHeight: `${controlHeightLG}px`,
-      minHeight: controlHeightLG - 2,
+      lineHeight: controlHeightLG,
+      minHeight: calc(controlHeightLG).sub(2).equal(),
 
       '> label': {
         height: controlHeightLG,
@@ -158,22 +158,22 @@ const genLargeStyle: GenerateStyle = token => {
 
     [`${componentCls}-control-content`]: {
       ' &-component': {
-        minHeight: controlHeightLG - 2,
+        minHeight: calc(controlHeightLG).sub(2).equal(),
         lineHeight: lineHeightLG,
       },
     },
 
     [`${componentCls}-help-content`]: {
-      lineHeight: `${controlHeightSM}px`,
+      lineHeight: controlHeightSM,
     },
 
     [`${componentCls}-extra`]: {
       minHeight: controlHeightSM,
-      lineHeight: `${controlHeightSM}px`,
+      lineHeight: controlHeightSM,
     },
 
     [`${componentCls}-control-content`]: {
-      minHeight: controlHeightLG - 2,
+      minHeight: calc(controlHeightLG).sub(2).equal(),
     },
 
     [`${antCls}-input`]: {
@@ -184,16 +184,16 @@ const genLargeStyle: GenerateStyle = token => {
       fontSize: fontSizeLG,
 
       input: {
-        height: controlHeightLG - 2,
+        height: calc(controlHeightLG).sub(2).equal(),
       },
     },
 
     [`${antCls}-input-affix-wrapper,
       ${antCls}-picker`]: {
       padding: `0px 11px`,
-      lineHeight: `${controlHeightLG - 2}px`,
+      lineHeight: calc(controlHeightLG).sub(2).equal(),
       input: {
-        height: controlHeightLG - 2,
+        height: calc(controlHeightLG).sub(2).equal(),
         fontSize: fontSizeLG,
       },
     },
@@ -205,15 +205,15 @@ const genLargeStyle: GenerateStyle = token => {
 
     [`${antCls}-radio-button-wrapper`]: {
       height: controlHeightLG,
-      lineHeight: `${controlHeightLG}px`,
+      lineHeight: controlHeightLG,
     },
 
     [`${antCls}-cascader-picker`]: {
-      height: controlHeightLG - 2,
+      height: calc(controlHeightLG).sub(2).equal(),
 
       input: {
         padding: '0 11px',
-        height: controlHeightLG - 2,
+        height: calc(controlHeightLG).sub(2).equal(),
         fontSize: fontSizeLG,
       },
     },
@@ -222,60 +222,60 @@ const genLargeStyle: GenerateStyle = token => {
       padding: `0px 11px`,
       height: controlHeightLG,
       fontSize: fontSizeLG,
-      lineHeight: `${controlHeightLG}px`,
+      lineHeight: controlHeightLG,
 
       [`${antCls}-select-selection-search`]: {
         height: controlHeightLG,
-        lineHeight: `${controlHeightLG - 2}px`,
+        lineHeight: calc(controlHeightLG).sub(2).equal(),
 
         '&-input': {
           height: controlHeightLG,
-          lineHeight: `${controlHeightLG - 2}px`,
+          lineHeight: calc(controlHeightLG).sub(2).equal(),
         },
       },
 
       [`${antCls}-select-selection-placeholder`]: {
         height: controlHeightLG,
-        lineHeight: `${controlHeightLG}px`,
+        lineHeight: controlHeightLG,
       },
 
       [`${antCls}-select-selection-item`]: {
         height: controlHeightLG,
-        lineHeight: `${controlHeightLG}px`,
+        lineHeight: controlHeightLG,
       },
       [`${antCls}-select-multiple:not(${antCls}-select-customize-input)
           ${antCls}-select-selector`]: {
         padding: '0px 2px',
-        height: controlHeightLG - 2,
+        height: calc(controlHeightLG).sub(2).equal(),
         fontSize: fontSizeLG,
-        lineHeight: `${controlHeightLG}px`,
+        lineHeight: controlHeightLG,
 
         '&::after': {
-          height: controlHeightLG - 8,
-          lineHeight: `${controlHeightLG - 8}px`,
+          height: calc(controlHeightLG).sub(8).equal(),
+          lineHeight: calc(controlHeightLG).sub(8).equal(),
         },
 
         [`${antCls}-select-selection-search`]: {
-          height: controlHeightLG - 8,
-          lineHeight: `${controlHeightLG - 8}px`,
+          height: calc(controlHeightLG).sub(8).equal(),
+          lineHeight: calc(controlHeightLG).sub(8).equal(),
 
           '&-input': {
             height: controlHeightLG,
-            lineHeight: `${controlHeightLG - 12}px`,
+            lineHeight: calc(controlHeightLG).sub(12).equal(),
           },
         },
 
         [`${antCls}-select-selection-placeholder`]: {
-          height: controlHeightLG - 8,
-          lineHeight: `${controlHeightLG - 8}px`,
+          height: calc(controlHeightLG).sub(8).equal(),
+          lineHeight: calc(controlHeightLG).sub(8).equal(),
         },
 
         [`${antCls}-select-selection-overflow-item`]: {
           alignSelf: 'flex-start',
 
           [`${antCls}-select-selection-item`]: {
-            lineHeight: `${controlHeightLG - 10}px`,
-            height: controlHeightLG - 8,
+            lineHeight: calc(controlHeightLG).sub(10).equal(),
+            height: calc(controlHeightLG).sub(8).equal(),
           },
         },
       },
@@ -300,13 +300,25 @@ const genLargeStyle: GenerateStyle = token => {
 }
 
 const genLabelStyle: GenerateStyle = token => {
-  const { componentCls, controlHeight, controlHeightSM, marginLG, marginSM, lineHeight } = token
+  const {
+    componentCls,
+    controlHeight,
+    controlHeightSM,
+    labelColor,
+    labelFontSize,
+    labelHeight,
+    marginLG,
+    marginSM,
+    lineHeight,
+    calc,
+  } = token
   return {
-    lineHeight: `${controlHeight}px`,
-    minHeight: controlHeight - 2,
+    lineHeight: labelHeight,
+    minHeight: calc(labelHeight).sub(2).equal(),
     position: 'relative',
     display: 'flex',
-    color: token.colorTextHeading,
+    color: labelColor,
+    fontSize: labelFontSize,
 
     label: {
       cursor: 'text',
@@ -360,7 +372,7 @@ const genLabelStyle: GenerateStyle = token => {
 
         '&-component': {
           width: '100%',
-          minHeight: controlHeight - 2,
+          minHeight: calc(controlHeight).sub(2).equal(),
           lineHeight: lineHeight,
 
           '&-has-feedback-icon': {
@@ -390,11 +402,11 @@ const genLabelStyle: GenerateStyle = token => {
       },
 
       [`${componentCls}-help-content`]: {
-        lineHeight: `${controlHeightSM}px`,
+        lineHeight: controlHeightSM,
       },
 
       [`${componentCls}-extra`]: {
-        lineHeight: `${controlHeightSM}px`,
+        lineHeight: controlHeightSM,
         color: token.colorTextSecondary,
       },
     },
@@ -402,12 +414,12 @@ const genLabelStyle: GenerateStyle = token => {
 }
 
 const genFormItemStyle: GenerateStyle = token => {
-  const { componentCls, fontSize, margin, marginLG } = token
+  const { componentCls, fontSize, margin, itemMarginBottom } = token
   return {
     [componentCls]: {
       display: 'flex',
       position: 'relative',
-      marginBottom: marginLG,
+      marginBottom: itemMarginBottom,
       fontSize: fontSize,
 
       [`&${componentCls}-layout-inline`]: {
@@ -426,13 +438,13 @@ const genFormItemStyle: GenerateStyle = token => {
 
       '&-label': {
         '&-align': {
-          [`&-left`]: {
+          [`&-left, &-start`]: {
             [`> ${componentCls}-label`]: {
               justifyContent: 'flex-start',
             },
           },
 
-          [`&-right`]: {
+          [`&-right, &-end`]: {
             [`> ${componentCls}-label`]: {
               justifyContent: 'flex-end',
             },
@@ -451,6 +463,19 @@ const genFormItemStyle: GenerateStyle = token => {
   }
 }
 
-export const useStyle = genStyleHook('Form', token => {
-  return [genFormItemStyle(token), getAnimationStyle(token), genOtherStyle(token), getGridStyle(token)]
-})
+export const useStyle = genStyleHook(
+  'FormItem',
+  token => {
+    return [genFormItemStyle(token), getAnimationStyle(token), genOtherStyle(token), getGridStyle(token)]
+  },
+  token => ({
+    labelRequiredMarkColor: token.colorError,
+    labelColor: token.colorTextHeading,
+    labelFontSize: token.fontSize,
+    labelHeight: token.controlHeight,
+    labelColonMarginInlineStart: token.marginXXS / 2,
+    labelColonMarginInlineEnd: token.marginXS,
+    itemMarginBottom: token.marginLG,
+    verticalLabelPadding: `0 0 ${token.paddingXS}px`,
+  })
+)

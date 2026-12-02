@@ -170,7 +170,7 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
   props => {
     const field = useField<ArrayField>()
     const prefixCls = usePrefixCls('formvk-array-table')
-    const [wrapSSR, hashId] = useStyle(prefixCls)
+    const [hashId, cssVarCls] = useStyle(prefixCls)
     if (!field) return null
     const errors = field.errors
     const parseIndex = (address?: string) => {
@@ -192,7 +192,7 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
 
     const width = String(options?.length).length * 15
 
-    return wrapSSR(
+    return (
       <Select
         value={props.value}
         onChange={props.onChange}
@@ -201,7 +201,7 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
         style={{
           width: width < 60 ? 60 : width,
         }}
-        className={cls(`${prefixCls}-status-select`, hashId, {
+        className={cls(`${prefixCls}-status-select`, hashId, cssVarCls, {
           'has-error': errors?.length,
         })}
       />
@@ -225,7 +225,7 @@ const usePagination = () => {
 const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
   const [current, setCurrent] = useState(1)
   const prefixCls = usePrefixCls('formvk-array-table')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   const [pageSize, setPageSize] = useState(props.pageSize || 10)
   // antd v6 SizeType 移除了 'default'，缺省归一到 'middle'
   const size: SizeType = props.size ?? 'middle'
@@ -264,7 +264,7 @@ const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
   const renderPagination = () => {
     if (!showPagination || totalPage < 1) return
     return (
-      <div className={cls(`${prefixCls}-pagination`, hashId)}>
+      <div className={cls(`${prefixCls}-pagination`, hashId, cssVarCls)}>
         <Space>
           <StatusSelect
             value={current}
@@ -293,7 +293,7 @@ const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
     [totalPage, pageSize, startIndex, handleChange]
   )
 
-  return wrapSSR(
+  return (
     <PaginationContext.Provider value={paginationContext}>
       {props.children?.(showPagination ? dataSource?.slice(startIndex, endIndex + 1) : dataSource, renderPagination(), {
         startIndex,
@@ -363,7 +363,7 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
   const ref = useRef<HTMLDivElement>(null)
   const field = useField<ArrayField>()
   const prefixCls = usePrefixCls('formvk-array-table')
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   if (!field) return null
   const dataSource = Array.isArray(field.value) ? field.value.slice() : []
   dataSource.forEach((item, index) => {
@@ -378,11 +378,11 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
     return record[indexKey]
   }
 
-  return wrapSSR(
+  return (
     <ArrayTablePagination {...pagination} dataSource={dataSource} showPagination={showPagination}>
       {(pageDataSource, pager) => {
         return (
-          <div ref={ref} className={cls(prefixCls, hashId)}>
+          <div ref={ref} className={cls(prefixCls, hashId, cssVarCls)}>
             <ArrayBase>
               <Table
                 size="small"

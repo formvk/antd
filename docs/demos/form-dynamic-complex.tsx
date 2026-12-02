@@ -25,19 +25,19 @@ const schema = createSchema<FormValues>({
       members: f.ArrayItems(
         f.Object({
           name: f.Input({ title: '成员', required: true }),
-          remove: f.Remove({ title: '移除' }),
+          remove: f.Remove({ content: '移除' }),
         }),
         {
           properties: {
-            add: f.Addition({ title: '添加成员' }),
+            add: f.Addition({ content: '添加成员' }),
           },
         }
       ),
-      remove: f.Remove({ title: '删除项目' }),
+      remove: f.Remove({ content: '删除项目' }),
     }),
     {
       properties: {
-        add: f.Addition({ title: '新增项目' }),
+        add: f.Addition({ content: '新增项目' }),
       },
     }
   ),

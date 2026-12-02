@@ -1,6 +1,5 @@
 import type { Form as FormType, IFormFeedback, ObjectField } from '@formvk/core'
 import { FormProvider, useParentForm } from '@formvk/react'
-import { createElement, useRef } from 'react'
 import type { ElementType, FC, FormEvent, PropsWithChildren, ReactNode } from 'react'
 
 import type { IFormLayoutProps } from '../form-layout'
@@ -12,7 +11,7 @@ export interface ScrollToFirstErrorOptions extends ScrollIntoViewOptions {
   focus?: boolean
 }
 
-export interface FormProps extends IFormLayoutProps {
+export interface FormProps extends Omit<IFormLayoutProps, 'component' | 'onSubmit'> {
   form?: FormType
   component?: ElementType
   onAutoSubmit?: (values: any) => any
@@ -29,16 +28,14 @@ export const Form: FC<PropsWithChildren<FormProps>> = ({
   onAutoSubmitFailed,
   scrollToFirstError,
   previewTextPlaceholder,
+  children,
   ...props
 }) => {
   const top = useParentForm()
-  const formRef = useRef<HTMLElement>(null)
-  const handleScrollToFirstError = () => {
+  const handleScrollToFirstError = (container: HTMLElement) => {
     if (!scrollToFirstError) return
     requestAnimationFrame(() => {
-      const errorHelp = formRef.current?.querySelector<HTMLElement>(
-        '[data-formvk-help="error"]:not([aria-hidden="true"])'
-      )
+      const errorHelp = container.querySelector<HTMLElement>('[data-formvk-help="error"]:not([aria-hidden="true"])')
       if (!errorHelp) return
       const { focus, ...options } = typeof scrollToFirstError === 'object' ? scrollToFirstError : {}
       // 默认滚动错误提示的父节点：FormItem 下为控件容器，自定义组件下为组件自身容器
@@ -50,24 +47,20 @@ export const Form: FC<PropsWithChildren<FormProps>> = ({
       }
     })
   }
+  const handleSubmit = (innerForm: FormType | ObjectField) => (e: FormEvent<HTMLElement>) => {
+    e?.stopPropagation?.()
+    e?.preventDefault?.()
+    // React 事件在回调结束后会清空 currentTarget，先同步保存根节点供滚动定位使用
+    const formElement = e.currentTarget
+    innerForm.submit(onAutoSubmit).catch(feedbacks => {
+      onAutoSubmitFailed?.(feedbacks)
+      handleScrollToFirstError(formElement)
+    })
+  }
   const renderContent = (innerForm: FormType | ObjectField) => (
     <Placeholder value={previewTextPlaceholder}>
-      <FormLayout {...props}>
-        {createElement(
-          component as string,
-          {
-            ref: formRef,
-            onSubmit(e: FormEvent) {
-              e?.stopPropagation?.()
-              e?.preventDefault?.()
-              innerForm.submit(onAutoSubmit).catch(feedbacks => {
-                onAutoSubmitFailed?.(feedbacks)
-                handleScrollToFirstError()
-              })
-            },
-          },
-          props.children
-        )}
+      <FormLayout {...props} component={component} onSubmit={handleSubmit(innerForm)}>
+        {children}
       </FormLayout>
     </Placeholder>
   )

@@ -1,6 +1,6 @@
 import { genStyleHook } from '../../shared'
 
-export const useStyle = genStyleHook('preview-text', token => {
+export const useStyle = genStyleHook('PreviewText', token => {
   const { componentCls, antCls, fontSize, marginXS } = token
   return [
     {

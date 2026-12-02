@@ -1,11 +1,16 @@
 import { ConfigProvider } from 'antd'
+import type { ColProps } from 'antd'
 import cls from 'classnames'
-import { useMemo } from 'react'
-import type { CSSProperties, FC, PropsWithChildren, ReactNode } from 'react'
+import { createElement, useContext, useMemo } from 'react'
+import type { CSSProperties, ElementType, FC, FormEventHandler, PropsWithChildren, ReactNode } from 'react'
 
 import { FormLayoutDeepContext, FormLayoutShallowContext, useFormDeepLayout } from '../../hooks'
 import { usePrefixCls } from '../../shared'
+import type { IFormSemanticClassNames, IFormSemanticStyles } from './semantic'
+import { mergeFormClassNames, mergeFormStyles, stripFormSemanticRoot } from './semantic'
 import { useResponsiveFormLayout } from './useResponsiveFormLayout'
+
+export type { IFormSemanticClassNames, IFormSemanticStyles } from './semantic'
 
 /** 必填标记的展示方式，与 antd Form 的 requiredMark 一致 */
 export type RequiredMark = boolean | 'optional' | ((label: ReactNode, info: { required: boolean }) => ReactNode)
@@ -27,6 +32,10 @@ export interface IFormItemBaseProps {
   className?: string
   /** 容器行内样式 */
   style?: CSSProperties
+  /** 语义化类名 */
+  classNames?: IFormSemanticClassNames
+  /** 语义化样式 */
+  styles?: IFormSemanticStyles
   /** 是否在标签后显示冒号，默认为 true */
   colon?: boolean
   /** 标签超出可用宽度时是否换行 */
@@ -56,13 +65,13 @@ export interface IFormItemBaseProps {
   /** 控件变体形态 */
   variant?: FormVariant
   /** 标签对齐方式 */
-  labelAlign?: 'left' | 'right'
+  labelAlign?: 'left' | 'right' | 'start' | 'end'
   /** 包裹组件对齐方式 */
   wrapperAlign?: 'left' | 'right'
-  /** 标签占据的栅格列数 */
-  labelCol?: number
-  /** 包裹组件占据的栅格列数 */
-  wrapperCol?: number
+  /** 标签栅格配置，数字按 span 处理 */
+  labelCol?: number | ColProps
+  /** 包裹组件栅格配置，数字按 span 处理 */
+  wrapperCol?: number | ColProps
 }
 
 export interface IFormLayoutProps extends Omit<
@@ -81,6 +90,10 @@ export interface IFormLayoutProps extends Omit<
   layout?: IFormItemBaseProps['layout'] | NonNullable<IFormItemBaseProps['layout']>[]
   /** 表单方向，rtl 时整体镜像 */
   direction?: 'rtl' | 'ltr'
+  /** 渲染容器，默认 div；Form 内部传入 form 以避免额外包裹层 */
+  component?: ElementType
+  /** 根元素的 submit 事件 */
+  onSubmit?: FormEventHandler<HTMLElement>
   /** 是否只把部分配置（size、colon）透传给子级 */
   shallow?: boolean
   /** 反馈信息的展示形式 */
@@ -125,20 +138,25 @@ export const FormLayout: FC<PropsWithChildren<IFormLayoutProps>> = ({
   prefixCls,
   className,
   style,
+  component = 'div',
+  onSubmit,
   ...otherProps
 }) => {
   const { ref, props } = useResponsiveFormLayout(otherProps)
   const deepLayout = useFormDeepLayout()
+  const configContext = useContext(ConfigProvider.ConfigContext)
+  const direction = props.direction ?? configContext?.direction ?? 'ltr'
   const formPrefixCls = usePrefixCls('form', { prefixCls })
   const layoutPrefixCls = usePrefixCls('formvk-layout', { prefixCls })
   const layoutClassName = cls(
     layoutPrefixCls,
     {
-      [`${formPrefixCls}-${props.layout}`]: true,
-      [`${formPrefixCls}-rtl`]: props.direction === 'rtl',
+      [`${formPrefixCls}-${props.layout ?? 'horizontal'}`]: true,
+      [`${formPrefixCls}-rtl`]: direction === 'rtl',
       [`${formPrefixCls}-${props.size}`]: props.size,
     },
-    className
+    className,
+    props.classNames?.root
   )
   const newDeepLayout = useMemo(() => {
     const layout: IFormLayoutContext = shallow ? { ...deepLayout } : { ...deepLayout, ...props }
@@ -156,23 +174,42 @@ export const FormLayout: FC<PropsWithChildren<IFormLayoutProps>> = ({
         layout.variant = props.variant
       }
     }
+    // root 只作用于表单根节点；其余语义部位通过 deep context 下发给字段，嵌套布局逐层合并
+    layout.classNames = mergeFormClassNames(deepLayout.classNames, stripFormSemanticRoot(props.classNames))
+    layout.styles = mergeFormStyles(deepLayout.styles, stripFormSemanticRoot(props.styles))
     return layout
   }, [deepLayout, props, shallow])
+  const shallowProps = useMemo(() => {
+    if (!shallow) return undefined
+    const nextProps = { ...props }
+    // 语义部位统一从 deep context 下发，避免同一层重复合并
+    delete nextProps.classNames
+    delete nextProps.styles
+    return nextProps
+  }, [props, shallow])
   const renderChildren = () => {
-    // 通过 antd 原生的 ConfigProvider 下发尺寸与变体，控件由 useSize / useVariant 统一消费
+    // 通过 antd 原生的 ConfigProvider 下发尺寸、变体与方向，控件由 useSize / useVariant 统一消费
     return (
-      <ConfigProvider componentSize={props.size === 'default' ? undefined : props.size} variant={props.variant}>
+      <ConfigProvider
+        componentSize={props.size === 'default' ? undefined : props.size}
+        variant={props.variant}
+        direction={direction}
+      >
         <FormLayoutDeepContext.Provider value={newDeepLayout}>
-          <FormLayoutShallowContext.Provider value={shallow ? props : undefined}>
-            {children}
-          </FormLayoutShallowContext.Provider>
+          <FormLayoutShallowContext.Provider value={shallowProps}>{children}</FormLayoutShallowContext.Provider>
         </FormLayoutDeepContext.Provider>
       </ConfigProvider>
     )
   }
-  return (
-    <div ref={ref} className={layoutClassName} style={style}>
-      {renderChildren()}
-    </div>
+  return createElement(
+    component,
+    {
+      ref,
+      className: layoutClassName,
+      style: { ...style, ...props.styles?.root },
+      dir: direction,
+      onSubmit,
+    },
+    renderChildren()
   )
 }

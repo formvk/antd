@@ -27,7 +27,7 @@ const schema = createSchema<FormValues>({
       name: f.Input({ title: '姓名', required: true }),
       email: f.Input({ title: '邮箱' }),
       copy: f.Copy({
-        title: '复制',
+        content: '复制',
         componentProps: {
           // 复制时为副本生成新的业务 id
           copyRecord: record => ({ ...record, id: createRecordId() }),
@@ -41,7 +41,7 @@ const schema = createSchema<FormValues>({
       // 用业务 id 作为数组项的稳定 key
       recordKey: 'id',
       properties: {
-        add: f.Addition({ title: '新增成员' }),
+        add: f.Addition({ content: '新增成员' }),
       },
     }
   ),

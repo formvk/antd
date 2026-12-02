@@ -32,11 +32,11 @@ const schema = createSchema({
     f.Object({
       index: f.Index(),
       name: f.Input({ title: '姓名' }),
-      remove: f.Remove({ title: '删除' }),
+      remove: f.Remove({ content: '删除' }),
     }),
     {
       properties: {
-        add: f.Addition({ title: '新增卡片' }),
+        add: f.Addition({ content: '新增卡片' }),
       },
     }
   ),
@@ -44,3 +44,11 @@ const schema = createSchema({
 ```
 
 `Index` 与 `Remove` 等操作组件会自动渲染到卡片标题 / 右上角区域。
+
+## 主题 Token
+
+可通过 `theme.components.ArrayCards` 覆写，配置方式见 [FormItem 的主题 Token](/components/form-item#主题-token)：
+
+| Token | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `itemMarginBottom` | `number` | `10` | 卡片之间的下间距 |

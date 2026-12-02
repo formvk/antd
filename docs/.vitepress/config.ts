@@ -227,6 +227,7 @@ export default defineConfig({
             { text: 'Schema 驱动与表单状态模型', link: '/guide/explanation/schema-driven' },
             { text: '阅读态 Text 渲染机制', link: '/guide/explanation/read-pretty-rendering' },
             { text: '与 formily-antd 的差异', link: '/guide/explanation/formily-diff' },
+            { text: '与 antd Form 的能力对照', link: '/guide/explanation/antd-form-diff' },
           ],
         },
       ],

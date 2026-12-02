@@ -60,7 +60,7 @@ export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode,
   if (!field) return null
   const dataSource = Array.isArray(field.value) ? field.value : []
   const prefixCls = usePrefixCls('formvk-array-cards', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls, `${prefixCls}-item`)
 
   if (!schema) throw new Error('can not found schema object')
 
@@ -116,7 +116,7 @@ export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode,
           <Card
             {...props}
             onChange={() => {}}
-            className={cls(`${prefixCls}-item`, hashId, props.className)}
+            className={cls(`${prefixCls}-item`, hashId, cssVarCls, props.className)}
             title={title}
             extra={extra}
           >
@@ -142,7 +142,7 @@ export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode,
       <Card
         {...props}
         onChange={() => {}}
-        className={cls(`${prefixCls}-item`, hashId, props.className)}
+        className={cls(`${prefixCls}-item`, hashId, cssVarCls, props.className)}
         title={props.title || field.title}
       >
         <Empty />
@@ -150,7 +150,7 @@ export const ArrayCards: ReactFC<IArrayCardsProps> = observer(({ itemSchemaMode,
     )
   }
 
-  return wrapSSR(
+  return (
     <ArrayBase>
       {renderEmpty()}
       {renderItems()}

@@ -63,3 +63,7 @@ antd 参考：[Typography.Text](https://ant.design/components/typography-cn#api)
   <Text value={undefined} />
 </Placeholder>
 ```
+
+## 主题 Token
+
+阅读态组件暂未提供组件级 token，样式直接消费 antd 主题 token（如 `fontSize`、`marginXS` 与 Tag 的颜色），通过 `ConfigProvider` 的全局 `token` 即可统一调整。

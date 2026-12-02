@@ -144,7 +144,7 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer(props => {
     ...otherTableProps
   } = props
   const prefixCls = usePrefixCls('formvk-select-table', props)
-  const [wrapSSR, hashId] = useStyle(prefixCls)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   const [searchValue, setSearchValue] = useState<string | undefined>(undefined)
   const field = useField() as any
   if (!field) return null
@@ -288,8 +288,8 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer(props => {
   // Antd rowSelection type
   const modeAsType: any = { multiple: 'checkbox', single: 'radio' }?.[mode || '']
 
-  return wrapSSR(
-    <div className={cls(prefixCls, hashId)}>
+  return (
+    <div className={cls(prefixCls, hashId, cssVarCls)}>
       {showSearch ? (
         <Search
           {...searchProps}
