@@ -23,11 +23,14 @@ form.pattern = 'editable'
 
 | 字段组件 | 阅读态组件 | 展示行为 |
 | --- | --- | --- |
-| `Input` / `TextArea` / `Password` | `TextInput` | 纯文本 |
+| `Input` / `TextArea` / `Password` / `AutoComplete` / `Mentions` / `Input.Search` / `Input.OTP` | `TextInput` | 纯文本 |
 | `InputNumber` | `TextInputNumber` | 数字，保留 `formatter` |
 | `Select` / `RadioGroup` / `CheckboxGroup` | `TextSelect` | 选项 label，多值以 Tag 展示 |
 | `TreeSelect` | `TextTreeSelect` | 节点 title |
 | `Cascader` | `TextCascader` | 路径以 `/` 连接，每个选中项以 Tag 展示 |
+| `Slider` | `TextSlider` | 单值直接展示，范围值以 `~` 连接 |
+| `Rate` | `TextRate` | 以禁用态星星展示评分 |
+| `ColorPicker` | `TextColorPicker` | 以 Tag 展示颜色值与色块 |
 | `DatePicker` / `DateRangePicker` | `TextDatePicker` / `TextDateRangePicker` | 按 `format` 格式化 |
 | `TimePicker` / `TimeRangePicker` | `TextTimePicker` / `TextTimeRangePicker` | 按 `format` 格式化 |
 

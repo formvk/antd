@@ -2,13 +2,17 @@ import type { Field } from '@formvk/core'
 import { useField } from '@formvk/react'
 import { observer, type ReactFC } from '@formvk/reactive-react'
 import { isArr, isValid, toArr } from '@formvk/shared'
-import { Popover, Space, Tag } from 'antd'
+import { Popover, Rate, Space, Tag } from 'antd'
 import type {
   CascaderProps,
+  ColorPickerProps,
   DatePickerProps,
   InputNumberProps,
   InputProps,
+  RateProps,
   SelectProps,
+  SliderRangeProps,
+  SliderSingleProps,
   TimePickerProps,
   TimeRangePickerProps,
   TreeSelectProps,
@@ -265,6 +269,46 @@ export const TextCascader: FC<PropsWithChildren<CascaderProps<any>>> = observer(
     </div>
   )
 })
+
+export const TextSlider: FC<PropsWithChildren<SliderSingleProps | SliderRangeProps>> = props => {
+  const prefixCls = usePrefixCls('form-text', props)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
+  const value = isArr(props.value) ? props.value.join('~') : props.value
+  const display = usePlaceholder(value)
+  return (
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
+      {display}
+    </div>
+  )
+}
+
+export const TextRate: FC<PropsWithChildren<RateProps>> = props => {
+  const placeholder = usePlaceholder()
+  const prefixCls = usePrefixCls('form-text', props)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
+  const content = isValid(props.value) ? (
+    <Rate disabled value={props.value} count={props.count} allowHalf={props.allowHalf} character={props.character} />
+  ) : (
+    placeholder
+  )
+  return (
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
+      {content}
+    </div>
+  )
+}
+
+export const TextColorPicker: FC<PropsWithChildren<ColorPickerProps>> = props => {
+  const placeholder = usePlaceholder()
+  const prefixCls = usePrefixCls('form-text', props)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
+  const value = isValid(props.value) ? String(props.value) : undefined
+  return (
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
+      {isValid(value) ? <Tag color={value}>{value}</Tag> : placeholder}
+    </div>
+  )
+}
 
 export const TextDatePicker: FC<PropsWithChildren<DatePickerProps>> = props => {
   const placeholder = usePlaceholder()

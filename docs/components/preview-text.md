@@ -15,11 +15,14 @@
 | 组件 | 适用字段 | 展示行为 |
 | --- | --- | --- |
 | `Text` | 通用 | 直接渲染值 |
-| `TextInput` | Input / TextArea / Password | 纯文本，保留前后缀 |
+| `TextInput` | Input / TextArea / Password / AutoComplete / Mentions / Input.Search / Input.OTP | 纯文本，保留前后缀 |
 | `TextInputNumber` | InputNumber | 纯数字，保留 `formatter` 格式化 |
 | `TextSelect` | Select / RadioGroup / CheckboxGroup | 回显选项 `label`，多值以 Tag 展示 |
 | `TextTreeSelect` | TreeSelect | 递归查找节点并展示 `title` |
 | `TextCascader` | Cascader | 级联路径以 `/` 连接，每个选中项以 Tag 展示 |
+| `TextSlider` | Slider | 单值直接展示，范围值以 `~` 连接 |
+| `TextRate` | Rate | 以禁用态星星展示评分 |
+| `TextColorPicker` | ColorPicker | 以 Tag 展示颜色值与色块 |
 | `TextDatePicker` | DatePicker | 按 `format` 格式化日期 |
 | `TextDateRangePicker` | DateRangePicker | 日期区间，以 `~` 连接 |
 | `TextTimePicker` | TimePicker | 按 `format` 格式化时间 |

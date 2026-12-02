@@ -21,11 +21,18 @@
 | ----------------------------------- | --------------------------------------- |
 | [Input](/components/input)          | 单行输入，多行使用独立的 `TextArea`     |
 | [Password](/components/password)    | 密码输入，可显示强度提示                |
+| [Input.Search](/components/search)  | 搜索输入框                              |
+| [Input.OTP](/components/otp)        | 验证码输入框                            |
 | [InputNumber](/components/input-number) | 数字输入 |
+| [AutoComplete](/components/auto-complete) | 自动完成                          |
+| [Mentions](/components/mentions)    | 提及                                    |
 | [Select](/components/select)        | 下拉选择                                |
 | [Radio](/components/radio)          | 单选框，分组使用 `RadioGroup`           |
 | [Checkbox](/components/checkbox)    | 复选框，分组使用 `CheckboxGroup`        |
 | [Switch](/components/switch)        | 开关                                    |
+| [Slider](/components/slider)        | 滑动输入条                              |
+| [Rate](/components/rate)            | 评分                                    |
+| [ColorPicker](/components/color-picker) | 颜色选择器                          |
 | [DatePicker](/components/date-picker) | 日期选择，范围使用 `DateRangePicker` |
 | [TimePicker](/components/time-picker) | 时间选择，范围使用 `TimeRangePicker` |
 | [Cascader](/components/cascader)    | 级联选择                                |
