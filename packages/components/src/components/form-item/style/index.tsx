@@ -427,7 +427,6 @@ const genFormItemStyle: GenerateStyle = token => {
         flex: 'none',
         verticalAlign: 'top',
         marginInlineEnd: margin,
-        marginBottom: 0,
       },
 
       [`${componentCls}-label`]: genLabelStyle(token),

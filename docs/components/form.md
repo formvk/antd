@@ -2,6 +2,8 @@
 
 表单容器，内部集成 `FormProvider`、`FormLayout` 与阅读态占位符上下文，并接管原生提交事件。传入 `form` 时创建独立的表单上下文；未传入时自动从父级获取表单实例。
 
+<demo react="../demos/form-playground.tsx" title="全量配置演练场" description="切换布局、尺寸、变体、交互模式、必填标记、label 对齐与反馈布局，实时作用于下方全部表单组件" />
+
 <demo react="../demos/form-basic.tsx" title="基本使用 / onAutoSubmit / onAutoSubmitFailed" description="提交成功与校验失败分别触发对应回调" />
 
 <demo react="../demos/form-component.tsx" title="component / previewTextPlaceholder" description="component 替换渲染容器，previewTextPlaceholder 控制阅读态空值" />
@@ -159,7 +161,7 @@ antd 的 `Form.useWatch` 对应「在 `observer` 组件中读取字段值」：�
 
 需要手动展示 error / warning / success / pending 时，使用 `FormItem` 的 `decoratorProps.feedbackStatus` / `feedbackText` / `feedbackIcon`：
 
-<demo react="../demos/form-item-feedback.tsx" title="feedbackStatus / feedbackText / feedbackLayout / feedbackIcon" description="通过下拉框切换 feedbackLayout，表达式会实时同步到所有字段" />
+<demo react="../demos/form-item-feedback-status.tsx" title="字段反馈状态" description="error / warning / success / pending 四种反馈状态" />
 
 ## 嵌套字段与字段路径
 

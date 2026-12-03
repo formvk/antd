@@ -3,13 +3,11 @@ import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core'
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import type { ReactFC } from '@formvk/reactive-react'
 import { useMemo } from 'react'
-import type { CSSProperties, HTMLAttributes, ReactElement } from 'react'
+import type { CSSProperties, HTMLAttributes, PropsWithChildren, ReactElement } from 'react'
 
 import { SortableItemContext, useSortableItem } from '../hooks'
 
-export interface ISortableContainerProps {
-  list: any[]
-  start?: number
+export interface ISortableRootProps {
   accessibility?: {
     container?: Element
   }
@@ -17,28 +15,53 @@ export interface ISortableContainerProps {
   onSortEnd?: (event: { oldIndex: number; newIndex: number }) => void
 }
 
+/**
+ * 拖拽上下文：只提供 DndContext，不产生额外 DOM 包裹。
+ * 用于需要把拖拽上下文放在特定容器之外（如 ArrayTable 的 tbody）的场景。
+ */
+export function SortableRoot(props: PropsWithChildren<ISortableRootProps>) {
+  const handleSortEnd = (event: DragEndEvent) => {
+    const { active, over } = event
+    if (!over) return
+    props.onSortEnd?.({
+      oldIndex: +active.id - 1,
+      newIndex: +over.id - 1,
+    })
+  }
+
+  return (
+    <DndContext accessibility={props.accessibility} onDragStart={props.onSortStart} onDragEnd={handleSortEnd}>
+      {props.children}
+    </DndContext>
+  )
+}
+
+/** 可排序项上下文：仅提供 SortableContext，不产生额外 DOM 包裹 */
+export function SortableItems(props: PropsWithChildren<{ list: any[]; start?: number }>) {
+  const start = props.start ?? 0
+  return (
+    <SortableContext items={props.list.map((_, index) => index + start + 1)} strategy={verticalListSortingStrategy}>
+      {props.children}
+    </SortableContext>
+  )
+}
+
+export interface ISortableContainerProps extends ISortableRootProps {
+  list: any[]
+  start?: number
+}
+
 export function SortableContainer<T extends HTMLAttributes<HTMLElement>>(
   Component: ReactFC<T>
 ): ReactFC<ISortableContainerProps & T> {
   return function SortableContainerComponent(props: ISortableContainerProps & T) {
     const { list, start = 0, accessibility, onSortStart, onSortEnd, ...restProps } = props
-    const handleSortEnd = (event: DragEndEvent) => {
-      const { active, over } = event
-      if (!over) return
-      const oldIndex = +active.id - 1
-      const newIndex = +over.id - 1
-      onSortEnd?.({
-        oldIndex,
-        newIndex,
-      })
-    }
-
     return (
-      <DndContext accessibility={accessibility} onDragStart={onSortStart} onDragEnd={handleSortEnd}>
-        <SortableContext items={list.map((_, index) => index + start + 1)} strategy={verticalListSortingStrategy}>
+      <SortableRoot accessibility={accessibility} onSortStart={onSortStart} onSortEnd={onSortEnd}>
+        <SortableItems list={list} start={start}>
           <Component {...(restProps as unknown as T)}>{props.children}</Component>
-        </SortableContext>
-      </DndContext>
+        </SortableItems>
+      </SortableRoot>
     )
   }
 }

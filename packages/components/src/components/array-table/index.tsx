@@ -11,11 +11,10 @@ import type { SelectProps } from 'antd/es/select'
 import type { ColumnProps, ColumnsType } from 'antd/es/table'
 import type { TableProps } from 'antd/es/table'
 import cls from 'classnames'
-import { createContext, createElement, forwardRef, useCallback, useContext, useMemo, useRef, useState } from 'react'
-import type { HTMLAttributes, ReactElement, ReactNode, Ref } from 'react'
+import { createContext, createElement, useCallback, useContext, useMemo, useRef, useState } from 'react'
+import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
-import { isComponentOf, SortableContainer, SortableElement, usePrefixCls } from '../../shared'
-import type { ISortableContainerProps } from '../../shared'
+import { isComponentOf, SortableElement, SortableItems, SortableRoot, usePrefixCls } from '../../shared'
 import { Addition, ArrayBase, ArrayBaseItem, useArray } from '../array-base'
 import type { IAdditionProps } from '../array-base'
 import { useStyle } from './style'
@@ -52,19 +51,7 @@ interface PaginationAction {
 
 const SortableRow = SortableElement(props => <tr {...props} />)
 
-const SortableBodyRaw = SortableContainer<
-  HTMLAttributes<HTMLTableSectionElement> & {
-    tbodyRef: Ref<HTMLTableSectionElement>
-  }
->((props: HTMLAttributes<HTMLTableSectionElement> & { tbodyRef: Ref<HTMLTableSectionElement> }) => {
-  const { tbodyRef, ...restProps } = props
-  return <tbody {...restProps} ref={tbodyRef} />
-})
-const SortableBody = forwardRef<
-  HTMLTableSectionElement,
-  HTMLAttributes<HTMLTableSectionElement> & ISortableContainerProps
->((props, ref) => <SortableBodyRaw {...props} tbodyRef={ref} />)
-SortableBody.displayName = 'SortableBody'
+const TableBodyRefContext = createContext<((node: HTMLTableSectionElement | null) => void) | null>(null)
 
 const isColumnComponent = (schema: Schema) => {
   return isComponentOf(schema.component, 'Column')
@@ -306,46 +293,17 @@ const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
 }
 
 const WrapperComp = (props: HTMLAttributes<HTMLTableSectionElement>) => {
-  // callback ref 落地为 state，避免渲染期读取 ref.current，同时让 accessibility.container 拿到真实节点
-  const [tbodyEl, setTbodyEl] = useState<HTMLTableSectionElement | null>(null)
+  const setTbodyEl = useContext(TableBodyRefContext)
   const field = useField<ArrayField>()
   const prefixCls = usePrefixCls('formvk-array-table')
-  const { startIndex } = useContext(PaginationContext)
+  const { startIndex = 0 } = useContext(PaginationContext)
   if (!field) return null
   const dataSource = Array.isArray(field.value) ? field.value.slice() : []
 
-  const addTdStyles = (id: number) => {
-    const node = tbodyEl?.querySelector(`.${prefixCls}-row-${id}`)
-    const helper = document.body.querySelector(`.${prefixCls}-sort-helper`)
-    if (!helper) return
-    const tds = node?.querySelectorAll('td')
-    if (!tds) return
-    requestAnimationFrame(() => {
-      helper.querySelectorAll('td').forEach((td, index) => {
-        if (tds[index]) {
-          td.style.width = getComputedStyle(tds[index]).width
-        }
-      })
-    })
-  }
-
   return (
-    <SortableBody
-      ref={setTbodyEl}
-      {...props}
-      start={startIndex}
-      list={dataSource.slice()}
-      accessibility={{
-        container: tbodyEl || undefined,
-      }}
-      onSortStart={event => {
-        addTdStyles(event.active.id as number)
-      }}
-      onSortEnd={({ oldIndex, newIndex }) => {
-        field.move(oldIndex, newIndex)
-      }}
-      className={cls(`${prefixCls}-sort-helper`, props.className)}
-    />
+    <SortableItems list={dataSource} start={startIndex}>
+      <tbody ref={setTbodyEl} {...props} className={cls(`${prefixCls}-sort-helper`, props.className)} />
+    </SortableItems>
   )
 }
 
@@ -364,6 +322,7 @@ const RowComp: ReactFC<HTMLAttributes<HTMLTableRowElement>> = props => {
 
 const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps<any>) => {
   const ref = useRef<HTMLDivElement>(null)
+  const [tbodyEl, setTbodyEl] = useState<HTMLTableSectionElement | null>(null)
   const field = useField<ArrayField>()
   const prefixCls = usePrefixCls('formvk-array-table')
   const [hashId, cssVarCls] = useStyle(prefixCls)
@@ -380,6 +339,20 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
   const defaultRowKey = (record: any) => {
     return record[indexKey]
   }
+  const addTdStyles = (id: number) => {
+    const node = tbodyEl?.querySelector(`.${prefixCls}-row-${id}`)
+    const helper = document.body.querySelector(`.${prefixCls}-sort-helper`)
+    if (!helper) return
+    const tds = node?.querySelectorAll('td')
+    if (!tds) return
+    requestAnimationFrame(() => {
+      helper.querySelectorAll('td').forEach((td, index) => {
+        if (tds[index]) {
+          td.style.width = getComputedStyle(tds[index]).width
+        }
+      })
+    })
+  }
 
   return (
     <ArrayTablePagination {...pagination} dataSource={dataSource} showPagination={showPagination}>
@@ -387,22 +360,29 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
         return (
           <div ref={ref} className={cls(prefixCls, hashId, cssVarCls)}>
             <ArrayBase>
-              <Table
-                size="small"
-                bordered
-                rowKey={defaultRowKey}
-                {...props}
-                onChange={() => {}}
-                pagination={false}
-                columns={columns}
-                dataSource={pageDataSource}
-                components={{
-                  body: {
-                    wrapper: WrapperComp as any,
-                    row: RowComp as any,
-                  },
-                }}
-              />
+              <TableBodyRefContext.Provider value={setTbodyEl}>
+                <SortableRoot
+                  onSortStart={event => addTdStyles(event.active.id as number)}
+                  onSortEnd={({ oldIndex, newIndex }) => field.move(oldIndex, newIndex)}
+                >
+                  <Table
+                    size="small"
+                    bordered
+                    rowKey={defaultRowKey}
+                    {...props}
+                    onChange={() => {}}
+                    pagination={false}
+                    columns={columns}
+                    dataSource={pageDataSource}
+                    components={{
+                      body: {
+                        wrapper: WrapperComp as any,
+                        row: RowComp as any,
+                      },
+                    }}
+                  />
+                </SortableRoot>
+              </TableBodyRefContext.Provider>
               <div style={{ marginTop: 5, marginBottom: 5 }}>{pager}</div>
               {sources.map((column, key) => {
                 //专门用来承接对Column的状态管理

@@ -13,7 +13,7 @@ export const TreeSelect: typeof AntdTreeSelect = connect(
     (props, field) => {
       return {
         ...props,
-        suffixIcon: (field as any)?.loading || (field as any)?.validating ? <LoadingOutlined /> : props.suffixIcon,
+        suffix: (field as any)?.loading || (field as any)?.validating ? <LoadingOutlined /> : props.suffix,
       }
     }
   ),

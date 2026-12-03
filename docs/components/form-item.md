@@ -15,17 +15,49 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 - 几乎所有需要 label、校验信息或统一对齐的字段，都应通过默认装饰器包裹 `FormItem`。
 - 需要在纯 JSX 中组合自定义字段、又希望复用统一的 label / 反馈布局时，直接使用 `BaseItem`。
 
-## label / tooltip / extra
+## label 与冒号
 
-<demo react="../demos/form-item-basic.tsx" title="label、colon、tooltip、extra、asterisk" description="覆盖 label 展示、冒号、提示与必填星号" />
+<demo react="../demos/form-item-label.tsx" title="label / colon" description="默认 label、隐藏冒号与隐藏 label" />
 
-## addonBefore / addonAfter 与 label 宽度
+## tooltip
 
-<demo react="../demos/form-item-addon.tsx" title="addon 与 labelAlign / labelWidth / labelWrap" description="label 前后插槽、对齐方式、固定宽度与换行" />
+<demo react="../demos/form-item-tooltip.tsx" title="tooltip / tooltipLayout / tooltipIcon" description="问号图标、文本提示与自定义图标" />
 
-## wrapper 相关属性
+## extra
 
-<demo react="../demos/form-item-width.tsx" title="wrapperAlign / wrapperWidth / wrapperWrap / fullness / inset / bordered" description="控制控件区域的对齐、宽度、换行、撑满与边框" />
+<demo react="../demos/form-item-extra.tsx" title="extra / description" description="控件下方的补充说明，未传 extra 时读取 schema.description" />
+
+## 必填星号
+
+<demo react="../demos/form-item-asterisk.tsx" title="asterisk" description="跟随 required、强制显示与强制隐藏" />
+
+## addonBefore / addonAfter
+
+<demo react="../demos/form-item-addon.tsx" title="addonBefore / addonAfter" description="label 前后插槽" />
+
+## labelAlign
+
+<demo react="../demos/form-item-label-align.tsx" title="labelAlign" description="label 左对齐与右对齐" />
+
+## labelWidth / labelWrap
+
+<demo react="../demos/form-item-label-width.tsx" title="labelWidth / labelWrap" description="固定宽度、自适应宽度与长 label 换行" />
+
+## wrapperAlign
+
+<demo react="../demos/form-item-wrapper-align.tsx" title="wrapperAlign" description="控件区域左对齐与右对齐" />
+
+## wrapperWidth / wrapperWrap
+
+<demo react="../demos/form-item-wrapper-width.tsx" title="wrapperWidth / wrapperWrap" description="控件固定宽度、自适应宽度与多选换行" />
+
+## fullness
+
+<demo react="../demos/form-item-fullness.tsx" title="fullness" description="控件区域撑满整行" />
+
+## bordered
+
+<demo react="../demos/form-item-bordered.tsx" title="bordered" description="显示或隐藏表单项边框" />
 
 ## inset 样式覆盖
 
@@ -46,15 +78,39 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
 
 ## 校验反馈
 
-<demo react="../demos/form-item-feedback.tsx" title="feedbackStatus / feedbackText / feedbackLayout / feedbackIcon" description="通过下拉框切换 feedbackLayout，表达式会实时同步到所有字段" />
+### feedbackStatus
+
+<demo react="../demos/form-item-feedback-status.tsx" title="feedbackStatus / feedbackText" description="error / warning / success / pending 四种反馈状态" />
+
+### feedbackLayout
+
+<demo react="../demos/form-item-feedback-layout.tsx" title="feedbackLayout" description="loose / terse / popover / none 四种反馈信息布局" />
+
+### feedbackIcon
+
+<demo react="../demos/form-item-feedback-icon.tsx" title="feedbackIcon" description="自定义成功与错误反馈图标" />
 
 ## gridSpan
 
 <demo react="../demos/form-item-grid-span.tsx" title="gridSpan" description="在 FormGrid 中让表单项占据多列" />
 
-## 其他布局属性
+## layout / size
 
-<demo react="../demos/form-item-advanced.tsx" title="layout / size / tooltipLayout / tooltipIcon / labelCol / labelStyle / getPopupContainer" description="单项级别的布局与样式覆盖" />
+<demo react="../demos/form-item-layout.tsx" title="layout" description="单项覆盖 vertical / inline 布局" />
+
+<demo react="../demos/form-item-size.tsx" title="size" description="单项切换 small / default / large 尺寸" />
+
+## labelCol / wrapperCol
+
+<demo react="../demos/form-item-label-col.tsx" title="labelCol / wrapperCol" description="单项级别的栅格配置" />
+
+## labelStyle / wrapperStyle
+
+<demo react="../demos/form-item-style.tsx" title="labelStyle / wrapperStyle" description="单项级别的标签与控件区域样式" />
+
+## getPopupContainer
+
+<demo react="../demos/form-item-popup-container.tsx" title="getPopupContainer" description="指定 popover 反馈的挂载节点" />
 
 ## 语义化样式
 
