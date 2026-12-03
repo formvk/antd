@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.1.0-beta.5](https://github.com/formvk/antd/compare/v1.1.0-beta.4...v1.1.0-beta.5) (2026-12-03)
+
+### Bug Fixes
+
+- **components:** 为数组操作组件添加 displayName 以支持组件识别 ([589fd70](https://github.com/formvk/antd/commit/589fd700932a068f52f0311bfad6b66d6f297232))
+
+### Features
+
+- 为数组组件新增 renderTitle 自定义标题能力 ([1d64433](https://github.com/formvk/antd/commit/1d64433a7880c638b83fa3df92bf3e8488e0efc0))
+- 新增 AutoComplete、Mentions、Search、OTP、Slider、Rate、ColorPicker 等组件及文档 ([7fe8cf3](https://github.com/formvk/antd/commit/7fe8cf383b86d85922e560404c5dfe91d4c44069))
+- 新增 Segmented 分段控制器组件并完善相关示例和样式 ([284c4c8](https://github.com/formvk/antd/commit/284c4c8d3160ac1551b5b6c08627f2a6563a7005))
+- 新增必填标记、表单变体与 Help 组件，优化阅读态回显 ([c8ee580](https://github.com/formvk/antd/commit/c8ee580fda693bd455386551c34386650c6e9702))
+- 优化表单组件阅读态与面板默认属性逻辑 ([cc63a8f](https://github.com/formvk/antd/commit/cc63a8f254ea9317dcb2434638e1255bd2f5c368))
+- 支持组件级主题 Token 与语义化样式配置 ([2c22879](https://github.com/formvk/antd/commit/2c2287980bc44cd3455cc0cef6f3ddd502d9cc61))
+- **components:** 支持数组 Schema 元组类型及越界 schema 取用策略 ([09721fd](https://github.com/formvk/antd/commit/09721fdf681521e9aed2e46ac203b3f8774008b1))
+
 # [1.1.0-beta.4](https://github.com/formvk/antd/compare/v1.1.0-beta.3...v1.1.0-beta.4) (2026-11-20)
 
 **Note:** Version bump only for package @formvk/antd-monorepo
