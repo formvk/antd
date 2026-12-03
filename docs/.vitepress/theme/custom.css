@@ -18,3 +18,20 @@
 .vp-doc .custom-block {
   border-radius: 8px;
 }
+
+/* 1. 解除外层布局的最大宽度限制 */
+:root {
+  --vp-layout-max-width: 100% !important;
+}
+
+/* 2. 关键：解除内容容器（content-container）的宽度限制 */
+.VPDoc.has-aside .content-container,
+.content-container {
+  max-width: 100% !important;
+}
+
+/* 3. 一并解除 .container 和 .content 的限制（视情况而定） */
+.VPDoc .container,
+.VPDoc .content {
+  max-width: 100% !important;
+}
