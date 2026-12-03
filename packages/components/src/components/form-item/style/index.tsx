@@ -18,10 +18,14 @@ const genSmallStyle: GenerateStyle = token => {
       },
     },
 
-    [`${componentCls}-control-content`]: {
-      ' &-component': {
+    [`${componentCls}-control`]: {
+      [`${componentCls}-control-content`]: {
         minHeight: calc(controlHeightSM).sub(4).equal(),
-        lineHeight: lineHeightSM,
+
+        [`${componentCls}-control-content-component`]: {
+          minHeight: calc(controlHeightSM).sub(4).equal(),
+          lineHeight: lineHeightSM,
+        },
       },
     },
 
@@ -32,10 +36,6 @@ const genSmallStyle: GenerateStyle = token => {
     [`${componentCls}-extra`]: {
       minHeight: calc(controlHeightSM).sub(4).equal(),
       lineHeight: calc(controlHeightSM).sub(4).equal(),
-    },
-
-    [`${componentCls}-control-content`]: {
-      minHeight: calc(controlHeightSM).sub(4).equal(),
     },
 
     [`${antCls}-input-affix-wrapper,
@@ -156,10 +156,14 @@ const genLargeStyle: GenerateStyle = token => {
       },
     },
 
-    [`${componentCls}-control-content`]: {
-      ' &-component': {
+    [`${componentCls}-control`]: {
+      [`${componentCls}-control-content`]: {
         minHeight: calc(controlHeightLG).sub(2).equal(),
-        lineHeight: lineHeightLG,
+
+        [`${componentCls}-control-content-component`]: {
+          minHeight: calc(controlHeightLG).sub(2).equal(),
+          lineHeight: lineHeightLG,
+        },
       },
     },
 
@@ -170,10 +174,6 @@ const genLargeStyle: GenerateStyle = token => {
     [`${componentCls}-extra`]: {
       minHeight: controlHeightSM,
       lineHeight: controlHeightSM,
-    },
-
-    [`${componentCls}-control-content`]: {
-      minHeight: calc(controlHeightLG).sub(2).equal(),
     },
 
     [`${antCls}-input`]: {

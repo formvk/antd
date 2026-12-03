@@ -198,25 +198,23 @@ const initialConfig: PlaygroundConfig = {
 }
 
 const configSchema = createSchema<PlaygroundConfig>({
-  layout: f.RadioGroup({
+  layout: f.Segmented({
     title: 'layout',
     enum: [
       { label: 'horizontal', value: 'horizontal' },
       { label: 'vertical', value: 'vertical' },
       { label: 'inline', value: 'inline' },
     ],
-    componentProps: { optionType: 'button', size: 'small' },
   }),
-  size: f.RadioGroup({
+  size: f.Segmented({
     title: 'size',
     enum: [
       { label: 'small', value: 'small' },
       { label: 'default', value: 'default' },
       { label: 'large', value: 'large' },
     ],
-    componentProps: { optionType: 'button', size: 'small' },
   }),
-  variant: f.RadioGroup({
+  variant: f.Segmented({
     title: 'variant',
     enum: [
       { label: 'outlined', value: 'outlined' },
@@ -224,33 +222,29 @@ const configSchema = createSchema<PlaygroundConfig>({
       { label: 'borderless', value: 'borderless' },
       { label: 'underlined', value: 'underlined' },
     ],
-    componentProps: { optionType: 'button', size: 'small' },
   }),
-  pattern: f.RadioGroup({
+  pattern: f.Segmented({
     title: 'pattern',
     enum: [
       { label: 'editable', value: 'editable' },
       { label: 'disabled', value: 'disabled' },
       { label: 'readPretty', value: 'readPretty' },
     ],
-    componentProps: { optionType: 'button', size: 'small' },
   }),
-  requiredMark: f.RadioGroup({
+  requiredMark: f.Segmented({
     title: 'requiredMark',
     enum: [
       { label: '默认', value: 'default' },
       { label: 'optional', value: 'optional' },
       { label: '隐藏', value: 'hidden' },
     ],
-    componentProps: { optionType: 'button', size: 'small' },
   }),
-  labelAlign: f.RadioGroup({
+  labelAlign: f.Segmented({
     title: 'labelAlign',
     enum: [
       { label: 'left', value: 'left' },
       { label: 'right', value: 'right' },
     ],
-    componentProps: { optionType: 'button', size: 'small' },
   }),
   labelWidth: f.InputNumber({
     title: 'labelWidth',
@@ -272,7 +266,7 @@ const configSchema = createSchema<PlaygroundConfig>({
   }),
   colon: f.Switch({ title: 'colon' }),
   labelWrap: f.Switch({ title: 'labelWrap' }),
-  feedbackLayout: f.RadioGroup({
+  feedbackLayout: f.Segmented({
     title: 'feedbackLayout',
     enum: [
       { label: 'loose', value: 'loose' },
@@ -280,7 +274,6 @@ const configSchema = createSchema<PlaygroundConfig>({
       { label: 'popover', value: 'popover' },
       { label: 'none', value: 'none' },
     ],
-    componentProps: { optionType: 'button', size: 'small' },
   }),
 })
 
@@ -298,7 +291,15 @@ const Demo = observer(() => {
   return (
     <div style={{ display: 'grid', gap: 16 }}>
       <div style={{ padding: 12, background: 'var(--vp-c-bg-soft)', borderRadius: 8 }}>
-        <SchemaForm schema={configSchema} form={configForm} component="div" layout="inline" feedbackLayout="none" />
+        <SchemaForm
+          schema={configSchema}
+          form={configForm}
+          layout="inline"
+          size="small"
+          feedbackLayout="terse"
+          labelWidth={140}
+          wrapperWidth={260}
+        />
       </div>
       <SchemaForm
         schema={schema}

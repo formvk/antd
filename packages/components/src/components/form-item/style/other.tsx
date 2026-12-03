@@ -66,6 +66,15 @@ export const genOtherStyle: GenerateStyle = token => {
           },
         },
 
+        // small 下 label 行高为 24px，把垂直间距移到 margin，
+        // 避免 label 盒子被 padding 撑到 32px，与控件高度不一致
+        [`&${componentCls}-size-small`]: {
+          [`${componentCls}-label`]: {
+            paddingBottom: 0,
+            marginBottom: paddingXS,
+          },
+        },
+
         [`${antCls}-label`]: {
           minHeight: calc(controlHeight).sub(10).equal(),
           lineHeight,
