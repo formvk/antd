@@ -23,7 +23,7 @@ const schema = createSchema<FormValues>({
   }),
   remember: f.Checkbox({
     title: ' ',
-    componentProps: { children: '记住我' },
+    content: '记住我',
   }),
 })
 

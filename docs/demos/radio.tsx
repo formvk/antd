@@ -33,7 +33,7 @@ const schema = createSchema<FormValues>({
   }),
   single: f.Radio({
     title: '单个 Radio（布尔值）',
-    componentProps: { children: '同意协议' },
+    content: '同意协议',
   }),
 })
 

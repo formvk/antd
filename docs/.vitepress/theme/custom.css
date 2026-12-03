@@ -19,6 +19,13 @@
   border-radius: 8px;
 }
 
+/* VitePress 的 .vp-doc ul 会覆盖 antd Rate 的列表重置，导致额外内边距、外边距和列表符号 */
+.vp-doc .ant-rate {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* 1. 解除外层布局的最大宽度限制 */
 :root {
   --vp-layout-max-width: 100% !important;

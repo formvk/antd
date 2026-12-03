@@ -70,7 +70,7 @@ const schema = createSchema<FormValues>({
   }),
   agreement: f.Checkbox({
     title: ' ',
-    componentProps: { children: '我已阅读并同意相关协议' },
+    content: '我已阅读并同意相关协议',
     validator: value => (value ? undefined : '请先同意协议'),
   }),
 })

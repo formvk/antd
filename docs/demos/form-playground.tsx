@@ -181,6 +181,9 @@ interface PlaygroundConfig {
   wrapperWidth?: number | null
   colon?: boolean
   labelWrap?: boolean
+  bordered?: boolean
+  inset?: boolean
+  direction?: 'ltr' | 'rtl'
   feedbackLayout?: FeedbackLayout
 }
 
@@ -192,8 +195,12 @@ const initialConfig: PlaygroundConfig = {
   requiredMark: 'default',
   labelAlign: 'right',
   labelWidth: 120,
+  wrapperWidth: 500,
   colon: true,
   labelWrap: false,
+  bordered: true,
+  inset: false,
+  direction: 'ltr',
   feedbackLayout: 'loose',
 }
 
@@ -246,26 +253,35 @@ const configSchema = createSchema<PlaygroundConfig>({
       { label: 'right', value: 'right' },
     ],
   }),
-  labelWidth: f.InputNumber({
+  labelWidth: f.Slider({
     title: 'labelWidth',
     componentProps: {
-      min: 0,
-      allowClear: true,
-      placeholder: 'auto',
-      style: { width: 100 },
+      min: 60,
+      max: 200,
+      step: 20,
+      style: { width: 120 },
     },
   }),
-  wrapperWidth: f.InputNumber({
+  wrapperWidth: f.Slider({
     title: 'wrapperWidth',
     componentProps: {
-      min: 0,
-      allowClear: true,
-      placeholder: 'auto',
-      style: { width: 100 },
+      min: 150,
+      max: 800,
+      step: 50,
+      style: { width: 180 },
     },
   }),
   colon: f.Switch({ title: 'colon' }),
   labelWrap: f.Switch({ title: 'labelWrap' }),
+  bordered: f.Switch({ title: 'bordered' }),
+  inset: f.Switch({ title: 'inset' }),
+  direction: f.Segmented({
+    title: 'direction',
+    enum: [
+      { label: 'ltr', value: 'ltr' },
+      { label: 'rtl', value: 'rtl' },
+    ],
+  }),
   feedbackLayout: f.Segmented({
     title: 'feedbackLayout',
     enum: [
@@ -313,6 +329,9 @@ const Demo = observer(() => {
         labelWidth={config.labelWidth ?? undefined}
         wrapperWidth={config.wrapperWidth ?? undefined}
         labelWrap={config.labelWrap}
+        bordered={config.bordered}
+        inset={config.inset}
+        direction={config.direction}
         feedbackLayout={config.feedbackLayout}
       />
     </div>

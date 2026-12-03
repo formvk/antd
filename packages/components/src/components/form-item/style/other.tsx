@@ -290,18 +290,6 @@ export const genOtherStyle: GenerateStyle = token => {
         marginBottom: 8,
       },
 
-      '&-fullness': {
-        [`> ${componentCls}-control`]: {
-          [`> ${componentCls}-control-content`]: {
-            [`> ${componentCls}-control-content-component`]: {
-              '> *:first-child': {
-                width: '100%',
-              },
-            },
-          },
-        },
-      },
-
       '&-inset': {
         borderRadius,
         border: `1px solid ${colorBorder}`,
@@ -311,10 +299,16 @@ export const genOtherStyle: GenerateStyle = token => {
         [`${antCls}-input-number,
           ${antCls}-picker,
           ${antCls}-select,
+          ${antCls}-mentions,
+          ${antCls}-color-picker-trigger,
           ${antCls}-input-affix-wrapper,
           ${antCls}-input`]: {
           border: 'none !important',
           boxShadow: 'none !important',
+        },
+
+        [`${antCls}-color-picker-trigger`]: {
+          background: 'transparent',
         },
 
         [`${antCls}-input-number-actions`]: {
@@ -352,9 +346,15 @@ export const genOtherStyle: GenerateStyle = token => {
           ${antCls}-input-affix-wrapper,
           ${antCls}-picker,
           ${antCls}-select,
+          ${antCls}-mentions,
+          ${antCls}-color-picker-trigger,
           ${antCls}-input`]: {
           border: 'none !important',
           boxShadow: 'none !important',
+        },
+
+        [`${antCls}-color-picker-trigger`]: {
+          background: 'transparent',
         },
 
         [`${antCls}-input-number-actions`]: {
@@ -421,7 +421,6 @@ export const genOtherStyle: GenerateStyle = token => {
           [`${componentCls}-control-content-component`]: {
             width: '100%',
             minHeight: controlHeight,
-            lineHeight: controlHeight,
 
             [`&-has-feedback-icon`]: {
               flex: 1,

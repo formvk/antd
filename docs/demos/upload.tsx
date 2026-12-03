@@ -39,10 +39,10 @@ const schema = createSchema<FormValues>({
   }),
   picture: f.Upload({
     title: '图片卡片',
+    content: <Button type="text">+</Button>,
     componentProps: {
       beforeUpload: () => false,
       listType: 'picture-card',
-      children: <Button type="text">+</Button>,
     },
   }),
 })

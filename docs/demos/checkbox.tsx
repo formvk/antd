@@ -31,7 +31,7 @@ const schema = createSchema<FormValues>({
   }),
   single: f.Checkbox({
     title: '单个 Checkbox（布尔值）',
-    componentProps: { children: '订阅通知' },
+    content: '订阅通知',
   }),
 })
 
