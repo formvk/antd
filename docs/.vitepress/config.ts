@@ -186,6 +186,7 @@ export default defineConfig({
       { text: '指南', link: '/guide/install' },
       { text: '组件', link: '/components/' },
       { text: '容器', link: '/containers/' },
+      { text: 'API', link: '/api/hooks' },
       { text: '内核', link: 'https://formvk.github.io/core/' },
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/formvk/antd' }],
@@ -312,6 +313,15 @@ export default defineConfig({
             { text: '弹窗表单', link: '/containers/popup' },
             { text: 'CrudTable', link: '/containers/crud-table' },
             { text: '表格渲染器', link: '/containers/renders' },
+          ],
+        },
+      ],
+      '/api/': [
+        {
+          text: 'API',
+          items: [
+            { text: 'Hooks', link: '/api/hooks' },
+            { text: 'Shared 工具与类型', link: '/api/shared' },
           ],
         },
       ],
