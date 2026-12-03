@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.1.0-beta.6](https://github.com/formvk/antd/compare/v1.1.0-beta.5...v1.1.0-beta.6) (2026-12-03)
+
+### Features
+
+- 新增 shared 模块导出并补充 API 文档 ([92bc9c4](https://github.com/formvk/antd/commit/92bc9c4ab900604d22802483f48fede590885241))
+
 # [1.1.0-beta.5](https://github.com/formvk/antd/compare/v1.1.0-beta.4...v1.1.0-beta.5) (2026-12-03)
 
 ### Bug Fixes
