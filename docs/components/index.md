@@ -29,6 +29,7 @@
 | [Select](/components/select)        | 下拉选择                                |
 | [Radio](/components/radio)          | 单选框，分组使用 `RadioGroup`           |
 | [Checkbox](/components/checkbox)    | 复选框，分组使用 `CheckboxGroup`        |
+| [Segmented](/components/segmented)  | 分段控制器                              |
 | [Switch](/components/switch)        | 开关                                    |
 | [Slider](/components/slider)        | 滑动输入条                              |
 | [Rate](/components/rate)            | 评分                                    |
@@ -61,6 +62,7 @@
 | [FormTab](/components/form-tab)         | 标签页布局          |
 | [FormCollapse](/components/form-collapse) | 折叠面板布局      |
 | [FormStep](/components/form-step)       | 分步表单            |
+| [EllipsisText](/components/ellipsis-text) | 单行省略文本，溢出时 Tooltip 展示完整内容 |
 
 ::: tip
 弹窗表单与 CRUD 表格由容器提供：见 [弹窗表单](/containers/popup) 与 [CrudTable](/containers/crud-table)。

@@ -36,13 +36,16 @@ export const Form: FC<PropsWithChildren<FormProps>> = ({
     if (!scrollToFirstError) return
     requestAnimationFrame(() => {
       const errorHelp = container.querySelector<HTMLElement>('[data-formvk-help="error"]:not([aria-hidden="true"])')
-      if (!errorHelp) return
+      // popover 模式下帮助信息渲染在弹出层，容器内找不到，回退到带错误状态的字段节点
+      const errorTarget =
+        errorHelp ?? container.querySelector<HTMLElement>('[data-formvk-item][data-formvk-feedback="error"]')
+      if (!errorTarget) return
       const { focus, ...options } = typeof scrollToFirstError === 'object' ? scrollToFirstError : {}
       // 默认滚动错误提示的父节点：FormItem 下为控件容器，自定义组件下为组件自身容器
-      const scrollTarget = errorHelp.parentElement ?? errorHelp
+      const scrollTarget = errorHelp ? (errorHelp.parentElement ?? errorHelp) : errorTarget
       scrollTarget.scrollIntoView({ block: 'center', behavior: 'smooth', ...options })
       if (focus) {
-        const focusContainer = errorHelp.closest<HTMLElement>('[data-formvk-item]') ?? errorHelp.parentElement
+        const focusContainer = errorTarget.closest<HTMLElement>('[data-formvk-item]') ?? errorTarget
         focusContainer?.querySelector<HTMLElement>('input, textarea, select, [tabindex]')?.focus()
       }
     })

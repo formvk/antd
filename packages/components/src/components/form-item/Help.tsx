@@ -2,7 +2,7 @@ import cls from 'classnames'
 import { useState } from 'react'
 import type { CSSProperties, FC, ReactNode } from 'react'
 
-import { usePrefixCls } from '../../shared'
+import { usePrefixCls } from '../../hooks'
 import { useHelpStyle } from './style/help'
 
 export interface IHelpProps {
@@ -23,7 +23,7 @@ export interface IHelpProps {
 export const Help: FC<IHelpProps> = props => {
   const resolvedPrefixCls = usePrefixCls('formvk-item', { prefixCls: props.prefixCls })
   const [hashId, cssVarCls] = useHelpStyle(resolvedPrefixCls, `${resolvedPrefixCls}-help`)
-  // 记录上一次非空文本，用于收起动画期间继续展示
+  // 记住上一次非空文本：收起动画期间仍展示原内容，按条件调整 state 不会形成循环
   const [lastText, setLastText] = useState<ReactNode>(props.text)
   if (props.text && props.text !== lastText) {
     setLastText(props.text)

@@ -4,8 +4,7 @@ import cls from 'classnames'
 import { createElement, useContext, useMemo } from 'react'
 import type { CSSProperties, ElementType, FC, FormEventHandler, PropsWithChildren, ReactNode } from 'react'
 
-import { FormLayoutDeepContext, FormLayoutShallowContext, useFormDeepLayout } from '../../hooks'
-import { usePrefixCls } from '../../shared'
+import { FormLayoutDeepContext, FormLayoutShallowContext, useFormDeepLayout, usePrefixCls } from '../../hooks'
 import type { IFormSemanticClassNames, IFormSemanticStyles } from './semantic'
 import { mergeFormClassNames, mergeFormStyles, stripFormSemanticRoot } from './semantic'
 import { useResponsiveFormLayout } from './useResponsiveFormLayout'
@@ -132,6 +131,37 @@ export {
   useFormShallowLayout,
 } from '../../hooks'
 
+// shallow 模式下允许透传给子级的表单级配置，undefined 视为未设置
+const SHALLOW_LAYOUT_KEYS: (keyof IFormLayoutProps)[] = [
+  'size',
+  'colon',
+  'requiredMark',
+  'variant',
+  'labelAlign',
+  'labelWidth',
+  'labelWrap',
+  'labelCol',
+  'wrapperWidth',
+  'wrapperWrap',
+  'wrapperCol',
+  'feedbackLayout',
+  'tooltipLayout',
+  'tooltipIcon',
+  'bordered',
+  'fullness',
+  'inset',
+]
+
+const pickShallowLayout = (props: IFormLayoutProps): Partial<IFormLayoutContext> => {
+  const result: Partial<IFormLayoutContext> = {}
+  SHALLOW_LAYOUT_KEYS.forEach(key => {
+    if (props[key] !== undefined) {
+      Object.assign(result, { [key]: props[key] })
+    }
+  })
+  return result
+}
+
 export const FormLayout: FC<PropsWithChildren<IFormLayoutProps>> = ({
   shallow = true,
   children,
@@ -159,21 +189,9 @@ export const FormLayout: FC<PropsWithChildren<IFormLayoutProps>> = ({
     props.classNames?.root
   )
   const newDeepLayout = useMemo(() => {
-    const layout: IFormLayoutContext = shallow ? { ...deepLayout } : { ...deepLayout, ...props }
-    if (shallow) {
-      if (props.size) {
-        layout.size = props.size
-      }
-      if (props.colon) {
-        layout.colon = props.colon
-      }
-      if (props.requiredMark !== undefined) {
-        layout.requiredMark = props.requiredMark
-      }
-      if (props.variant !== undefined) {
-        layout.variant = props.variant
-      }
-    }
+    const layout: IFormLayoutContext = shallow
+      ? { ...deepLayout, ...pickShallowLayout(props) }
+      : { ...deepLayout, ...props }
     // root 只作用于表单根节点；其余语义部位通过 deep context 下发给字段，嵌套布局逐层合并
     layout.classNames = mergeFormClassNames(deepLayout.classNames, stripFormSemanticRoot(props.classNames))
     layout.styles = mergeFormStyles(deepLayout.styles, stripFormSemanticRoot(props.styles))

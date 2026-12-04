@@ -3,7 +3,7 @@ import { createForm, createSchema } from '@formvk/react'
 import { Button, Space } from 'antd'
 import { useState } from 'react'
 
-import { f } from '@/form-components'
+import { DemoOutput, f } from '@/form-components'
 
 interface ProfileValues {
   name?: string
@@ -65,20 +65,7 @@ const Demo = () => {
         </Button>
         <Button onClick={() => setOutput(JSON.stringify(form.values, null, 2))}>读取 values</Button>
       </Space>
-      {output ? (
-        <pre
-          style={{
-            margin: 0,
-            padding: 12,
-            borderRadius: 6,
-            background: 'var(--vp-c-bg-soft, #f5f5f5)',
-            fontSize: 12,
-            whiteSpace: 'pre-wrap',
-          }}
-        >
-          {output}
-        </pre>
-      ) : null}
+      {output ? <DemoOutput>{output}</DemoOutput> : null}
     </div>
   )
 }

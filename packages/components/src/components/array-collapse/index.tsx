@@ -9,8 +9,9 @@ import type { CollapseProps } from 'antd/es/collapse'
 import cls from 'classnames'
 import { useEffect, useState } from 'react'
 
+import { usePrefixCls } from '../../hooks'
 import type { ArrayItemSchemaMode, ArrayTitleRender } from '../../shared'
-import { getArrayItemSchema, isComponentOf, usePrefixCls } from '../../shared'
+import { getArrayItemSchema, isComponentOf } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import { useStyle } from './style'
 
@@ -69,20 +70,22 @@ const insertActiveKeys = (activeKeys: string[], index: number) => {
 const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
   const { itemSchemaMode, renderTitle, ...restProps } = props
   const field = useField<ArrayField>()
-  if (!field) return null
-  const dataSource = Array.isArray(field.value) ? field.value : []
-  const [activeKeys, setActiveKeys] = useState<string[]>(() =>
-    takeDefaultActiveKeys(field, props.defaultOpenPanelCount ?? 5)
-  )
   const schema = useFieldSchema()
   const prefixCls = usePrefixCls('formvk-array-collapse', props)
   const [hashId, cssVarCls] = useStyle(prefixCls, `${prefixCls}-item`)
+  // Hook 必须在 early return 之前调用，保证渲染间调用顺序一致
+  const dataSource = Array.isArray(field?.value) ? field.value : []
+  const defaultOpenPanelCount = props.defaultOpenPanelCount ?? 5
+  const [activeKeys, setActiveKeys] = useState<string[]>(() =>
+    field ? takeDefaultActiveKeys(field, defaultOpenPanelCount) : []
+  )
 
   useEffect(() => {
-    if (!field.modified && dataSource.length) {
-      setActiveKeys(takeDefaultActiveKeys(field, props.defaultOpenPanelCount ?? 5))
+    if (field && !field.modified && dataSource.length) {
+      setActiveKeys(takeDefaultActiveKeys(field, defaultOpenPanelCount))
     }
-  }, [dataSource.length, field, props.defaultOpenPanelCount])
+  }, [dataSource.length, field, defaultOpenPanelCount])
+  if (!field) return null
   if (!schema) throw new Error('can not found schema object')
 
   const renderAddition = () => {
@@ -115,12 +118,10 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
           const items = getArrayItemSchema(schema.items, index, itemSchemaMode)
 
           if (!items) return []
-          const panelProps = field.query(`${field.address}.${index}`).get('componentProps')
-          const panelSchemaProps = items.get('componentProps') || {}
+          // componentProps 统一从数组项的 schema 读取，字段查询结果与之同源
+          const panelProps = items.get('componentProps') || {}
           const header = () => {
-            const headerText = renderTitle
-              ? renderTitle(field, index)
-              : panelProps?.header || panelSchemaProps.header || field.title
+            const headerText = renderTitle ? renderTitle(field, index) : panelProps.header || field.title
 
             const path = field.address.concat(index)
             const errors = field.form.queryFeedbacks({
@@ -139,7 +140,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
                   onlyRenderProperties
                 />
                 {errors.length ? (
-                  <Badge size="small" className="errors-badge" count={errors.length}>
+                  <Badge size="small" count={errors.length}>
                     {headerText}
                   </Badge>
                 ) : (
@@ -151,7 +152,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
 
           const extra = (
             <ArrayBaseItem index={index} record={item}>
-              {panelProps?.extra}
+              {panelProps.extra}
               <RecursionField
                 schema={items}
                 name={index}
@@ -178,7 +179,6 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
           // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
           return [
             {
-              ...panelSchemaProps,
               ...panelProps,
               forceRender: true,
               key: String(field.getRecordKey(index)),

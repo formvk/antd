@@ -3,7 +3,7 @@ import { createForm, createSchema } from '@formvk/react'
 import { Button } from 'antd'
 import { useState } from 'react'
 
-import { f } from '@/form-components'
+import { DemoOutput, f } from '@/form-components'
 
 const residences = [
   {
@@ -95,20 +95,7 @@ const Demo = () => {
         wrapperCol={14}
         onAutoSubmit={values => setResult(JSON.stringify(values))}
       />
-      {result ? (
-        <pre
-          style={{
-            margin: 0,
-            padding: 12,
-            borderRadius: 6,
-            background: 'var(--vp-c-bg-soft, #f5f5f5)',
-            fontSize: 12,
-            whiteSpace: 'pre-wrap',
-          }}
-        >
-          {result}
-        </pre>
-      ) : null}
+      {result ? <DemoOutput>{result}</DemoOutput> : null}
     </div>
   )
 }

@@ -1,7 +1,7 @@
-import { LoadingOutlined } from '@ant-design/icons'
 import { connect, mapProps, mapReadPretty } from '@formvk/react'
 import { TreeSelect as AntdTreeSelect } from 'antd'
 
+import { mapLoadingSuffix } from '../../shared'
 import { TextTreeSelect } from '../preview-text'
 
 export const TreeSelect: typeof AntdTreeSelect = connect(
@@ -10,12 +10,7 @@ export const TreeSelect: typeof AntdTreeSelect = connect(
     {
       dataSource: 'treeData',
     },
-    (props, field) => {
-      return {
-        ...props,
-        suffix: (field as any)?.loading || (field as any)?.validating ? <LoadingOutlined /> : props.suffix,
-      }
-    }
+    mapLoadingSuffix
   ),
   mapReadPretty(TextTreeSelect)
 )

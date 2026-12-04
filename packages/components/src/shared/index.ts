@@ -1,4 +1,3 @@
-export * from '../hooks'
 export * from './array'
 export * from './component'
 export * from './component-token'

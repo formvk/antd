@@ -1,6 +1,6 @@
 import { connect, mapReadPretty } from '@formvk/react'
 import type { ReactFC } from '@formvk/reactive-react'
-import { Input } from 'antd'
+import { Input, theme } from 'antd'
 import type { PasswordProps } from 'antd/es/input'
 import type { CSSProperties } from 'react'
 
@@ -13,12 +13,13 @@ export interface IPasswordProps extends PasswordProps {
 
 export const Password: ReactFC<IPasswordProps> = connect((props: IPasswordProps) => {
   const { value, className, checkStrength, ...others } = props
+  const { token } = theme.useToken()
   const blockStyle: CSSProperties = {
     position: 'absolute',
     zIndex: 1,
     height: 8,
     top: 0,
-    background: '#fff',
+    background: token.colorBgContainer,
     width: 1,
     transform: 'translate(-50%, 0)',
   }
@@ -31,7 +32,7 @@ export const Password: ReactFC<IPasswordProps> = connect((props: IPasswordProps)
             return (
               <div
                 style={{
-                  background: '#e0e0e0',
+                  background: token.colorFillSecondary,
                   marginBottom: 3,
                   position: 'relative',
                 }}
@@ -43,7 +44,7 @@ export const Password: ReactFC<IPasswordProps> = connect((props: IPasswordProps)
                 <div
                   style={{
                     position: 'relative',
-                    backgroundImage: '-webkit-linear-gradient(left, #ff5500, #ff9300)',
+                    backgroundImage: `-webkit-linear-gradient(left, ${token.colorWarning}, ${token.colorWarningBorder})`,
                     transition: 'all 0.35s ease-in-out',
                     height: 8,
                     width: '100%',

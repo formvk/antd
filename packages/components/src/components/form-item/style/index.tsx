@@ -1,7 +1,6 @@
 import { genStyleHook } from '../../../shared'
 import type { GenerateStyle } from '../../../shared'
 import { getAnimationStyle } from './animation'
-import { getGridStyle } from './grid'
 import { genOtherStyle } from './other'
 
 const genSmallStyle: GenerateStyle = token => {
@@ -465,7 +464,7 @@ const genFormItemStyle: GenerateStyle = token => {
 export const useStyle = genStyleHook(
   'FormItem',
   token => {
-    return [genFormItemStyle(token), getAnimationStyle(token), genOtherStyle(token), getGridStyle(token)]
+    return [genFormItemStyle(token), getAnimationStyle(token), genOtherStyle(token)]
   },
   token => ({
     labelRequiredMarkColor: token.colorError,

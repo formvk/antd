@@ -4,7 +4,7 @@ import { DatePicker } from 'antd'
 import dayjs from 'dayjs'
 import { useState } from 'react'
 
-import { f } from '@/form-components'
+import { DemoOutput, f } from '@/form-components'
 
 // 表单里存时间戳，控件需要 Dayjs：相当于 antd 的 getValueProps + normalize
 const TimestampDatePicker = connect(
@@ -43,19 +43,7 @@ const Demo = () => {
         layout="vertical"
         onAutoSubmit={values => setResult(JSON.stringify(values))}
       />
-      {result ? (
-        <pre
-          style={{
-            margin: 0,
-            padding: 12,
-            borderRadius: 6,
-            background: 'var(--vp-c-bg-soft, #f5f5f5)',
-            fontSize: 12,
-          }}
-        >
-          {result}
-        </pre>
-      ) : null}
+      {result ? <DemoOutput>{result}</DemoOutput> : null}
     </div>
   )
 }

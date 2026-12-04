@@ -56,10 +56,10 @@ antd 参考：[Form](https://ant.design/components/form-cn#api) 的布局相关�
 | `variant` | `'outlined' \| 'filled' \| 'borderless' \| 'underlined'` | `'outlined'` | 控件变体，经 `ConfigProvider` 下发给表单内所有 antd 控件 |
 | `labelAlign` | `'right' \| 'left' \| 'start' \| 'end'` 及数组 | `'right'` | label 对齐方式，`start` / `end` 跟随 LTR / RTL 方向 |
 | `labelWrap` | `boolean` | `false` | label 是否可换行 |
-| `labelWidth` | `number` | — | label 固定宽度 |
+| `labelWidth` | `number \| string` | — | label 固定宽度 |
 | `labelCol` | `number \| ColProps` 及数组 | — | label 栅格配置；数字等价于 `span`，对象支持 `span` / `offset` / `flex` / `order` 与响应式断点 |
 | `wrapperAlign` | `'right' \| 'left'` 及数组 | `'left'` | 控件对齐方式 |
-| `wrapperWidth` | `number` | — | 控件固定宽度 |
+| `wrapperWidth` | `number \| string` | — | 控件固定宽度 |
 | `wrapperCol` | `number \| ColProps` 及数组 | — | 控件栅格配置；数字等价于 `span` |
 | `classNames` | `{ root?, label?, content?, help?, helpItem?, extra? }` | — | 语义化类名，`root` 作用于根节点，其余下发给子字段 |
 | `styles` | `{ root?, label?, content?, help?, helpItem?, extra? }` | — | 语义化样式，字段级同名配置可覆盖 |

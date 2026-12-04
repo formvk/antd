@@ -3,7 +3,7 @@ import { Radio as AntdRadio } from 'antd'
 
 import { TextSelect } from '../preview-text'
 
-export const InternalRadio: typeof AntdRadio = connect(
+export const Radio: typeof AntdRadio = connect(
   AntdRadio,
   mapProps({
     value: 'checked',
@@ -20,5 +20,3 @@ const Group = connect(
 )
 
 export const RadioGroup = Group
-
-export const Radio = InternalRadio

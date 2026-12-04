@@ -2,7 +2,7 @@ import { SchemaForm } from '@formvk/antd'
 import { FormConsumer, createForm, createSchema } from '@formvk/react'
 import { useState } from 'react'
 
-import { f } from '@/form-components'
+import { DemoOutput, f } from '@/form-components'
 
 const dataSource = [
   { key: 1, name: 'Alice', age: 24 },
@@ -66,18 +66,7 @@ const Demo = () => {
   return (
     <SchemaForm schema={schema} form={form}>
       <FormConsumer>
-        {({ form: consumerForm }) => (
-          <pre
-            style={{
-              margin: 0,
-              padding: 12,
-              background: 'var(--vp-c-bg-soft, #f6f8fa)',
-              borderRadius: 8,
-            }}
-          >
-            {JSON.stringify(consumerForm.values, null, 2)}
-          </pre>
-        )}
+        {({ form: consumerForm }) => <DemoOutput>{JSON.stringify(consumerForm.values, null, 2)}</DemoOutput>}
       </FormConsumer>
     </SchemaForm>
   )

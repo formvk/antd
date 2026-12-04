@@ -1,62 +1,68 @@
+// 文件占位图标使用内联 SVG，避免依赖外链图片导致离线环境不可用
+const createFileIcon = (label: string, color: string) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="2" width="28" height="36" rx="4" fill="${color}"/><text x="20" y="25" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#fff" text-anchor="middle">${label}</text></svg>`
+  )}`
+
 export const UPLOAD_PLACEHOLDER = [
   {
     ext: /\.docx$/i,
-    icon: '//img.alicdn.com/tfs/TB1n8jfr1uSBuNjy1XcXXcYjFXa-200-200.png',
+    icon: createFileIcon('DOC', '#2b579a'),
   },
   {
     ext: /\.pptx$/i,
-    icon: '//img.alicdn.com/tfs/TB1ItgWr_tYBeNjy1XdXXXXyVXa-200-200.png',
+    icon: createFileIcon('PPT', '#d24726'),
   },
   {
     ext: /\.jpe?g$/i,
-    icon: '//img.alicdn.com/tfs/TB1wrT5r9BYBeNjy0FeXXbnmFXa-200-200.png',
+    icon: createFileIcon('JPG', '#1a936f'),
   },
   {
     ext: /\.pdf$/i,
-    icon: '//img.alicdn.com/tfs/TB1GwD8r9BYBeNjy0FeXXbnmFXa-200-200.png',
+    icon: createFileIcon('PDF', '#d93025'),
   },
   {
     ext: /\.png$/i,
-    icon: '//img.alicdn.com/tfs/TB1BHT5r9BYBeNjy0FeXXbnmFXa-200-200.png',
+    icon: createFileIcon('PNG', '#1a936f'),
   },
   {
     ext: /\.eps$/i,
-    icon: '//img.alicdn.com/tfs/TB1G_iGrVOWBuNjy0FiXXXFxVXa-200-200.png',
+    icon: createFileIcon('EPS', '#6b4fa0'),
   },
   {
     ext: /\.ai$/i,
-    icon: '//img.alicdn.com/tfs/TB1B2cVr_tYBeNjy1XdXXXXyVXa-200-200.png',
+    icon: createFileIcon('AI', '#ff9a00'),
   },
   {
     ext: /\.gif$/i,
-    icon: '//img.alicdn.com/tfs/TB1DTiGrVOWBuNjy0FiXXXFxVXa-200-200.png',
+    icon: createFileIcon('GIF', '#1a936f'),
   },
   {
     ext: /\.svg$/i,
-    icon: '//img.alicdn.com/tfs/TB1uUm9rY9YBuNjy0FgXXcxcXXa-200-200.png',
+    icon: createFileIcon('SVG', '#ffb300'),
   },
   {
     ext: /\.xlsx?$/i,
-    icon: '//img.alicdn.com/tfs/TB1any1r1OSBuNjy0FdXXbDnVXa-200-200.png',
+    icon: createFileIcon('XLS', '#217346'),
   },
   {
     ext: /\.psd?$/i,
-    icon: '//img.alicdn.com/tfs/TB1_nu1r1OSBuNjy0FdXXbDnVXa-200-200.png',
+    icon: createFileIcon('PSD', '#001e36'),
   },
   {
     ext: /\.(wav|aif|aiff|au|mp1|mp2|mp3|ra|rm|ram|mid|rmi)$/i,
-    icon: '//img.alicdn.com/tfs/TB1jPvwr49YBuNjy0FfXXXIsVXa-200-200.png',
+    icon: createFileIcon('AUD', '#8e44ad'),
   },
   {
     ext: /\.(avi|wmv|mpg|mpeg|vob|dat|3gp|mp4|mkv|rm|rmvb|mov|flv)/i,
-    icon: '//img.alicdn.com/tfs/TB1FrT5r9BYBeNjy0FeXXbnmFXa-200-200.png',
+    icon: createFileIcon('VID', '#c0392b'),
   },
   {
     ext: /\.(zip|rar|arj|z|gz|iso|jar|ace|tar|uue|dmg|pkg|lzh|cab)$/i,
-    icon: '//img.alicdn.com/tfs/TB10jmfr29TBuNjy0FcXXbeiFXa-200-200.png',
+    icon: createFileIcon('ZIP', '#7f8c8d'),
   },
   {
     ext: /\.[^.]+/i,
-    icon: '//img.alicdn.com/tfs/TB10.R4r3mTBuNjy1XbXXaMrVXa-200-200.png',
+    icon: createFileIcon('FILE', '#95a5a6'),
   },
 ]

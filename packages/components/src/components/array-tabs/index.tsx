@@ -32,7 +32,7 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
   const errors = field.errors.filter(error => error.address?.includes(`${field.address}.${props.index}`))
   if (errors.length) {
     return (
-      <Badge size="small" className="errors-badge" count={errors.length}>
+      <Badge size="small" count={errors.length}>
         {tab}
       </Badge>
     )

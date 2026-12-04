@@ -9,10 +9,10 @@ import { Button } from 'antd'
 import type { ButtonProps } from 'antd/es/button'
 import cls from 'classnames'
 import { useMemo } from 'react'
-import type { FC, HTMLAttributes, Ref } from 'react'
+import type { CSSProperties, FC, HTMLAttributes, Ref } from 'react'
 
-import { ArrayBaseContext, ItemContext, useArray, useIndex } from '../../hooks'
-import { SortableHandle, usePrefixCls } from '../../shared'
+import { ArrayBaseContext, ItemContext, useArray, useIndex, usePrefixCls } from '../../hooks'
+import { SortableHandle } from '../../shared'
 import { useStyle } from './style'
 
 export interface IAdditionProps extends ButtonProps {
@@ -35,6 +35,13 @@ type CopyProps = CommonProps & {
    * 提供后不再自动处理 recordKey，需要由返回值保证 key 唯一。
    */
   copyRecord?: (record: any, index: number) => any
+}
+
+// Copy / Remove / MoveUp / MoveDown 共用的紧凑文本按钮样式
+const ACTION_BUTTON_STYLE: CSSProperties = {
+  padding: '0 0 0 6px',
+  width: 'auto',
+  height: 'auto',
 }
 
 export interface IArrayBaseProps {
@@ -109,7 +116,7 @@ export const Index: FC<HTMLAttributes<HTMLSpanElement>> = props => {
   const prefixCls = usePrefixCls('formvk-array-base')
   const [hashId, cssVarCls] = useStyle(prefixCls)
   return (
-    <span {...props} className={cls(`${prefixCls}-index`, hashId, cssVarCls)}>
+    <span {...props} className={cls(`${prefixCls}-index`, hashId, cssVarCls, props.className)}>
       #{(index || 0) + 1}.
     </span>
   )
@@ -129,7 +136,7 @@ export const Addition = observer<IAdditionProps>(
         type="dashed"
         block
         {...props}
-        disabled={self?.disabled}
+        disabled={self?.disabled || array.props?.disabled}
         className={cls(`${prefixCls}-addition`, hashId, cssVarCls, props.className)}
         onClick={e => {
           if (array.props?.disabled) return
@@ -167,13 +174,8 @@ export const Copy = observer<CopyProps & { ref?: Ref<HTMLButtonElement> }, { for
       <Button
         type="text"
         {...restProps}
-        style={{
-          padding: '0 0 0 6px',
-          width: 'auto',
-          height: 'auto',
-          ...props.style,
-        }}
-        disabled={self?.disabled}
+        style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
+        disabled={self?.disabled || array.props?.disabled}
         className={cls(
           `${prefixCls}-copy`,
           hashId,
@@ -228,13 +230,8 @@ export const Remove = observer<
       <Button
         type="text"
         {...restProps}
-        style={{
-          padding: '0 0 0 6px',
-          width: 'auto',
-          height: 'auto',
-          ...props.style,
-        }}
-        disabled={self?.disabled}
+        style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
+        disabled={self?.disabled || array.props?.disabled}
         className={cls(
           `${prefixCls}-remove`,
           hashId,
@@ -278,13 +275,8 @@ export const MoveDown = observer<
       <Button
         type="text"
         {...restProps}
-        style={{
-          padding: '0 0 0 6px',
-          width: 'auto',
-          height: 'auto',
-          ...props.style,
-        }}
-        disabled={self?.disabled}
+        style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
+        disabled={self?.disabled || array.props?.disabled}
         className={cls(
           `${prefixCls}-move-down`,
           self?.disabled ? `${prefixCls}-move-down-disabled` : '',
@@ -326,13 +318,8 @@ export const MoveUp = observer<
       <Button
         type="text"
         {...restProps}
-        style={{
-          padding: '0 0 0 6px',
-          width: 'auto',
-          height: 'auto',
-          ...props.style,
-        }}
-        disabled={self?.disabled}
+        style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
+        disabled={self?.disabled || array.props?.disabled}
         className={cls(`${prefixCls}-move-up`, self?.disabled ? `${prefixCls}-move-up-disabled` : '', props.className)}
         ref={ref}
         onClick={e => {

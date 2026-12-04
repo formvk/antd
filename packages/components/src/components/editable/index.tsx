@@ -10,7 +10,7 @@ import cls from 'classnames'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 
-import { useClickAway, usePrefixCls } from '../../shared'
+import { useClickAway, usePrefixCls } from '../../hooks'
 import { BaseItem } from '../form-item'
 import type { IFormItemProps } from '../form-item'
 import { useStyle } from './style'

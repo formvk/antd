@@ -13,7 +13,7 @@ import type { UploadFile } from 'antd/es/upload/interface'
 import { Fragment, useEffect, useRef } from 'react'
 import type { FC, PropsWithChildren, ReactNode } from 'react'
 
-import { usePrefixCls } from '../../shared'
+import { usePrefixCls } from '../../hooks'
 import { UPLOAD_PLACEHOLDER } from './placeholder'
 
 export type IUploadProps = Omit<AntdUploadProps, 'onChange'> & {
@@ -30,6 +30,7 @@ export type IDraggerUploadProps = Omit<AntdDraggerProps, 'onChange'> & {
 
 type IExtendsUploadProps = {
   fileList?: any[]
+  textContent?: ReactNode
   serviceErrorMessage?: string
   onChange?: (...args: any) => void
 }
@@ -133,7 +134,11 @@ const useUploadValidator = (serviceErrorMessage = 'Upload Service Error') => {
   })
 }
 
-function useUploadProps<T extends IExtendsUploadProps = IUploadProps>({ serviceErrorMessage, ...props }: T) {
+function useUploadProps<T extends IExtendsUploadProps = IUploadProps>({
+  serviceErrorMessage,
+  textContent: _textContent,
+  ...props
+}: T) {
   useUploadValidator(serviceErrorMessage)
   const onChange = (param: UploadChangeParam<UploadFile>) => {
     props.onChange?.(normalizeFileList([...param.fileList]))

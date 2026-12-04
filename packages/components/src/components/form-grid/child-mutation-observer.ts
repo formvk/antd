@@ -32,7 +32,6 @@ export class ChildListMutationObserver {
     if (target) {
       return
     }
-    const childIndex = this.childList.length
     const child: ChildNode = {
       element,
       observer: new MutationObserver(this.callback),
@@ -40,6 +39,10 @@ export class ChildListMutationObserver {
         if (child.observer) {
           child.observer.disconnect()
           delete child.observer
+        }
+        // childList 会因其他节点移除而变化，按引用查找，不能使用创建时记录的索引
+        const childIndex = this.childList.indexOf(child)
+        if (childIndex > -1) {
           this.childList.splice(childIndex, 1)
         }
       },
@@ -95,5 +98,7 @@ export class ChildListMutationObserver {
 
   disconnect = () => {
     this.observer.disconnect()
+    // 容器断开时同时释放所有子节点的 observer；dispose 会修改 childList，先复制一份再遍历
+    ;[...this.childList].forEach(child => child.dispose?.())
   }
 }

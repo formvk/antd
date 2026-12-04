@@ -1,4 +1,6 @@
+import { LoadingOutlined } from '@ant-design/icons'
 import { isStr } from '@formvk/shared'
+import { createElement } from 'react'
 
 /**
  * 判断 schema.component 是否指向某类内置组件（Column / Addition / TabPane 等）。
@@ -18,3 +20,12 @@ export const isComponentOf = (component: unknown, keyword: string): boolean => {
   const name = named.displayName || named.name
   return isStr(name) && name.includes(keyword)
 }
+
+/**
+ * 字段处于 loading / validating 时，用加载图标替换控件的 suffix。
+ * Input / Select / Cascader 等控件的 mapProps 共用，避免各组件重复实现。
+ */
+export const mapLoadingSuffix = (props: any, field: any) => ({
+  ...props,
+  suffix: field?.loading || field?.validating ? createElement(LoadingOutlined) : props.suffix,
+})

@@ -6,10 +6,11 @@ import { Col, ConfigProvider, Popover, Tooltip } from 'antd'
 import type { ColProps } from 'antd'
 import { useLocale } from 'antd/es/locale'
 import cls from 'classnames'
-import { useState } from 'react'
-import type { CSSProperties, FC, PropsWithChildren, ReactNode } from 'react'
+import { useRef, useState } from 'react'
+import type { FC, PropsWithChildren, ReactNode } from 'react'
 
-import { pickDataProps, usePrefixCls } from '../../shared'
+import { usePrefixCls } from '../../hooks'
+import { pickDataProps } from '../../shared'
 import { FormLayoutShallowContext } from '../form-layout'
 import { Help } from './Help'
 import { useFormItemLayout, useOverflow } from './hooks'
@@ -41,6 +42,7 @@ const hasColSize = (col?: ColProps) =>
 export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = props => {
   const { children, ...restProps } = props
   const [active, setActive] = useState(false)
+  const itemRef = useRef<HTMLDivElement>(null)
   const [formLocale] = useLocale('Form')
   const formLayout = useFormItemLayout(restProps)
   const { containerRef, contentRef, overflow } = useOverflow<HTMLDivElement, HTMLSpanElement>()
@@ -134,8 +136,6 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = props => {
       children
     )
 
-  const gridStyles: CSSProperties = {}
-
   const getOverflowTooltip = () => {
     if (overflow) {
       return (
@@ -156,7 +156,12 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = props => {
       <div className={`${prefixCls}-label-content`} ref={containerRef}>
         <span ref={contentRef}>
           {!isCustomRequiredMark && showAsterisk && <span className={`${prefixCls}-asterisk`}>{'*'}</span>}
-          <label>
+          <label
+            onClick={() => {
+              // label 未包裹控件，点击时主动聚焦字段内第一个可聚焦元素
+              itemRef.current?.querySelector<HTMLElement>('input, textarea, select, [tabindex]')?.focus()
+            }}
+          >
             {isCustomRequiredMark ? mergedRequiredMark(label, { required: !!asterisk }) : label}
             {mergedRequiredMark === 'optional' && !asterisk && (
               <span className={`${prefixCls}-optional`}>{formLocale?.optional || '(optional)'}</span>
@@ -259,10 +264,11 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = props => {
   return (
     <div
       {...pickDataProps(restProps)}
+      ref={itemRef}
       data-formvk-item
+      data-formvk-feedback={feedbackStatus || undefined}
       style={{
         ...style,
-        ...gridStyles,
         ...styles?.root,
       }}
       data-grid-span={props.gridSpan}

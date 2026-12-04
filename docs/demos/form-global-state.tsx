@@ -4,7 +4,7 @@ import { onFormValuesChange } from '@formvk/core'
 import { createForm, createSchema, useFormEffects } from '@formvk/react'
 import { useCallback, useState } from 'react'
 
-import { f } from '@/form-components'
+import { DemoOutput, f } from '@/form-components'
 
 type FormValues = {
   username?: string
@@ -53,17 +53,7 @@ const Demo = () => {
       <SchemaForm schema={schema} form={form} layout="inline">
         <ValuesSync onChange={setValues} />
       </SchemaForm>
-      <pre
-        style={{
-          margin: 0,
-          padding: 12,
-          borderRadius: 6,
-          background: 'var(--vp-c-bg-soft, #f5f5f5)',
-          fontSize: 12,
-        }}
-      >
-        {JSON.stringify(values, null, 2)}
-      </pre>
+      <DemoOutput>{JSON.stringify(values, null, 2)}</DemoOutput>
     </div>
   )
 }

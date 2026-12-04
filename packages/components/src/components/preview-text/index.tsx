@@ -22,8 +22,8 @@ import type { RangePickerProps as DateRangePickerProps } from 'antd/es/date-pick
 import cls from 'classnames'
 import type { FC, HTMLAttributes, PropsWithChildren, ReactNode } from 'react'
 
-import { usePlaceholder } from '../../hooks'
-import { formatDayjsValue, usePrefixCls } from '../../shared'
+import { usePlaceholder, usePrefixCls } from '../../hooks'
+import { formatDayjsValue } from '../../shared'
 import { useStyle } from './style'
 
 export { Placeholder, PlaceholderContext, usePlaceholder } from '../../hooks'
@@ -313,22 +313,28 @@ export const TextColorPicker: FC<PropsWithChildren<ColorPickerProps>> = props =>
 export const TextDatePicker: FC<PropsWithChildren<DatePickerProps>> = props => {
   const placeholder = usePlaceholder()
   const prefixCls = usePrefixCls('form-text', props)
-  const getLabels = () => {
-    const labels = formatDayjsValue(props.value, props.format, placeholder)
-    return isArr(labels) ? labels.join('~') : labels
-  }
-  return <div className={cls(prefixCls, props.className)}>{getLabels()}</div>
-}
-
-export const TextDateRangePicker: FC<PropsWithChildren<DateRangePickerProps>> = props => {
-  const placeholder = usePlaceholder()
-  const prefixCls = usePrefixCls('form-text', props)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   const getLabels = () => {
     const labels = formatDayjsValue(props.value, props.format, placeholder)
     return isArr(labels) ? labels.join('~') : labels
   }
   return (
-    <div className={cls(prefixCls, props.className)} style={props.style}>
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
+      {getLabels()}
+    </div>
+  )
+}
+
+export const TextDateRangePicker: FC<PropsWithChildren<DateRangePickerProps>> = props => {
+  const placeholder = usePlaceholder()
+  const prefixCls = usePrefixCls('form-text', props)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
+  const getLabels = () => {
+    const labels = formatDayjsValue(props.value, props.format, placeholder)
+    return isArr(labels) ? labels.join('~') : labels
+  }
+  return (
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
       {getLabels()}
     </div>
   )
@@ -337,12 +343,13 @@ export const TextDateRangePicker: FC<PropsWithChildren<DateRangePickerProps>> = 
 export const TextTimePicker: ReactFC<TimePickerProps> = props => {
   const placeholder = usePlaceholder()
   const prefixCls = usePrefixCls('form-text', props)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   const getLabels = () => {
     const labels = formatDayjsValue(props.value, props.format, placeholder)
     return isArr(labels) ? labels.join('~') : labels
   }
   return (
-    <div className={cls(prefixCls, props.className)} style={props.style}>
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
       {getLabels()}
     </div>
   )
@@ -351,12 +358,13 @@ export const TextTimePicker: ReactFC<TimePickerProps> = props => {
 export const TextTimeRangePicker: FC<PropsWithChildren<TimeRangePickerProps>> = props => {
   const placeholder = usePlaceholder()
   const prefixCls = usePrefixCls('form-text', props)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
   const getLabels = () => {
     const labels = formatDayjsValue(props.value, props.format, placeholder)
     return isArr(labels) ? labels.join('~') : labels
   }
   return (
-    <div className={cls(prefixCls, props.className)} style={props.style}>
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
       {getLabels()}
     </div>
   )
@@ -369,9 +377,10 @@ export interface ITextProps extends HTMLAttributes<HTMLDivElement> {
 
 const InternalText: ReactFC<ITextProps> = observer((props: PropsWithChildren<ITextProps>) => {
   const prefixCls = usePrefixCls('form-text', props)
+  const [hashId, cssVarCls] = useStyle(prefixCls)
 
   return (
-    <div className={cls(prefixCls, props.className)} style={props.style}>
+    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
       {usePlaceholder(props.value)}
     </div>
   )

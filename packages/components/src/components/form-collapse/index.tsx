@@ -9,7 +9,8 @@ import type { CollapseProps } from 'antd/es/collapse'
 import cls from 'classnames'
 import { useState } from 'react'
 
-import { isComponentOf, usePrefixCls } from '../../shared'
+import { usePrefixCls } from '../../hooks'
+import { isComponentOf } from '../../shared'
 
 type ActiveKeys = string | number | Array<string | number>
 
@@ -113,7 +114,7 @@ const InternalFormCollapse: ReactFC<IFormCollapseProps> = observer(props => {
     })
     if (errors.length) {
       return (
-        <Badge size="small" className="errors-badge" count={errors.length}>
+        <Badge size="small" count={errors.length}>
           {panelProps.header}
         </Badge>
       )

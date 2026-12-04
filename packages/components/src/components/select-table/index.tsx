@@ -11,7 +11,8 @@ import cls from 'classnames'
 import { cloneElement, createElement, useMemo, useState } from 'react'
 import type { ReactElement } from 'react'
 
-import { isComponentOf, usePrefixCls } from '../../shared'
+import { usePrefixCls } from '../../hooks'
+import { isComponentOf } from '../../shared'
 import { checkSlackly, flattenOptions, getIndeterminate, getSize, getTitleAddon, useFilterOptions } from './hooks'
 import { useStyle } from './style'
 import { getOutputData, getUISelected } from './utils'
@@ -112,14 +113,11 @@ const useColumns = (sources: ObservableColumnSource[]): ColumnsType<any> => {
 }
 
 const addPrimaryKey = (dataSource: any[], rowKey: (record: any) => string, primaryKey: string): any[] =>
-  dataSource.map((item): any => {
-    const children: any = isArr(item.children) ? addPrimaryKey(item.children, rowKey, primaryKey) : {}
-    return {
-      ...item,
-      ...children,
-      [primaryKey]: rowKey(item),
-    }
-  })
+  dataSource.map((item): any => ({
+    ...item,
+    ...(isArr(item?.children) ? { children: addPrimaryKey(item.children, rowKey, primaryKey) } : {}),
+    [primaryKey]: rowKey(item),
+  }))
 
 const InternalSelectTable: ReactFC<ISelectTableProps> = observer(props => {
   const {
@@ -142,18 +140,13 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer(props => {
   const [hashId, cssVarCls] = useStyle(prefixCls)
   const [searchValue, setSearchValue] = useState<string | undefined>(undefined)
   const field = useField() as any
-  if (!field) return null
-  const loading = isBool(props.loading) ? props.loading : field.loading
-  const disabled = field.disabled
-  const readOnly = field.readOnly
-  const readPretty = field.readPretty
-  const { searchSize, tableSize } = getSize(field.decoratorProps?.size, searchProps?.size, props?.size)
+  // Hook 必须在 early return 之前调用，保证渲染间调用顺序一致
   const primaryKey = isFn(rowKey) ? '__formvk_key__' : rowKey
   const sources = useSources()
   const columns = useColumns(sources)
 
   // 候选数据统一来自 Schema enum（内核注入到 field.dataSource）
-  let dataSource = isArr(field.dataSource) ? field.dataSource : []
+  let dataSource = isArr(field?.dataSource) ? field.dataSource : []
   dataSource = isFn(rowKey) ? addPrimaryKey(dataSource, rowKey, primaryKey) : dataSource
 
   // Filter dataSource By Search
@@ -168,23 +161,6 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer(props => {
   }, [filteredDataSource, filterSort])
 
   const flatDataSource = flattenOptions(dataSource)
-  const flatFilteredDataSource = flattenOptions(filteredDataSource)
-
-  // 分页或异步查询时，dataSource会丢失已选数据，配置optionAsValue则无法获取已选数据，需要进行合并
-  const getWholeDataSource = () => {
-    if (optionAsValue && mode === 'multiple' && value?.length) {
-      const map = new Map()
-      const arr = [...flatDataSource, ...value]
-      arr.forEach(item => {
-        if (!primaryKey) return
-        if (!map.has(item[primaryKey])) {
-          map.set(item[primaryKey], item)
-        }
-      })
-      return [...map.values()]
-    }
-    return flatDataSource
-  }
 
   // selected keys for Table UI
   const selected = getUISelected(
@@ -204,6 +180,31 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer(props => {
     selected,
     (val: any, item: any) => !!(primaryKey && val.includes(item[primaryKey]))
   )
+
+  if (!field) return null
+  const loading = isBool(props.loading) ? props.loading : field.loading
+  const disabled = field.disabled
+  const readOnly = field.readOnly
+  const readPretty = field.readPretty
+  const { searchSize, tableSize } = getSize(field.decoratorProps?.size, searchProps?.size, props?.size)
+
+  const flatFilteredDataSource = flattenOptions(filteredDataSource)
+
+  // 分页或异步查询时，dataSource会丢失已选数据，配置optionAsValue则无法获取已选数据，需要进行合并
+  const getWholeDataSource = () => {
+    if (optionAsValue && mode === 'multiple' && value?.length) {
+      const map = new Map()
+      const arr = [...flatDataSource, ...value]
+      arr.forEach(item => {
+        if (!primaryKey) return
+        if (!map.has(item[primaryKey])) {
+          map.set(item[primaryKey], item)
+        }
+      })
+      return [...map.values()]
+    }
+    return flatDataSource
+  }
 
   const onInnerSearch = (searchText?: string) => {
     const formatted = (searchText || '').trim()

@@ -1,6 +1,6 @@
 # FormStep
 
-分步表单容器，每个步骤通过 `StepPane` 声明。步骤条的 `title` / `description` 直接读取 StepPane schema 的同名字段，其余属性与 antd `Steps` 一致。步骤切换由 `createFormStep` 受控实例驱动，并内置每步校验。
+分步表单容器，每个步骤通过 `StepPane` 声明。步骤条的 `title` 直接读取 StepPane schema 的同名字段；描述文案优先取 `componentProps.content`，其次 `componentProps.description`，最后 schema 的 `description`（antd v6 的 Steps 已用 `content` 取代 `description`）。其余属性与 antd `Steps` 一致。步骤切换由 `createFormStep` 受控实例驱动，并内置每步校验。
 
 <demo react="../demos/form-step.tsx" title="FormStep 示例" description="上一步、下一步、校验与提交" />
 
@@ -23,7 +23,7 @@
 
 | 子组件 | 说明 |
 | --- | --- |
-| `StepPane` | 步骤面板；`title` / `description` 默认读取 schema 同名字段，`componentProps` 可覆盖，并支持 antd [`StepProps`](https://ant.design/components/steps-cn#step) 的其余属性（如 `icon`） |
+| `StepPane` | 步骤面板；`title` 默认读取 schema 同名字段，描述文案取 `componentProps.content` > `componentProps.description` > schema `description`，并支持 antd [`StepProps`](https://ant.design/components/steps-cn#step) 的其余属性（如 `icon`） |
 
 ### 受控实例
 

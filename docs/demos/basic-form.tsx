@@ -2,7 +2,7 @@ import { Reset, Submit, SchemaForm } from '@formvk/antd'
 import { createForm, createSchema } from '@formvk/react'
 import { useState } from 'react'
 
-import { f } from '@/form-components'
+import { DemoOutput, f } from '@/form-components'
 
 interface FormValues {
   username?: string
@@ -45,20 +45,7 @@ const Demo = () => {
           <Reset>重置</Reset>
         </div>
       </SchemaForm>
-      {submitted && (
-        <pre
-          style={{
-            margin: 0,
-            padding: 12,
-            borderRadius: 8,
-            background: 'var(--vp-c-bg-soft, #f6f8fa)',
-            fontSize: 13,
-            overflow: 'auto',
-          }}
-        >
-          {submitted}
-        </pre>
-      )}
+      {submitted && <DemoOutput>{submitted}</DemoOutput>}
     </div>
   )
 }

@@ -7,8 +7,9 @@ import { Card, Empty } from 'antd'
 import type { CardProps } from 'antd/es/card'
 import cls from 'classnames'
 
+import { usePrefixCls } from '../../hooks'
 import type { ArrayItemSchemaMode, ArrayTitleRender } from '../../shared'
-import { getArrayItemSchema, isComponentOf, usePrefixCls } from '../../shared'
+import { getArrayItemSchema, isComponentOf } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import { useStyle } from './style'
 

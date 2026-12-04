@@ -3,7 +3,7 @@ import { createForm, createSchema } from '@formvk/react'
 import { Button, Space } from 'antd'
 import { useState } from 'react'
 
-import { f } from '@/form-components'
+import { DemoOutput, f } from '@/form-components'
 
 interface FormValues {
   username?: string
@@ -56,20 +56,7 @@ const Demo = () => {
           reset
         </Button>
       </Space>
-      {output ? (
-        <pre
-          style={{
-            margin: 0,
-            padding: 12,
-            borderRadius: 6,
-            background: 'var(--vp-c-bg-soft, #f5f5f5)',
-            fontSize: 12,
-            whiteSpace: 'pre-wrap',
-          }}
-        >
-          {output}
-        </pre>
-      ) : null}
+      {output ? <DemoOutput>{output}</DemoOutput> : null}
     </div>
   )
 }

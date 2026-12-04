@@ -88,16 +88,6 @@ export const genOtherStyle: GenerateStyle = token => {
           ${antCls}-input,
           ${antCls}-input-number,
           ${antCls}-input-affix-wrapper,
-          ${antCls}-input-affix-wrapper,
-          ${antCls}-input`]: {
-          borderColor: `${colorSuccess} !important`,
-        },
-        [`${antCls}-select-selector,
-          ${antCls}-cascader-picker,
-          ${antCls}-picker,
-          ${antCls}-input,
-          ${antCls}-input-number,
-          ${antCls}-input-affix-wrapper,
           ${antCls}-input-affix-wrapper:hover,
           ${antCls}-input:hover`]: {
           borderColor: `${colorSuccess} !important`,
@@ -195,12 +185,12 @@ export const genOtherStyle: GenerateStyle = token => {
             ${antCls}-input-affix-wrapper,
             ${antCls}-input-affix-wrapper:hover,
             ${antCls}-input:hover`]: {
-          borderColor: `${colorError}  !important`,
+          borderColor: `${colorError} !important`,
         },
 
         [`${antCls}-select:not(${antCls}-select-disabled):not(${antCls}-select-customize-input)`]: {
           [`${antCls}-select-selector`]: {
-            borderColor: `${colorError}  !important`,
+            borderColor: `${colorError} !important`,
           },
 
           [`&${antCls}-select-open ${antCls}-select-selector,
@@ -499,7 +489,7 @@ export const genOtherStyle: GenerateStyle = token => {
       },
 
       [`${componentCls}-error-help`]: {
-        color: `${colorError}  !important`,
+        color: `${colorError} !important`,
       },
 
       [`${componentCls}-warning-help`]: {
@@ -565,7 +555,7 @@ export const genOtherStyle: GenerateStyle = token => {
 
       '&-popover': {
         [`${componentCls}-error-help`]: {
-          color: `${colorError}  !important`,
+          color: `${colorError} !important`,
         },
 
         [`${componentCls}-warning-help`]: {

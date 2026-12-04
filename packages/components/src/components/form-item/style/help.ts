@@ -46,7 +46,7 @@ export const genHelpStyle: GenerateStyle = token => {
     },
 
     [`${componentCls}-error-help`]: {
-      color: `${helpErrorColor}  !important`,
+      color: `${helpErrorColor} !important`,
     },
 
     [`${componentCls}-warning-help`]: {

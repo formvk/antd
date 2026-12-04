@@ -39,7 +39,7 @@ export {
 } from './preview-text'
 export type { ITextProps } from './preview-text'
 
-export { InternalRadio, Radio, RadioGroup } from './radio'
+export { Radio, RadioGroup } from './radio'
 
 export { Rate } from './rate'
 

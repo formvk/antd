@@ -9,7 +9,8 @@ import cls from 'classnames'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 
-import { isComponentOf, usePrefixCls } from '../../shared'
+import { usePrefixCls } from '../../hooks'
+import { isComponentOf } from '../../shared'
 
 export interface IFormTab {
   activeKey?: string
@@ -59,7 +60,7 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
   })
   if (errors.length) {
     return (
-      <Badge size="small" className="errors-badge" count={errors.length}>
+      <Badge size="small" count={errors.length}>
         {props.tab}
       </Badge>
     )

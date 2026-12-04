@@ -14,7 +14,8 @@ import cls from 'classnames'
 import { createContext, createElement, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
-import { isComponentOf, SortableElement, SortableItems, SortableRoot, usePrefixCls } from '../../shared'
+import { usePrefixCls } from '../../hooks'
+import { isComponentOf, SortableElement, SortableItems, SortableRoot } from '../../shared'
 import { Addition, ArrayBase, ArrayBaseItem, useArray } from '../array-base'
 import type { IAdditionProps } from '../array-base'
 import { useStyle } from './style'
@@ -115,7 +116,7 @@ const useArrayTableSources = () => {
 const indexKey = '__DO_NOT_USE_THIS_PROPERTY_index__'
 const useArrayTableColumns = (
   _dataSource: any[],
-  field: ArrayField,
+  field: ArrayField | undefined,
   sources: ObservableColumnSource[]
 ): ColumnsType<any> => {
   return sources.reduce<ColumnsType<any>>((buf, { name, columnProps, schema, display }) => {
@@ -296,12 +297,12 @@ const WrapperComp = (props: HTMLAttributes<HTMLTableSectionElement>) => {
   const setTbodyEl = useContext(TableBodyRefContext)
   const field = useField<ArrayField>()
   const prefixCls = usePrefixCls('formvk-array-table')
-  const { startIndex = 0 } = useContext(PaginationContext)
   if (!field) return null
   const dataSource = Array.isArray(field.value) ? field.value.slice() : []
 
   return (
-    <SortableItems list={dataSource} start={startIndex}>
+    // 行 id 来自全局 index，list 直接传全量数据即可，不能再叠加 start，否则分页后 id 会偏移
+    <SortableItems list={dataSource}>
       <tbody ref={setTbodyEl} {...props} className={cls(`${prefixCls}-sort-helper`, props.className)} />
     </SortableItems>
   )
@@ -326,16 +327,20 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
   const field = useField<ArrayField>()
   const prefixCls = usePrefixCls('formvk-array-table')
   const [hashId, cssVarCls] = useStyle(prefixCls)
-  if (!field) return null
-  const dataSource = Array.isArray(field.value) ? field.value.slice() : []
-  dataSource.forEach((item, index) => {
-    item[indexKey] = index
-  })
+  // Hook 必须在 early return 之前调用，保证渲染间调用顺序一致
   const sources = useArrayTableSources()
+  const addition = useAddition()
+  // 不能改写表单值：基于记录构造浅拷贝并附加行索引，null 或原始值也能安全渲染
+  const rawValue = field?.value
+  const dataSource = Array.isArray(rawValue)
+    ? rawValue.map((item, index) =>
+        Object.assign({}, item && typeof item === 'object' ? item : {}, { [indexKey]: index })
+      )
+    : []
   const columns = useArrayTableColumns(dataSource, field, sources)
   const pagination = isBool(props.pagination) ? {} : props.pagination
   const showPagination = isBool(props.pagination) ? props.pagination : true
-  const addition = useAddition()
+  if (!field) return null
   const defaultRowKey = (record: any) => {
     return record[indexKey]
   }

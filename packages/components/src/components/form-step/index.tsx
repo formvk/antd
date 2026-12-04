@@ -3,12 +3,13 @@ import { connect, RecursionField, useField, useFieldSchema } from '@formvk/react
 import { action, observable, shallow } from '@formvk/reactive'
 import { observer } from '@formvk/reactive-react'
 import type { Schema, SchemaKey } from '@formvk/schema'
-import { Steps } from 'antd'
+import { Steps, theme } from 'antd'
 import type { StepsProps } from 'antd/es/steps'
 import cls from 'classnames'
 import { useEffect, useMemo } from 'react'
 
-import { isComponentOf, usePrefixCls } from '../../shared'
+import { usePrefixCls } from '../../hooks'
+import { isComponentOf } from '../../shared'
 
 export interface IFormStep {
   connect: (steps: SchemaStep[], field: VoidField) => void
@@ -123,6 +124,7 @@ export const FormStep = connect(
     const prefixCls = usePrefixCls('formvk-step', restProps)
     const schema = useFieldSchema()
     const steps = useMemo(() => (schema ? parseSteps(schema) : []), [schema])
+    const { token } = theme.useToken()
     // connect 会写入响应式 env，必须放在渲染之后执行，否则会在渲染期触发订阅更新导致死循环
     useEffect(() => {
       if (field) formStep?.connect?.(steps, field)
@@ -133,14 +135,18 @@ export const FormStep = connect(
       <div className={cls(prefixCls, className)}>
         <Steps
           {...restProps}
-          style={{ marginBottom: 10, ...props.style }}
+          style={{ marginBottom: token.marginSM, ...props.style }}
           current={current}
-          items={steps.map(({ props: stepProps, schema: stepSchema }, key) => ({
-            key,
-            title: stepSchema.get('title'),
-            description: stepSchema.get('description'),
-            ...stepProps,
-          }))}
+          items={steps.map(({ props: stepProps, schema: stepSchema }, key) => {
+            // antd v6 以 content 取代 description：content > description > schema.description
+            const { description, ...restStepProps } = stepProps
+            return {
+              key,
+              title: stepSchema.get('title'),
+              ...restStepProps,
+              content: restStepProps.content ?? description ?? stepSchema.get('description'),
+            }
+          })}
         />
         {steps.map(({ name, schema: stepSchema }, index) => {
           if (index !== current) return

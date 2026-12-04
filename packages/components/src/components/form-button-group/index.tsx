@@ -12,7 +12,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { ComponentProps, CSSProperties, PropsWithChildren } from 'react'
 import StickyBox from 'react-sticky-box'
 
-import { usePrefixCls } from '../../shared'
+import { usePrefixCls } from '../../hooks'
 import { BaseItem } from '../form-item'
 import type { IFormItemProps } from '../form-item'
 import { useStyle } from './style'
@@ -132,7 +132,6 @@ FormButtonGroup.Sticky = (props: PropsWithChildren<IStickyProps>) => {
         ref={ref}
         className={`${prefixCls}-sticky-inner`}
         style={{
-          ...props.style,
           justifyContent: align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center',
         }}
       >

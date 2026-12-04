@@ -1,7 +1,7 @@
 import { isArr, isValid } from '@formvk/shared'
 import type { ColProps } from 'antd'
 import type { RefObject } from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 type ColValue = number | ColProps
 
@@ -20,7 +20,7 @@ interface ICalcBreakpointIndex {
 }
 
 interface ICalculateProps {
-  (target: HTMLElement, props: IProps): IProps
+  (width: number, props: IProps): IProps
 }
 
 interface IUseResponsiveFormLayout {
@@ -30,7 +30,7 @@ interface IUseResponsiveFormLayout {
   }
 }
 
-const calcBreakpointIndex: ICalcBreakpointIndex = (breakpoints, width) => {
+export const calcBreakpointIndex: ICalcBreakpointIndex = (breakpoints, width) => {
   if (!breakpoints) return
   for (let i = 0; i < breakpoints.length; i++) {
     if (width <= breakpoints[i]) {
@@ -39,10 +39,11 @@ const calcBreakpointIndex: ICalcBreakpointIndex = (breakpoints, width) => {
   }
 }
 
-const calcFactor = <T>(value: T | T[], breakpointIndex?: number): T => {
+export const calcFactor = <T>(value: T | T[], breakpointIndex?: number): T => {
   if (Array.isArray(value)) {
+    // 未命中断点时取最后一项；索引 0 是合法断点，不能用 || 兜底
     if (breakpointIndex === -1) return value[0]
-    return value[breakpointIndex || value.length - 1] ?? value[value.length - 1]
+    return value[breakpointIndex ?? value.length - 1] ?? value[value.length - 1]
   } else {
     return value
   }
@@ -51,10 +52,9 @@ const calcFactor = <T>(value: T | T[], breakpointIndex?: number): T => {
 const factor = <T>(value: T | T[], breakpointIndex?: number): T =>
   isValid(value) ? calcFactor(value as any, breakpointIndex) : value
 
-const calculateProps: ICalculateProps = (target, props) => {
-  const { clientWidth } = target
+export const calculateProps: ICalculateProps = (width, props) => {
   const { breakpoints, layout, labelAlign, wrapperAlign, labelCol, wrapperCol, ...otherProps } = props
-  const breakpointIndex = calcBreakpointIndex(breakpoints, clientWidth)
+  const breakpointIndex = calcBreakpointIndex(breakpoints, width)
 
   return {
     layout: factor(layout, breakpointIndex),
@@ -69,33 +69,31 @@ const calculateProps: ICalculateProps = (target, props) => {
 export const useResponsiveFormLayout: IUseResponsiveFormLayout = props => {
   const ref = useRef<HTMLDivElement>(null)
   const { breakpoints } = props
-  const [layoutProps, setLayout] = useState<any>(props)
+  const hasBreakpoints = isArr(breakpoints)
+  const [width, setWidth] = useState<number>()
 
   useEffect(() => {
-    if (!isArr(breakpoints)) return
-    const updateUI = () => {
-      if (ref.current) {
-        setLayout(calculateProps(ref.current, props))
-      }
-    }
-    const resizeObserver = new ResizeObserver(() => {
-      updateUI()
-    })
-    if (ref.current) {
-      resizeObserver.observe(ref.current)
-    }
-    updateUI()
+    if (!hasBreakpoints) return
+    const element = ref.current
+    if (!element) return
+    // width 为原始值，重复设置同一宽度时 React 会跳过更新，不会形成渲染循环
+    const updateWidth = () => setWidth(element.clientWidth)
+    updateWidth()
+    const resizeObserver = new ResizeObserver(updateWidth)
+    resizeObserver.observe(element)
     return () => {
       resizeObserver.disconnect()
     }
-  }, [props, breakpoints])
+  }, [hasBreakpoints])
 
-  if (!isArr(breakpoints)) {
-    return { ref, props }
-  }
+  const responsiveProps = useMemo(() => {
+    if (!hasBreakpoints) return props
+    // 首帧 / SSR 尚无测量结果时按 0 宽度取第一个断点，避免把数组直接透传给 antd Col
+    return calculateProps(width ?? 0, props)
+  }, [hasBreakpoints, width, props])
 
   return {
     ref,
-    props: layoutProps,
+    props: responsiveProps,
   }
 }
