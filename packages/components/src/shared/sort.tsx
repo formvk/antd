@@ -80,34 +80,27 @@ export function SortableElement<T extends HTMLAttributes<HTMLElement>>(
       id: index + 1,
     })
     const { setNodeRef, transform, transition, isDragging } = sortable
-    if (transform) {
-      switch (lockAxis) {
-        case 'x':
-          transform.y = 0
-          break
-        case 'y':
-          transform.x = 0
-          break
-
-        default:
-          break
-      }
-    }
+    const resolvedTransform = useMemo(() => {
+      if (!transform) return null
+      if (lockAxis === 'x') return { ...transform, y: 0 }
+      if (lockAxis === 'y') return { ...transform, x: 0 }
+      return { ...transform }
+    }, [transform, lockAxis])
 
     const style = useMemo(() => {
-      const zIndex = transform ? 1 : 'none'
-      const position = transform ? 'relative' : 'unset'
+      const zIndex = resolvedTransform ? 1 : 'auto'
+      const position = resolvedTransform ? 'relative' : 'unset'
       const itemStyle: CSSProperties = {
         position,
         touchAction: 'none',
         zIndex,
-        transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : 'none',
-        transition: `${transform ? 'all 200ms ease' : ''}`,
+        transform: resolvedTransform ? `translate3d(${resolvedTransform.x}px, ${resolvedTransform.y}px, 0)` : 'none',
+        transition: `${resolvedTransform ? 'all 200ms ease' : ''}`,
       }
       const dragStyle = {
         transition,
         opacity: '0.8',
-        transform: `translate3d(${transform?.x || 0}px, ${transform?.y || 0}px, 0)`,
+        transform: `translate3d(${resolvedTransform?.x || 0}px, ${resolvedTransform?.y || 0}px, 0)`,
       }
 
       const computedStyle = isDragging
@@ -122,7 +115,7 @@ export function SortableElement<T extends HTMLAttributes<HTMLElement>>(
           }
 
       return computedStyle
-    }, [isDragging, transform, transition, props.style])
+    }, [isDragging, resolvedTransform, transition, props.style])
 
     return (
       <SortableItemContext.Provider value={sortable}>

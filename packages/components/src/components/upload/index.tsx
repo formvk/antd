@@ -13,7 +13,6 @@ import type { UploadFile } from 'antd/es/upload/interface'
 import { Fragment, useEffect, useRef } from 'react'
 import type { FC, PropsWithChildren, ReactNode } from 'react'
 
-import { usePrefixCls } from '../../hooks'
 import { UPLOAD_PLACEHOLDER } from './placeholder'
 
 export type IUploadProps = Omit<AntdUploadProps, 'onChange'> & {
@@ -174,18 +173,16 @@ export const Upload: FC<PropsWithChildren<IUploadProps>> = connect(
 const Dragger = connect(
   (props: PropsWithChildren<IDraggerUploadProps>) => {
     return (
-      <div className={usePrefixCls('upload-dragger')}>
-        <AntdUpload.Dragger {...useUploadProps(props)}>
-          {props.children || (
-            <Fragment>
-              <p className="ant-upload-drag-icon">
-                <InboxOutlined />
-              </p>
-              {props.textContent && <p className="ant-upload-text">{props.textContent}</p>}
-            </Fragment>
-          )}
-        </AntdUpload.Dragger>
-      </div>
+      <AntdUpload.Dragger {...useUploadProps(props)}>
+        {props.children || (
+          <Fragment>
+            <p className="ant-upload-drag-icon">
+              <InboxOutlined />
+            </p>
+            {props.textContent && <p className="ant-upload-text">{props.textContent}</p>}
+          </Fragment>
+        )}
+      </AntdUpload.Dragger>
     )
   },
   mapProps({

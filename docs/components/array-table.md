@@ -64,7 +64,7 @@ const schema = createSchema({
     {
       componentProps: { pagination: { pageSize: 2 } },
       properties: {
-        add: f.Addition({ content: '新增一行' }),
+        add: f.ArrayTableAddition({ content: '新增一行' }),
       },
     }
   ),

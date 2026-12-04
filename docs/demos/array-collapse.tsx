@@ -25,7 +25,6 @@ const schema = createSchema<FormValues>({
       componentProps: {
         // 默认展开前两个面板
         defaultOpenPanelCount: 2,
-        accordion: true,
       },
       properties: {
         add: f.Addition({ content: '新增面板' }),

@@ -22,7 +22,7 @@
 
 ## 自定义 Grid 实例
 
-<demo react="../demos/form-grid-instance.tsx" title="grid / shouldVisible / onInitialized / onDigest" description="通过 createFormGrid 创建实例并监听布局过程" />
+<demo react="../demos/form-grid-instance.tsx" title="grid / shouldVisible" description="通过 createFormGrid 创建实例并控制节点显隐" />
 
 ## 属性
 
@@ -35,7 +35,6 @@ antd 参考：[Grid](https://ant.design/components/grid-cn)。
 | `maxWidth` | `number \| number[]` | `Infinity` | 单列最大宽度 |
 | `minColumns` | `number \| number[]` | `1` | 最少列数 |
 | `maxColumns` | `number \| number[]` | `Infinity` | 最多列数 |
-| `maxRows` | `number` | — | 最大行数 |
 | `breakpoints` | `number[]` | `[720, 1280, 1920]` | 响应式断点 |
 | `columnGap` | `number` | 取布局配置（默认 `8`） | 列间距 |
 | `rowGap` | `number` | 取布局配置（默认 `4`） | 行间距 |

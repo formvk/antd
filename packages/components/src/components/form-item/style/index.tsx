@@ -83,59 +83,59 @@ const genSmallStyle: GenerateStyle = token => {
         height: controlHeightSM,
         lineHeight: calc(controlHeightSM).sub(4).equal(),
       },
-      [`${antCls}-select-multiple:not(${antCls}-select-customize-input)
-          ${antCls}-select-selector`]: {
-        padding: '0px 2px',
+    },
+
+    [`${antCls}-select-multiple:not(${antCls}-select-customize-input) ${antCls}-select-selector`]: {
+      padding: '0px 2px',
+      height: calc(controlHeightSM).sub(4).equal(),
+      fontSize: fontSizeSM,
+      lineHeight: controlHeightSM,
+
+      '&::after': {
+        height: calc(controlHeightSM).sub(8).equal(),
+        lineHeight: calc(controlHeightSM).sub(8).equal(),
+      },
+
+      [`${antCls}-select-selection-search`]: {
+        height: calc(controlHeightSM).sub(8).equal(),
+        lineHeight: calc(controlHeightSM).sub(8).equal(),
+        marginInlineStart: 0,
+
+        '&-input': {
+          height: controlHeightSM,
+          lineHeight: calc(controlHeightSM).sub(4).equal(),
+        },
+      },
+
+      [`${antCls}-select-selection-placeholder`]: {
         height: calc(controlHeightSM).sub(4).equal(),
-        fontSize: fontSizeSM,
         lineHeight: controlHeightSM,
-
-        '&::after': {
-          height: calc(controlHeightSM).sub(8).equal(),
-          lineHeight: calc(controlHeightSM).sub(8).equal(),
-        },
-
-        [`${antCls}-select-selection-search`]: {
-          height: calc(controlHeightSM).sub(8).equal(),
-          lineHeight: calc(controlHeightSM).sub(8).equal(),
-          marginInlineStart: 0,
-
-          '&-input': {
-            height: controlHeightSM,
-            lineHeight: calc(controlHeightSM).sub(4).equal(),
-          },
-        },
-
-        [`${antCls}-select-selection-placeholder`]: {
-          height: calc(controlHeightSM).sub(4).equal(),
-          lineHeight: controlHeightSM,
-          marginInlineStart: 4,
-        },
-
-        [`${antCls}-select-selection-overflow-item`]: {
-          alignSelf: 'flex-start',
-
-          [`${antCls}-select-selection-item`]: {
-            lineHeight: calc(controlHeightSM).sub(10).equal(),
-            height: calc(controlHeightSM).sub(8).equal(),
-          },
-        },
+        marginInlineStart: 4,
       },
 
-      [`&${componentCls}-feedback-layout-terse`]: {
-        marginBottom: 8,
+      [`${antCls}-select-selection-overflow-item`]: {
+        alignSelf: 'flex-start',
 
-        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-          marginBottom: 0,
+        [`${antCls}-select-selection-item`]: {
+          lineHeight: calc(controlHeightSM).sub(10).equal(),
+          height: calc(controlHeightSM).sub(8).equal(),
         },
       },
+    },
 
-      [`&${componentCls}-feedback-layout-loose`]: {
-        marginBottom: marginLG,
+    [`&${componentCls}-feedback-layout-terse`]: {
+      marginBottom: 8,
 
-        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-          marginBottom: 0,
-        },
+      [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
+        marginBottom: 0,
+      },
+    },
+
+    [`&${componentCls}-feedback-layout-loose`]: {
+      marginBottom: marginLG,
+
+      [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
+        marginBottom: 0,
       },
     },
   }
@@ -242,75 +242,64 @@ const genLargeStyle: GenerateStyle = token => {
         height: controlHeightLG,
         lineHeight: controlHeightLG,
       },
-      [`${antCls}-select-multiple:not(${antCls}-select-customize-input)
-          ${antCls}-select-selector`]: {
-        padding: '0px 2px',
-        height: calc(controlHeightLG).sub(2).equal(),
-        fontSize: fontSizeLG,
-        lineHeight: controlHeightLG,
+    },
 
-        '&::after': {
-          height: calc(controlHeightLG).sub(8).equal(),
-          lineHeight: calc(controlHeightLG).sub(8).equal(),
-        },
+    [`${antCls}-select-multiple:not(${antCls}-select-customize-input) ${antCls}-select-selector`]: {
+      padding: '0px 2px',
+      height: calc(controlHeightLG).sub(2).equal(),
+      fontSize: fontSizeLG,
+      lineHeight: controlHeightLG,
 
-        [`${antCls}-select-selection-search`]: {
-          height: calc(controlHeightLG).sub(8).equal(),
-          lineHeight: calc(controlHeightLG).sub(8).equal(),
+      '&::after': {
+        height: calc(controlHeightLG).sub(8).equal(),
+        lineHeight: calc(controlHeightLG).sub(8).equal(),
+      },
 
-          '&-input': {
-            height: controlHeightLG,
-            lineHeight: calc(controlHeightLG).sub(12).equal(),
-          },
-        },
+      [`${antCls}-select-selection-search`]: {
+        height: calc(controlHeightLG).sub(8).equal(),
+        lineHeight: calc(controlHeightLG).sub(8).equal(),
 
-        [`${antCls}-select-selection-placeholder`]: {
-          height: calc(controlHeightLG).sub(8).equal(),
-          lineHeight: calc(controlHeightLG).sub(8).equal(),
-        },
-
-        [`${antCls}-select-selection-overflow-item`]: {
-          alignSelf: 'flex-start',
-
-          [`${antCls}-select-selection-item`]: {
-            lineHeight: calc(controlHeightLG).sub(10).equal(),
-            height: calc(controlHeightLG).sub(8).equal(),
-          },
+        '&-input': {
+          height: controlHeightLG,
+          lineHeight: calc(controlHeightLG).sub(12).equal(),
         },
       },
 
-      [`&${componentCls}-feedback-layout-terse`]: {
-        marginBottom: 8,
-
-        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-          marginBottom: 0,
-        },
+      [`${antCls}-select-selection-placeholder`]: {
+        height: calc(controlHeightLG).sub(8).equal(),
+        lineHeight: calc(controlHeightLG).sub(8).equal(),
       },
 
-      [`&${componentCls}-feedback-layout-loose`]: {
-        marginBottom: marginLG,
+      [`${antCls}-select-selection-overflow-item`]: {
+        alignSelf: 'flex-start',
 
-        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-          marginBottom: 0,
+        [`${antCls}-select-selection-item`]: {
+          lineHeight: calc(controlHeightLG).sub(10).equal(),
+          height: calc(controlHeightLG).sub(8).equal(),
         },
+      },
+    },
+
+    [`&${componentCls}-feedback-layout-terse`]: {
+      marginBottom: 8,
+
+      [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
+        marginBottom: 0,
+      },
+    },
+
+    [`&${componentCls}-feedback-layout-loose`]: {
+      marginBottom: marginLG,
+
+      [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
+        marginBottom: 0,
       },
     },
   }
 }
 
 const genLabelStyle: GenerateStyle = token => {
-  const {
-    componentCls,
-    controlHeight,
-    controlHeightSM,
-    labelColor,
-    labelFontSize,
-    labelHeight,
-    marginLG,
-    marginSM,
-    lineHeight,
-    calc,
-  } = token
+  const { labelColor, labelFontSize, labelHeight, calc } = token
   return {
     lineHeight: labelHeight,
     minHeight: calc(labelHeight).sub(2).equal(),
@@ -339,74 +328,6 @@ const genLabelStyle: GenerateStyle = token => {
       },
       label: {
         borderBottom: '1px dashed currentColor',
-      },
-    },
-
-    '&-feedback-layout': {
-      '&-terse': {
-        marginBottom: marginSM,
-      },
-
-      '&-loose': {
-        marginBottom: marginLG,
-      },
-
-      '&-none': {
-        marginBottom: 0,
-      },
-
-      '&-terse, &-loosee, &-none': {
-        [`&.${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-          marginBottom: 0,
-        },
-      },
-    },
-
-    '&-control': {
-      flex: 1,
-      maxWidth: '100%',
-
-      [`&.${componentCls}-control-content`]: {
-        display: 'flex',
-
-        '&-component': {
-          width: '100%',
-          minHeight: calc(controlHeight).sub(2).equal(),
-          lineHeight: lineHeight,
-
-          '&-has-feedback-icon': {
-            flex: 1,
-            position: 'relative',
-            display: 'flex',
-            alignItems: 'center',
-          },
-        },
-
-        [`${componentCls}-addon`]: {
-          '&-before': {
-            marginInlineEnd: marginSM,
-          },
-
-          '&-after': {
-            marginInlineEnd: marginSM,
-          },
-
-          '&-before, &-after': {
-            display: 'inline-flex',
-            alignItems: 'center',
-            minHeight: controlHeight,
-            flexShrink: 0,
-          },
-        },
-      },
-
-      [`${componentCls}-help-content`]: {
-        lineHeight: controlHeightSM,
-      },
-
-      [`${componentCls}-extra`]: {
-        lineHeight: controlHeightSM,
-        color: token.colorTextSecondary,
       },
     },
   }

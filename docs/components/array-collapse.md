@@ -2,7 +2,7 @@
 
 折叠面板形态的数组组件，每个元素渲染为一个 antd `Collapse` 面板，适合字段多、需要按需展开的数组。
 
-<demo react="../demos/array-collapse.tsx" title="ArrayCollapse 示例" description="默认展开数量、手风琴模式与新增/删除" />
+<demo react="../demos/array-collapse.tsx" title="ArrayCollapse 示例" description="默认展开数量与新增/删除" />
 
 ## 何时使用
 
@@ -36,7 +36,6 @@ const schema = createSchema({
     {
       componentProps: {
         defaultOpenPanelCount: 2,
-        accordion: true,
       },
       properties: {
         add: f.Addition({ content: '新增面板' }),

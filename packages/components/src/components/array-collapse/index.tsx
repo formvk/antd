@@ -68,7 +68,7 @@ const insertActiveKeys = (activeKeys: string[], index: number) => {
 }
 
 const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
-  const { itemSchemaMode, renderTitle, ...restProps } = props
+  const { itemSchemaMode, renderTitle, defaultActiveKey, activeKey: activeKeyProp, onChange, ...restProps } = props
   const field = useField<ArrayField>()
   const schema = useFieldSchema()
   const prefixCls = usePrefixCls('formvk-array-collapse', props)
@@ -76,15 +76,19 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
   // Hook 必须在 early return 之前调用，保证渲染间调用顺序一致
   const dataSource = Array.isArray(field?.value) ? field.value : []
   const defaultOpenPanelCount = props.defaultOpenPanelCount ?? 5
-  const [activeKeys, setActiveKeys] = useState<string[]>(() =>
-    field ? takeDefaultActiveKeys(field, defaultOpenPanelCount) : []
-  )
+  const [innerActiveKeys, setInnerActiveKeys] = useState<string[]>(() => {
+    if (defaultActiveKey !== undefined) return toArr(defaultActiveKey).map(String)
+    return field ? takeDefaultActiveKeys(field, defaultOpenPanelCount) : []
+  })
+  const activeKeys = activeKeyProp !== undefined ? toArr(activeKeyProp).map(String) : innerActiveKeys
 
   useEffect(() => {
+    // defaultActiveKey 属于初始值，数据首次挂载后不应被默认展开数量覆盖
+    if (defaultActiveKey !== undefined) return
     if (field && !field.modified && dataSource.length) {
-      setActiveKeys(takeDefaultActiveKeys(field, defaultOpenPanelCount))
+      setInnerActiveKeys(takeDefaultActiveKeys(field, defaultOpenPanelCount))
     }
-  }, [dataSource.length, field, defaultOpenPanelCount])
+  }, [dataSource.length, defaultActiveKey, field, defaultOpenPanelCount])
   if (!field) return null
   if (!schema) throw new Error('can not found schema object')
 
@@ -111,7 +115,8 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
         {...restProps}
         activeKey={activeKeys}
         onChange={(keys: string[]) => {
-          setActiveKeys(toArr(keys))
+          setInnerActiveKeys(toArr(keys))
+          onChange?.(keys)
         }}
         className={cls(`${prefixCls}-item`, hashId, cssVarCls, props.className)}
         items={dataSource.flatMap((item, index) => {
@@ -200,10 +205,10 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
       onAdd={index => {
         if (field.recordKey) {
           const key = String(field.getRecordKey(index))
-          setActiveKeys(keys => (keys.includes(key) ? keys : keys.concat(key)))
+          setInnerActiveKeys(keys => (keys.includes(key) ? keys : keys.concat(key)))
           return
         }
-        setActiveKeys(keys => insertActiveKeys(keys, index))
+        setInnerActiveKeys(keys => insertActiveKeys(keys, index))
       }}
     >
       {renderEmpty()}

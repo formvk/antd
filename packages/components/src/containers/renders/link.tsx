@@ -36,7 +36,7 @@ export function link<
 
     return (
       <a {...rest} href={url} target={target}>
-        {props.text || url}
+        {renderPlaceholder(props.text, url)}
       </a>
     )
   })

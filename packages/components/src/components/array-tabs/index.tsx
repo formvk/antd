@@ -41,10 +41,11 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
 })
 
 export const ArrayTabs: FC<PropsWithChildren<IArrayTabsProps>> = observer(props => {
-  const { itemSchemaMode, renderTitle, ...restProps } = props
+  const { itemSchemaMode, renderTitle, defaultActiveKey, activeKey: activeKeyProp, onChange, ...restProps } = props
   const field = useField<ArrayField>()
   const schema = useFieldSchema()
-  const [activeKey, setActiveKey] = useState('tab-0')
+  const [innerActiveKey, setInnerActiveKey] = useState(() => defaultActiveKey ?? 'tab-0')
+  const activeKey = activeKeyProp ?? innerActiveKey
   if (!field) return null
   const value = Array.isArray(field.value) ? field.value : []
   const dataSource = value?.length ? value : [{}]
@@ -58,12 +59,12 @@ export const ArrayTabs: FC<PropsWithChildren<IArrayTabsProps>> = observer(props 
       } else {
         field.push(null, null)
       }
-      setActiveKey(getKey(id))
+      setInnerActiveKey(getKey(id))
     } else if (type === 'remove') {
       const index = dataSource.findIndex((_, i) => getKey(i) === String(targetKey))
       if (index < 0) return
       if (index - 1 > -1) {
-        setActiveKey(getKey(index - 1))
+        setInnerActiveKey(getKey(index - 1))
       }
       field.remove(index)
     }
@@ -74,7 +75,8 @@ export const ArrayTabs: FC<PropsWithChildren<IArrayTabsProps>> = observer(props 
       {...restProps}
       activeKey={tabKeys.includes(activeKey) ? activeKey : tabKeys[0]}
       onChange={key => {
-        setActiveKey(key)
+        setInnerActiveKey(key)
+        onChange?.(key)
       }}
       type="editable-card"
       onEdit={onEdit}

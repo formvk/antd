@@ -3,15 +3,7 @@ import { Switch as AntdSwitch } from 'antd'
 
 export const Switch: typeof AntdSwitch = connect(
   AntdSwitch,
-  mapProps(
-    {
-      value: 'checked',
-    },
-    props => {
-      delete props['value']
-      return {
-        ...props,
-      }
-    }
-  )
+  mapProps({
+    value: 'checked',
+  })
 )

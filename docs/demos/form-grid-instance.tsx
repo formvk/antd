@@ -10,11 +10,6 @@ const grid = createFormGrid({
   maxColumns: 3,
   // 返回 false 的节点会被自动隐藏并跳过占位
   shouldVisible: node => (node.index ?? 0) < 7,
-  // 示例通过控制台输出演示布局回调
-  // oxlint-disable-next-line no-console
-  onInitialized: instance => console.info('onInitialized', instance.columns),
-  // oxlint-disable-next-line no-console
-  onDigest: instance => console.info('onDigest', instance.columns, instance.rows),
 })
 
 interface FormValues {
@@ -30,8 +25,7 @@ interface FormValues {
 
 const schema = createSchema<FormValues>({
   grid: f.FormGrid({
-    // Grid 类型包含大量响应式泛型，这里收窄 componentProps 以避免类型实例化过深
-    componentProps: { grid } as any,
+    componentProps: { grid },
     properties: {
       name: f.Input({ title: '姓名' }),
       email: f.Input({ title: '邮箱' }),

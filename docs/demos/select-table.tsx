@@ -11,8 +11,10 @@ const dataSource = [
   { key: 4, name: 'Dave', age: 35 },
 ]
 
+type UserRecord = (typeof dataSource)[number]
+
 interface FormValues {
-  users?: number[]
+  users?: UserRecord[]
   single?: unknown
 }
 
@@ -61,7 +63,7 @@ const schema = createSchema<FormValues>({
 })
 
 const Demo = () => {
-  const [form] = useState(() => createForm<FormValues>({ values: { users: [1], single: 2 } }))
+  const [form] = useState(() => createForm<FormValues>({ values: { users: [dataSource[0]], single: 2 } }))
 
   return (
     <SchemaForm schema={schema} form={form}>

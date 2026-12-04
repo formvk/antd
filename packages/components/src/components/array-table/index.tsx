@@ -44,6 +44,7 @@ interface IStatusSelectProps extends SelectProps<any> {
 }
 
 interface PaginationAction {
+  current?: number
   totalPage?: number
   pageSize?: number
   startIndex?: number
@@ -280,8 +281,8 @@ const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
   }
 
   const paginationContext = useMemo(
-    () => ({ totalPage, pageSize, startIndex, changePage: handleChange }),
-    [totalPage, pageSize, startIndex, handleChange]
+    () => ({ current, totalPage, pageSize, startIndex, changePage: handleChange }),
+    [current, totalPage, pageSize, startIndex, handleChange]
   )
 
   return (
@@ -375,7 +376,6 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
                     bordered
                     rowKey={defaultRowKey}
                     {...props}
-                    onChange={() => {}}
                     pagination={false}
                     columns={columns}
                     dataSource={pageDataSource}
@@ -410,15 +410,16 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
 
 export const ArrayTableAddition: ReactFC<IAdditionProps> = props => {
   const array = useArray()
-  const { totalPage = 0, pageSize = 10, changePage } = usePagination()
+  const { current = 1, pageSize = 10, changePage } = usePagination()
   return (
     <Addition
       {...props}
       onClick={e => {
-        // 如果添加数据后将超过当前页，则自动切换到下一页
+        // Addition 内部先写入新行再触发 onClick，这里的 total 已包含新增项
         const total = array?.field?.value?.length || 0
-        if (total === totalPage * pageSize + 1 && isFn(changePage)) {
-          changePage(totalPage + 1)
+        const nextPage = Math.ceil(total / pageSize)
+        if (nextPage !== current && isFn(changePage)) {
+          changePage(nextPage)
         }
         props.onClick?.(e)
       }}

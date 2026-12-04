@@ -6,6 +6,7 @@ import { EllipsisText } from '../../components/ellipsis-text'
 import { useTablePlaceholder } from '../../hooks'
 import { createRender } from './createRender'
 import type { RenderProps } from './types'
+import { renderPlaceholder } from './utils'
 
 export interface TextRenderOptions<
   Model extends TableModel = TableModel,
@@ -32,7 +33,7 @@ export function text<
 
   return createRender<Model, Scope, string, Record>(props => {
     const placeholder = useTablePlaceholder(config.placeholder)
-    const content = format ? (format(props) ?? placeholder) : props.text || placeholder
+    const content = format ? (format(props) ?? placeholder) : renderPlaceholder(props.text, placeholder)
 
     return ellipsis ? <EllipsisText tooltipProps={tooltipProps}>{content}</EllipsisText> : content
   })

@@ -17,10 +17,10 @@ export function createRender<
 >(Component: FC<RenderProps<Model, Scope, Value, Record>>): ColumnRender<Record, Value> {
   const ObserverComponent = observer(Component as FC<any>)
 
-  const Render = observer((props: ColumnRenderProps) => {
+  const Render = (props: ColumnRenderProps) => {
     const renderProps = useTableRenderProps<Model, Scope, Record>(props)
     return <ObserverComponent {...renderProps} />
-  })
+  }
 
   return (text, record, index) => <Render text={text} record={record} index={index} />
 }

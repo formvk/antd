@@ -235,7 +235,7 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = props => {
             classNames?.content
           )}
         >
-          <ConfigProvider variant={variant}>
+          <ConfigProvider variant={variant} componentSize={size === 'default' ? undefined : size}>
             <FormLayoutShallowContext.Provider value={EMPTY_LAYOUT}>{formatChildren}</FormLayoutShallowContext.Provider>
           </ConfigProvider>
           {feedbackIcon && <div className={cls(`${prefixCls}-feedback-icon`)}>{feedbackIcon}</div>}

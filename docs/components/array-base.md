@@ -131,20 +131,29 @@ f.Copy({
 ## 自定义数组组件
 
 ```tsx
-import { ArrayBase, ArrayBaseItem, Addition, useArray } from '@formvk/antd'
+import { ArrayBase, ArrayBaseItem, useArray } from '@formvk/antd'
 
-const MyArray = props => {
+// ArrayBase 内部通过 useField / useFieldSchema 读取当前数组字段，
+// 消费上下文的组件必须放在 ArrayBase 的子树中
+const MyArrayItems = () => {
   const array = useArray()
+  if (!array) return null
   return (
-    <ArrayBase>
-      {array?.field?.value?.map((_, index) => (
+    <>
+      {array.field.value?.map((_, index) => (
         <ArrayBaseItem key={array.field.getRecordKey(index)} index={index} record={array.field.value[index]}>
           ...
         </ArrayBaseItem>
       ))}
-    </ArrayBase>
+    </>
   )
 }
+
+const MyArray = props => (
+  <ArrayBase {...props}>
+    <MyArrayItems />
+  </ArrayBase>
+)
 ```
 
 ## 主题 Token

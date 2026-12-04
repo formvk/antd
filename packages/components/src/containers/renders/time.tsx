@@ -1,4 +1,5 @@
 import type { TableModel } from '@formvk/models'
+import { isValid } from '@formvk/shared'
 import dayjs from 'dayjs'
 import type { ReactNode } from 'react'
 
@@ -31,6 +32,8 @@ export function time<
     if (typeof format === 'function') {
       return format(props) ?? placeholder
     }
-    return props.text ? dayjs(props.text).format(format) : placeholder
+    if (!isValid(props.text) || props.text === '') return placeholder
+    const date = dayjs(props.text)
+    return date.isValid() ? date.format(format) : placeholder
   })
 }
