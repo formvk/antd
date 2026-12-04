@@ -136,7 +136,7 @@ export const Addition = observer<IAdditionProps>(
         type="dashed"
         block
         {...props}
-        disabled={self?.disabled || array.props?.disabled}
+        disabled={props.disabled || self?.disabled || array.props?.disabled}
         className={cls(`${prefixCls}-addition`, hashId, cssVarCls, props.className)}
         onClick={e => {
           if (array.props?.disabled) return
@@ -175,7 +175,7 @@ export const Copy = observer<CopyProps & { ref?: Ref<HTMLButtonElement> }, { for
         type="text"
         {...restProps}
         style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
-        disabled={self?.disabled || array.props?.disabled}
+        disabled={props.disabled || self?.disabled || array.props?.disabled}
         className={cls(
           `${prefixCls}-copy`,
           hashId,
@@ -231,7 +231,7 @@ export const Remove = observer<
         type="text"
         {...restProps}
         style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
-        disabled={self?.disabled || array.props?.disabled}
+        disabled={props.disabled || self?.disabled || array.props?.disabled}
         className={cls(
           `${prefixCls}-remove`,
           hashId,
@@ -276,7 +276,7 @@ export const MoveDown = observer<
         type="text"
         {...restProps}
         style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
-        disabled={self?.disabled || array.props?.disabled}
+        disabled={props.disabled || self?.disabled || array.props?.disabled}
         className={cls(
           `${prefixCls}-move-down`,
           self?.disabled ? `${prefixCls}-move-down-disabled` : '',
@@ -319,7 +319,7 @@ export const MoveUp = observer<
         type="text"
         {...restProps}
         style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
-        disabled={self?.disabled || array.props?.disabled}
+        disabled={props.disabled || self?.disabled || array.props?.disabled}
         className={cls(`${prefixCls}-move-up`, self?.disabled ? `${prefixCls}-move-up-disabled` : '', props.className)}
         ref={ref}
         onClick={e => {

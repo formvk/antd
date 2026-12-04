@@ -55,6 +55,7 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
   })
 
   const setDisplay = action.bound((target: number) => {
+    if (target < 0 || target >= env.steps.length) return
     const currentStep = env.steps[target]
     env.steps.forEach(({ name }) => {
       env.form?.query(`${env.field?.address}.${name}`).take(field => {
@@ -88,6 +89,7 @@ export const createFormStep = (defaultCurrent = 0): IFormStep => {
     },
     current: defaultCurrent,
     setCurrent(key: number) {
+      if (key < 0 || key >= env.steps.length) return
       setDisplay(key)
       formStep.current = key
     },

@@ -13,9 +13,10 @@ import { usePrefixCls } from '../../hooks'
 import type { ArrayItemSchemaMode, ArrayTitleRender } from '../../shared'
 import { getArrayItemSchema, isComponentOf } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
+import type { IArrayBaseProps } from '../array-base'
 import { useStyle } from './style'
 
-export interface IArrayCollapseProps extends CollapseProps {
+export interface IArrayCollapseProps extends CollapseProps, IArrayBaseProps {
   defaultOpenPanelCount?: number
   /**
    * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
@@ -61,6 +62,8 @@ const insertActiveKeys = (activeKeys: string[], index: number) => {
   if (activeKeys.length <= index) return activeKeys.concat(String(index))
   return activeKeys.reduce<string[]>((buf, key) => {
     const keyIndex = Number(key)
+    // 非数字 key（自定义 recordKey）不参与索引重排，原样保留
+    if (!Number.isFinite(keyIndex)) return buf.concat(key)
     if (keyIndex < index) return buf.concat(key)
     if (keyIndex === index) return buf.concat([key, String(keyIndex + 1)])
     return buf.concat(String(keyIndex + 1))
@@ -68,11 +71,27 @@ const insertActiveKeys = (activeKeys: string[], index: number) => {
 }
 
 const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
-  const { itemSchemaMode, renderTitle, defaultActiveKey, activeKey: activeKeyProp, onChange, ...restProps } = props
+  const {
+    itemSchemaMode,
+    renderTitle,
+    defaultActiveKey,
+    activeKey: activeKeyProp,
+    onChange,
+    disabled,
+    onAdd,
+    onCopy,
+    onRemove,
+    onMoveUp,
+    onMoveDown,
+    ...restProps
+  } = props
   const field = useField<ArrayField>()
   const schema = useFieldSchema()
   const prefixCls = usePrefixCls('formvk-array-collapse', props)
   const [hashId, cssVarCls] = useStyle(prefixCls, `${prefixCls}-item`)
+  const collapseProps = { ...restProps } as CollapseProps & { value?: unknown }
+  // 内核注入的 value 不能透传给 Collapse
+  delete collapseProps.value
   // Hook 必须在 early return 之前调用，保证渲染间调用顺序一致
   const dataSource = Array.isArray(field?.value) ? field.value : []
   const defaultOpenPanelCount = props.defaultOpenPanelCount ?? 5
@@ -112,7 +131,7 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
   const renderItems = () => {
     return (
       <Collapse
-        {...restProps}
+        {...collapseProps}
         activeKey={activeKeys}
         onChange={(keys: string[]) => {
           setInnerActiveKeys(toArr(keys))
@@ -202,13 +221,19 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
   }
   return (
     <ArrayBase
+      disabled={disabled}
+      onCopy={onCopy}
+      onRemove={onRemove}
+      onMoveUp={onMoveUp}
+      onMoveDown={onMoveDown}
       onAdd={index => {
         if (field.recordKey) {
           const key = String(field.getRecordKey(index))
           setInnerActiveKeys(keys => (keys.includes(key) ? keys : keys.concat(key)))
-          return
+        } else {
+          setInnerActiveKeys(keys => insertActiveKeys(keys, index))
         }
-        setInnerActiveKeys(keys => insertActiveKeys(keys, index))
+        onAdd?.(index)
       }}
     >
       {renderEmpty()}

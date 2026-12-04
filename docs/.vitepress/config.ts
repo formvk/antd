@@ -124,7 +124,13 @@ const demoAutoWrapPlugin = (): Plugin => ({
     if (id.includes('?')) return
     if (!/[\\/]docs[\\/]demos[\\/][^\\/]+\.tsx$/.test(id) || id.endsWith('DemoTheme.tsx')) return
     const match = code.match(/export default ([A-Za-z_$][\w$]*)/)
-    if (!match) return
+    if (!match) {
+      // 匿名或表达式形式的默认导出无法自动包裹主题，构建期直接报错，避免静默丢失
+      if (/export default\b/.test(code)) {
+        throw new Error(`[demo-auto-wrap] ${id} 的默认导出必须是具名标识符`)
+      }
+      return
+    }
     return {
       code: `import { withDemoTheme as __demoWithTheme } from './DemoTheme'\n${code.replace(
         match[0],

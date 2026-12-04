@@ -4,7 +4,13 @@ import cls from 'classnames'
 import { createElement, useContext, useMemo } from 'react'
 import type { CSSProperties, ElementType, FC, FormEventHandler, PropsWithChildren, ReactNode } from 'react'
 
-import { FormLayoutDeepContext, FormLayoutShallowContext, useFormDeepLayout, usePrefixCls } from '../../hooks'
+import {
+  FormLayoutDeepContext,
+  FormLayoutShallowContext,
+  useFormDeepLayout,
+  useFormShallowLayout,
+  usePrefixCls,
+} from '../../hooks'
 import type { IFormSemanticClassNames, IFormSemanticStyles } from './semantic'
 import { mergeFormClassNames, mergeFormStyles, stripFormSemanticRoot } from './semantic'
 import { useResponsiveFormLayout } from './useResponsiveFormLayout'
@@ -137,7 +143,9 @@ const SHALLOW_LAYOUT_KEYS: (keyof IFormLayoutProps)[] = [
   'colon',
   'requiredMark',
   'variant',
+  'layout',
   'labelAlign',
+  'wrapperAlign',
   'labelWidth',
   'labelWrap',
   'labelCol',
@@ -150,7 +158,12 @@ const SHALLOW_LAYOUT_KEYS: (keyof IFormLayoutProps)[] = [
   'bordered',
   'fullness',
   'inset',
+  'spaceGap',
+  'gridColumnGap',
+  'gridRowGap',
 ]
+
+const EMPTY_SHALLOW_LAYOUT: IFormLayoutContext = {}
 
 const pickShallowLayout = (props: IFormLayoutProps): Partial<IFormLayoutContext> => {
   const result: Partial<IFormLayoutContext> = {}
@@ -174,6 +187,7 @@ export const FormLayout: FC<PropsWithChildren<IFormLayoutProps>> = ({
 }) => {
   const { ref, props } = useResponsiveFormLayout(otherProps)
   const deepLayout = useFormDeepLayout()
+  const parentShallowLayout = useFormShallowLayout()
   const configContext = useContext(ConfigProvider.ConfigContext)
   const direction = props.direction ?? configContext?.direction ?? 'ltr'
   const formPrefixCls = usePrefixCls('form', { prefixCls })
@@ -199,12 +213,13 @@ export const FormLayout: FC<PropsWithChildren<IFormLayoutProps>> = ({
   }, [deepLayout, props, shallow])
   const shallowProps = useMemo(() => {
     if (!shallow) return undefined
-    const nextProps = { ...props }
+    // 继承外层 shallow 配置，同级显式传入的值优先
+    const nextProps = { ...parentShallowLayout, ...pickShallowLayout(props) }
     // 语义部位统一从 deep context 下发，避免同一层重复合并
     delete nextProps.classNames
     delete nextProps.styles
     return nextProps
-  }, [props, shallow])
+  }, [parentShallowLayout, props, shallow])
   const renderChildren = () => {
     // 通过 antd 原生的 ConfigProvider 下发尺寸、变体与方向，控件由 useSize / useVariant 统一消费
     return (
@@ -214,7 +229,9 @@ export const FormLayout: FC<PropsWithChildren<IFormLayoutProps>> = ({
         direction={direction}
       >
         <FormLayoutDeepContext.Provider value={newDeepLayout}>
-          <FormLayoutShallowContext.Provider value={shallowProps}>{children}</FormLayoutShallowContext.Provider>
+          <FormLayoutShallowContext.Provider value={shallowProps ?? EMPTY_SHALLOW_LAYOUT}>
+            {children}
+          </FormLayoutShallowContext.Provider>
         </FormLayoutDeepContext.Provider>
       </ConfigProvider>
     )

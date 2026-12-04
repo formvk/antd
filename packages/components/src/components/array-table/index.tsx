@@ -11,13 +11,13 @@ import type { SelectProps } from 'antd/es/select'
 import type { ColumnProps, ColumnsType } from 'antd/es/table'
 import type { TableProps } from 'antd/es/table'
 import cls from 'classnames'
-import { createContext, createElement, useCallback, useContext, useMemo, useRef, useState } from 'react'
+import { createContext, createElement, useCallback, useContext, useMemo, useState } from 'react'
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
 import { usePrefixCls } from '../../hooks'
 import { isComponentOf, SortableElement, SortableItems, SortableRoot } from '../../shared'
 import { Addition, ArrayBase, ArrayBaseItem, useArray } from '../array-base'
-import type { IAdditionProps } from '../array-base'
+import type { IAdditionProps, IArrayBaseProps } from '../array-base'
 import { useStyle } from './style'
 
 interface ObservableColumnSource {
@@ -155,10 +155,6 @@ const useAddition = () => {
   }, null)
 }
 
-const schedulerRequest = {
-  request: null as null | number,
-}
-
 const StatusSelect: ReactFC<IStatusSelectProps> = observer(
   props => {
     const field = useField<ArrayField>()
@@ -200,14 +196,7 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
       />
     )
   },
-  {
-    scheduler: update => {
-      clearTimeout(schedulerRequest.request as any)
-      schedulerRequest.request = setTimeout(() => {
-        update()
-      }, 100) as unknown as number
-    },
-  }
+  { displayName: 'StatusSelect' }
 )
 
 const PaginationContext = createContext<PaginationAction>({})
@@ -216,7 +205,7 @@ const usePagination = () => {
 }
 
 const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
-  const [current, setCurrent] = useState(1)
+  const [current, setCurrent] = useState(() => props.current ?? 1)
   const prefixCls = usePrefixCls('formvk-array-table')
   const [hashId, cssVarCls] = useStyle(prefixCls)
   const [pageSize, setPageSize] = useState(props.pageSize || 10)
@@ -247,6 +236,13 @@ const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
   if (props.pageSize !== prevPageSizeProp) {
     setPrevPageSizeProp(props.pageSize)
     setPageSize(props.pageSize || 10)
+  }
+
+  // 受控 current 变化时同步内部页码
+  const [prevCurrentProp, setPrevCurrentProp] = useState(props.current)
+  if (props.current !== prevCurrentProp) {
+    setPrevCurrentProp(props.current)
+    setCurrent(props.current ?? 1)
   }
 
   // 数据缩减后当前页越界时回退到末页
@@ -328,10 +324,11 @@ const RowComp: ReactFC<HTMLAttributes<HTMLTableRowElement>> = props => {
   )
 }
 
-export type IArrayTableProps = Omit<TableProps<any>, 'onChange' | 'columns' | 'dataSource' | 'components' | 'rowKey'>
+export type IArrayTableProps = Omit<TableProps<any>, 'onChange' | 'columns' | 'dataSource' | 'components' | 'rowKey'> &
+  IArrayBaseProps
 
 const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTableProps) => {
-  const ref = useRef<HTMLDivElement>(null)
+  const { disabled, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...restProps } = props
   const [tbodyEl, setTbodyEl] = useState<HTMLTableSectionElement | null>(null)
   const field = useField<ArrayField>()
   const prefixCls = usePrefixCls('formvk-array-table')
@@ -356,11 +353,10 @@ const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTab
     return field?.getRecordKey(index) ?? index
   }
   const addTdStyles = (id: number) => {
-    const node = tbodyEl?.querySelector(`.${prefixCls}-row-${id}`)
-    const helper = document.body.querySelector(`.${prefixCls}-sort-helper`)
-    if (!helper) return
+    const helper = tbodyEl
+    const node = helper?.querySelector(`.${prefixCls}-row-${id}`)
     const tds = node?.querySelectorAll('td')
-    if (!tds) return
+    if (!helper || !tds) return
     requestAnimationFrame(() => {
       helper.querySelectorAll('td').forEach((td, index) => {
         if (tds[index]) {
@@ -369,13 +365,24 @@ const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTab
       })
     })
   }
+  const tableProps = { ...restProps } as TableProps<any> & { value?: unknown }
+  // 内核注入的 value / onChange 会污染数组字段值，不能透传给 Table
+  delete tableProps.value
+  delete tableProps.onChange
 
   return (
     <ArrayTablePagination {...pagination} dataSource={dataSource} showPagination={showPagination}>
       {(pageDataSource, pager) => {
         return (
-          <div ref={ref} className={cls(prefixCls, hashId, cssVarCls)}>
-            <ArrayBase>
+          <div className={cls(prefixCls, hashId, cssVarCls)}>
+            <ArrayBase
+              disabled={disabled}
+              onAdd={onAdd}
+              onCopy={onCopy}
+              onRemove={onRemove}
+              onMoveUp={onMoveUp}
+              onMoveDown={onMoveDown}
+            >
               <TableBodyRefContext.Provider value={setTbodyEl}>
                 <SortableRoot
                   onSortStart={event => addTdStyles(event.active.id as number)}
@@ -384,12 +391,9 @@ const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTab
                   <Table
                     size="small"
                     bordered
-                    {...props}
+                    {...tableProps}
                     // 行 key 由数组字段的 recordKey 统一管理
                     rowKey={defaultRowKey}
-                    // 内核会向字段组件注入 onChange，antd Table 的 onChange 参数会污染数组字段值，
-                    // 因此这里不能把内核的 onChange 透传给 Table
-                    onChange={() => {}}
                     onRow={(record, rowIndex): RowProps => ({
                       ...props.onRow?.(record, rowIndex),
                       'data-index': record[indexKey],

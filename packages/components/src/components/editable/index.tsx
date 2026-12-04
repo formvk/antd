@@ -7,7 +7,7 @@ import type { ReactFC } from '@formvk/reactive-react'
 import { Popover as AntdPopover } from 'antd'
 import type { PopoverProps } from 'antd/es/popover'
 import cls from 'classnames'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 
 import { useClickAway, usePrefixCls } from '../../hooks'
@@ -96,6 +96,10 @@ const InternalEditable: ReactFC<IFormItemProps> = observer(props => {
     recover()
   }, innerRef)
 
+  useEffect(() => {
+    ref.current = editable
+  }, [editable])
+
   const onClick = (e: MouseEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement
     const close = innerRef.current?.querySelector(`.${prefixCls}-close-btn`) || null
@@ -110,8 +114,6 @@ const InternalEditable: ReactFC<IFormItemProps> = observer(props => {
       })
     }
   }
-
-  ref.current = editable
 
   return (
     <div className={cls(prefixCls, hashId, cssVarCls)} ref={innerRef} onClick={onClick}>

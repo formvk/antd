@@ -324,7 +324,7 @@ const InnerFormItem: ReactFC<IFormItemProps> = connect(
   mapProps((props, field) => {
     if (isVoidField(field))
       return {
-        label: field.title || props.label,
+        label: props.label || field.title,
         asterisk: props.asterisk,
         extra: props.extra || field.description,
       }

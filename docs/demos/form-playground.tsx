@@ -1,7 +1,5 @@
 import { SchemaForm } from '@formvk/antd'
 import { createForm, createSchema, observer } from '@formvk/react'
-import dayjs from 'dayjs'
-import type { Dayjs } from 'dayjs'
 import { useEffect, useState } from 'react'
 
 import { f } from '@/form-components'
@@ -26,10 +24,10 @@ interface FormValues {
   tags?: string[]
   dept?: string
   region?: string[]
-  birthday?: Dayjs
-  period?: [Dayjs, Dayjs]
-  time?: Dayjs
-  timeRange?: [Dayjs, Dayjs]
+  birthday?: string
+  period?: [string, string]
+  time?: string
+  timeRange?: [string, string]
   enabled?: boolean
   level?: number
   score?: number
@@ -70,7 +68,7 @@ const tableData = [
 const schema = createSchema<FormValues>({
   username: f.Input({ title: 'Input' }),
   bio: f.TextArea({ title: 'TextArea', componentProps: { rows: 2 } }),
-  password: f.Password({ title: 'Password' }),
+  password: f.Password({ title: 'Password', componentProps: { checkStrength: true } }),
   age: f.InputNumber({ title: 'InputNumber' }),
   email: f.AutoComplete({
     title: 'AutoComplete',
@@ -154,10 +152,10 @@ const initialValues: FormValues = {
   tags: ['admin', 'guest'],
   dept: 'fe',
   region: ['zj', 'hz'],
-  birthday: dayjs('1995-06-01'),
-  period: [dayjs('2024-01-01'), dayjs('2024-12-31')],
-  time: dayjs('2024-01-01 09:30:00'),
-  timeRange: [dayjs('2024-01-01 09:30:00'), dayjs('2024-01-01 18:00:00')],
+  birthday: '1995-06-01',
+  period: ['2024-01-01', '2024-12-31'],
+  time: '2024-01-01 09:30:00',
+  timeRange: ['2024-01-01 09:30:00', '2024-01-01 18:00:00'],
   enabled: true,
   level: 40,
   score: 4,

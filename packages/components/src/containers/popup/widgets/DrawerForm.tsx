@@ -29,7 +29,11 @@ export const DrawerForm = observer((props: DrawerFormProps) => {
 
   const handleOk = async (e: PopupTriggerEvent) => {
     if ((await onOk?.(e)) === false) return
-    await popup.onSubmit()
+    try {
+      await popup.onSubmit()
+    } catch {
+      // 校验失败时保持弹窗开启，避免未处理的 Promise 异常
+    }
   }
 
   const handleCancel = async (e: PopupTriggerEvent) => {

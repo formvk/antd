@@ -57,7 +57,7 @@ export interface IArrayItemsProps extends Omit<HTMLAttributes<HTMLDivElement>, k
 }
 
 const InternalArrayItems: ReactFC<IArrayItemsProps> = observer(props => {
-  const { itemSchemaMode, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...restProps } = props
+  const { itemSchemaMode, disabled, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...restProps } = props
   const field = useField<ArrayField>()
   const prefixCls = usePrefixCls('formvk-array-items')
   const [hashId, cssVarCls] = useStyle(prefixCls)
@@ -66,9 +66,20 @@ const InternalArrayItems: ReactFC<IArrayItemsProps> = observer(props => {
   if (!field) return null
   if (!schema) throw new Error('can not found schema object')
   const dataSource = Array.isArray(field.value) ? field.value : []
+  const containerProps = { ...restProps } as HTMLAttributes<HTMLDivElement> & { value?: unknown }
+  // 内核注入的 value / onChange 会污染根节点 DOM，不能透传
+  delete containerProps.value
+  delete containerProps.onChange
   return (
-    <ArrayBase onAdd={onAdd} onCopy={onCopy} onRemove={onRemove} onMoveUp={onMoveUp} onMoveDown={onMoveDown}>
-      <div {...restProps} onChange={() => {}} className={cls(prefixCls, hashId, cssVarCls, props.className)}>
+    <ArrayBase
+      disabled={disabled}
+      onAdd={onAdd}
+      onCopy={onCopy}
+      onRemove={onRemove}
+      onMoveUp={onMoveUp}
+      onMoveDown={onMoveDown}
+    >
+      <div {...containerProps} className={cls(prefixCls, hashId, cssVarCls, props.className)}>
         <SortableList
           list={dataSource.slice()}
           className={`${prefixCls}-sort-helper`}
@@ -105,11 +116,7 @@ export const ArrayItemsItem: ReactFC<
   const prefixCls = usePrefixCls('formvk-array-items')
   const [hashId, cssVarCls] = useStyle(prefixCls)
   return (
-    <div
-      {...props}
-      onChange={() => {}}
-      className={cls(`${prefixCls}-${props.type || 'card'}`, hashId, cssVarCls, props.className)}
-    >
+    <div {...props} className={cls(`${prefixCls}-${props.type || 'card'}`, hashId, cssVarCls, props.className)}>
       {props.children}
     </div>
   )

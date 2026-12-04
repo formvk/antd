@@ -28,6 +28,8 @@ const schema = createSchema<FormValues>({
 
 const Demo = observer(() => {
   const [form] = useState(() => createForm<FormValues>({ values: { align: 'left' } }))
+  // Sticky 演示使用独立表单实例，避免同一 form 挂载两份相同字段
+  const [stickyForm] = useState(() => createForm<FormValues>({ values: { align: 'left' } }))
 
   return (
     <div style={{ display: 'grid', gap: 24 }}>
@@ -56,7 +58,7 @@ const Demo = observer(() => {
           }}
         >
           <div style={{ height: 400 }}>
-            <SchemaForm schema={schema} form={form}>
+            <SchemaForm schema={schema} form={stickyForm}>
               <FormButtonGroup.Sticky align="right">
                 <Submit>提交</Submit>
                 <Reset>重置</Reset>

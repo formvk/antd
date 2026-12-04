@@ -1,4 +1,5 @@
 import { Checkbox } from 'antd'
+import type { TableRowSelection } from 'antd/es/table/interface'
 
 import { completedKeys, getCompatibleAllSelected } from '../utils'
 
@@ -66,7 +67,7 @@ const getTitleAddon = (
   readOnly: boolean,
   checkStrictly: boolean | undefined,
   onChange: (selectedRowKeys: any[], record: any[]) => any
-) => {
+): Pick<TableRowSelection<any>, 'columnTitle'> => {
   if (mode === 'single') {
     return {}
   }

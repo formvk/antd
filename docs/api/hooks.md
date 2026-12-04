@@ -82,22 +82,17 @@ function useIndex(index?: number): number
 ### useRecord
 
 ```ts
-function useRecord(record?: number): any
+function useRecord(record?: any): any
 ```
 
-获取当前数组项在数据源中的位置：优先取 ItemContext 提供的值，否则使用入参。
+读取当前数组项的数据：优先取 ItemContext 提供的记录，否则使用入参。
 
 ```tsx
-import { useArray, useIndex } from '@formvk/antd'
+import { useRecord } from '@formvk/antd'
 
 export const ItemTitle = () => {
-  const array = useArray()
-  const index = useIndex()
-  return (
-    <span>
-      #{index + 1} / {array?.field.value?.length ?? 0}
-    </span>
-  )
+  const record = useRecord()
+  return <span>{record?.name}</span>
 }
 ```
 

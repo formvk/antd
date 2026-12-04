@@ -11,6 +11,7 @@ import { usePrefixCls } from '../../hooks'
 import type { ArrayItemSchemaMode, ArrayTitleRender } from '../../shared'
 import { getArrayItemSchema, isComponentOf } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
+import type { IArrayBaseProps } from '../array-base'
 import { useStyle } from './style'
 
 const isAdditionComponent = (schema: ISchema) => {
@@ -47,7 +48,7 @@ const isOperationComponent = (schema: ISchema) => {
   )
 }
 
-export interface IArrayCardsProps extends CardProps {
+export interface IArrayCardsProps extends Omit<CardProps, 'onCopy'>, IArrayBaseProps {
   /**
    * `items` 为数组（元组）时，索引超出元组长度的 schema 取用策略
    * @default 'first'
@@ -58,13 +59,17 @@ export interface IArrayCardsProps extends CardProps {
 }
 
 export const ArrayCards: ReactFC<IArrayCardsProps> = observer(props => {
-  const { itemSchemaMode, renderTitle, ...restProps } = props
+  const { itemSchemaMode, renderTitle, disabled, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...restProps } = props
   const field = useField<ArrayField>()
   const schema = useFieldSchema()
   if (!field) return null
   const dataSource = Array.isArray(field.value) ? field.value : []
   const prefixCls = usePrefixCls('formvk-array-cards', props)
   const [hashId, cssVarCls] = useStyle(prefixCls, `${prefixCls}-item`)
+  const cardProps = { ...restProps } as Omit<CardProps, 'onCopy'> & { value?: unknown }
+  // 内核注入的 value / onChange 不能透传给 Card
+  delete cardProps.value
+  delete cardProps.onChange
 
   if (!schema) throw new Error('can not found schema object')
 
@@ -118,8 +123,7 @@ export const ArrayCards: ReactFC<IArrayCardsProps> = observer(props => {
         // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
         <ArrayBaseItem key={field.getRecordKey(index)} index={index} record={() => field.value?.[index]}>
           <Card
-            {...restProps}
-            onChange={() => {}}
+            {...cardProps}
             className={cls(`${prefixCls}-item`, hashId, cssVarCls, props.className)}
             title={title}
             extra={extra}
@@ -144,8 +148,7 @@ export const ArrayCards: ReactFC<IArrayCardsProps> = observer(props => {
     if (dataSource?.length) return
     return (
       <Card
-        {...restProps}
-        onChange={() => {}}
+        {...cardProps}
         className={cls(`${prefixCls}-item`, hashId, cssVarCls, props.className)}
         title={props.title || field.title}
       >
@@ -155,7 +158,14 @@ export const ArrayCards: ReactFC<IArrayCardsProps> = observer(props => {
   }
 
   return (
-    <ArrayBase>
+    <ArrayBase
+      disabled={disabled}
+      onAdd={onAdd}
+      onCopy={onCopy}
+      onRemove={onRemove}
+      onMoveUp={onMoveUp}
+      onMoveDown={onMoveDown}
+    >
       {renderEmpty()}
       {renderItems()}
       {renderAddition()}

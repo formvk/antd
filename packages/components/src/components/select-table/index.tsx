@@ -309,6 +309,8 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer(props => {
             : ({
                 ...rowSelection,
                 ...titleAddon,
+                // 用户自定义表头文案优先于全选 Checkbox
+                columnTitle: rowSelection?.columnTitle ?? titleAddon.columnTitle,
                 getCheckboxProps: (record: any) => ({
                   ...(rowSelection?.getCheckboxProps?.(record) as any),
                   disabled: disabled || record?.disabled,

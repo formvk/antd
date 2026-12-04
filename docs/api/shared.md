@@ -112,7 +112,7 @@ const value = formatDayjsValue(rangeValue, ['YYYY-MM-DD', 'HH:mm'], '')
 function pickDataProps(props?: Record<string, any>): Record<string, any>
 ```
 
-提取 key 中包含 `data-` 的属性，返回新对象，常用于把 `data-*` 透传到根节点。
+提取 key 以 `data-` 开头的属性，返回新对象，常用于把 `data-*` 透传到根节点。
 
 ```tsx
 <div {...pickDataProps(props)} />

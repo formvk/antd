@@ -30,7 +30,11 @@ export const ModalForm = observer((props: ModalFormProps) => {
       confirmLoading={popup.form.submitting}
       onOk={async e => {
         if ((await onOk?.(e)) === false) return
-        await popup.onSubmit()
+        try {
+          await popup.onSubmit()
+        } catch {
+          // 校验失败时保持弹窗开启，避免未处理的 Promise 异常
+        }
       }}
       onCancel={async e => {
         if ((await onCancel?.(e)) === false) return

@@ -2,15 +2,18 @@ import { DndContext } from '@dnd-kit/core'
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core'
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import type { ReactFC } from '@formvk/reactive-react'
-import { useMemo } from 'react'
+import { createContext, useContext, useMemo } from 'react'
 import type { CSSProperties, HTMLAttributes, PropsWithChildren, ReactElement } from 'react'
 
 import { SortableItemContext, useSortableItem } from '../hooks'
+
+const SortableStartContext = createContext(0)
 
 export interface ISortableRootProps {
   accessibility?: {
     container?: Element
   }
+  start?: number
   onSortStart?: (event: DragStartEvent) => void
   onSortEnd?: (event: { oldIndex: number; newIndex: number }) => void
 }
@@ -20,12 +23,13 @@ export interface ISortableRootProps {
  * 用于需要把拖拽上下文放在特定容器之外（如 ArrayTable 的 tbody）的场景。
  */
 export function SortableRoot(props: PropsWithChildren<ISortableRootProps>) {
+  const start = props.start ?? 0
   const handleSortEnd = (event: DragEndEvent) => {
     const { active, over } = event
     if (!over) return
     props.onSortEnd?.({
-      oldIndex: +active.id - 1,
-      newIndex: +over.id - 1,
+      oldIndex: +active.id - 1 - start,
+      newIndex: +over.id - 1 - start,
     })
   }
 
@@ -40,9 +44,11 @@ export function SortableRoot(props: PropsWithChildren<ISortableRootProps>) {
 export function SortableItems(props: PropsWithChildren<{ list: any[]; start?: number }>) {
   const start = props.start ?? 0
   return (
-    <SortableContext items={props.list.map((_, index) => index + start + 1)} strategy={verticalListSortingStrategy}>
-      {props.children}
-    </SortableContext>
+    <SortableStartContext.Provider value={start}>
+      <SortableContext items={props.list.map((_, index) => index + start + 1)} strategy={verticalListSortingStrategy}>
+        {props.children}
+      </SortableContext>
+    </SortableStartContext.Provider>
   )
 }
 
@@ -57,7 +63,7 @@ export function SortableContainer<T extends HTMLAttributes<HTMLElement>>(
   return function SortableContainerComponent(props: ISortableContainerProps & T) {
     const { list, start = 0, accessibility, onSortStart, onSortEnd, ...restProps } = props
     return (
-      <SortableRoot accessibility={accessibility} onSortStart={onSortStart} onSortEnd={onSortEnd}>
+      <SortableRoot start={start} accessibility={accessibility} onSortStart={onSortStart} onSortEnd={onSortEnd}>
         <SortableItems list={list} start={start}>
           <Component {...(restProps as unknown as T)}>{props.children}</Component>
         </SortableItems>
@@ -76,8 +82,9 @@ export function SortableElement<T extends HTMLAttributes<HTMLElement>>(
 ): ReactFC<T & ISortableElementProps> {
   return function SortableElementComponent(props: T & ISortableElementProps) {
     const { index = 0, lockAxis, ...restProps } = props
+    const start = useContext(SortableStartContext)
     const sortable = useSortable({
-      id: index + 1,
+      id: index + start + 1,
     })
     const { setNodeRef, transform, transition, isDragging } = sortable
     const resolvedTransform = useMemo(() => {
