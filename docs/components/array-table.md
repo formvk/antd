@@ -20,9 +20,10 @@
 | `bordered` | `boolean` | 是否带边框 |
 | `scroll` | `object` | 滚动配置，如 `{ x: '100%' }` |
 | `size` | `'small' \| 'middle' \| 'large'` | 表格尺寸 |
-| `rowKey` | `string` | 行 key，缺省使用索引 |
 
 通用数组属性（`disabled` / `onAdd` / `onCopy` / `onRemove` / `onMoveUp` / `onMoveDown`）见 [ArrayBase](/components/array-base#数组属性)。
+
+> 内核会向字段组件注入 `onChange`，其参数签名与 antd Table 的 `onChange` 不同。为避免分页、筛选、排序参数被写入数组字段值，ArrayTable 内部会屏蔽 Table 的 `onChange`；`columns`、`dataSource`、`components`、`rowKey` 由组件根据 schema、数组字段值与内核 `recordKey` 生成，不支持通过属性传入。行 key 规则见 [ArrayBase 数组项稳定键](/components/array-base#数组项稳定键-recordkey)。
 
 ## 列组件与操作组件
 

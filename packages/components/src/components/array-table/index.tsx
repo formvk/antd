@@ -48,6 +48,7 @@ interface PaginationAction {
   totalPage?: number
   pageSize?: number
   startIndex?: number
+  showPagination?: boolean
   changePage?: (page: number) => void
 }
 
@@ -173,7 +174,7 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
       const hasError = errors.some(({ address }) => {
         const currentIndex = parseIndex(address)
         const startIndex = props.pageSize ? (val - 1) * props.pageSize : 0
-        const endIndex = props.pageSize ? val * props.pageSize : props.options?.length || 0
+        const endIndex = props.pageSize ? val * props.pageSize - 1 : (props.options?.length || 0) - 1
         return currentIndex >= startIndex && currentIndex <= endIndex
       })
       return {
@@ -281,8 +282,8 @@ const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
   }
 
   const paginationContext = useMemo(
-    () => ({ current, totalPage, pageSize, startIndex, changePage: handleChange }),
-    [current, totalPage, pageSize, startIndex, handleChange]
+    () => ({ current, totalPage, pageSize, startIndex, showPagination, changePage: handleChange }),
+    [current, totalPage, pageSize, startIndex, showPagination, handleChange]
   )
 
   return (
@@ -309,9 +310,14 @@ const WrapperComp = (props: HTMLAttributes<HTMLTableSectionElement>) => {
   )
 }
 
+type RowProps = HTMLAttributes<HTMLTableRowElement> & {
+  'data-index'?: number
+}
+
 const RowComp: ReactFC<HTMLAttributes<HTMLTableRowElement>> = props => {
   const prefixCls = usePrefixCls('formvk-array-table')
-  const index = (props as any)['data-row-key'] || 0
+  // 拖拽与样式定位依赖数组中的全局索引，不能使用可能被 recordKey 替换掉的 data-row-key
+  const index = Number((props as RowProps)['data-index']) || 0
   return (
     <SortableRow
       lockAxis="y"
@@ -322,7 +328,9 @@ const RowComp: ReactFC<HTMLAttributes<HTMLTableRowElement>> = props => {
   )
 }
 
-const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps<any>) => {
+export type IArrayTableProps = Omit<TableProps<any>, 'onChange' | 'columns' | 'dataSource' | 'components' | 'rowKey'>
+
+const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTableProps) => {
   const ref = useRef<HTMLDivElement>(null)
   const [tbodyEl, setTbodyEl] = useState<HTMLTableSectionElement | null>(null)
   const field = useField<ArrayField>()
@@ -343,7 +351,9 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
   const showPagination = isBool(props.pagination) ? props.pagination : true
   if (!field) return null
   const defaultRowKey = (record: any) => {
-    return record[indexKey]
+    const index = record[indexKey]
+    // 行 key 优先使用内核 recordKey，未配置时回退到数组索引
+    return field?.getRecordKey(index) ?? index
   }
   const addTdStyles = (id: number) => {
     const node = tbodyEl?.querySelector(`.${prefixCls}-row-${id}`)
@@ -374,8 +384,16 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
                   <Table
                     size="small"
                     bordered
-                    rowKey={defaultRowKey}
                     {...props}
+                    // 行 key 由数组字段的 recordKey 统一管理
+                    rowKey={defaultRowKey}
+                    // 内核会向字段组件注入 onChange，antd Table 的 onChange 参数会污染数组字段值，
+                    // 因此这里不能把内核的 onChange 透传给 Table
+                    onChange={() => {}}
+                    onRow={(record, rowIndex): RowProps => ({
+                      ...props.onRow?.(record, rowIndex),
+                      'data-index': record[indexKey],
+                    })}
                     pagination={false}
                     columns={columns}
                     dataSource={pageDataSource}
@@ -410,7 +428,7 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
 
 export const ArrayTableAddition: ReactFC<IAdditionProps> = props => {
   const array = useArray()
-  const { current = 1, pageSize = 10, changePage } = usePagination()
+  const { current = 1, pageSize = 10, showPagination = true, changePage } = usePagination()
   return (
     <Addition
       {...props}
@@ -418,7 +436,7 @@ export const ArrayTableAddition: ReactFC<IAdditionProps> = props => {
         // Addition 内部先写入新行再触发 onClick，这里的 total 已包含新增项
         const total = array?.field?.value?.length || 0
         const nextPage = Math.ceil(total / pageSize)
-        if (nextPage !== current && isFn(changePage)) {
+        if (showPagination && nextPage !== current && isFn(changePage)) {
           changePage(nextPage)
         }
         props.onClick?.(e)

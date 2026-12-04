@@ -5,6 +5,7 @@ import {
   ArrayCards,
   ArrayCollapse,
   ArrayItems,
+  ArrayTable,
   ArrayTabs,
   AutoComplete,
   Cascader,
@@ -54,7 +55,7 @@ const { OptionsProvider, fragment: f } = createSchemaOptions({
     FormStep,
     StepPane,
   },
-  arrayComponents: { ArrayCards, ArrayCollapse, ArrayItems, ArrayTabs, SelectTable },
+  arrayComponents: { ArrayCards, ArrayCollapse, ArrayItems, ArrayTable, ArrayTabs, SelectTable },
   defaultDecorator: 'FormItem',
 })
 

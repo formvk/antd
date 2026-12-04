@@ -13,6 +13,7 @@ export { ArrayItems } from './array-items'
 export type { IArrayItemsProps } from './array-items'
 
 export { ArrayTable } from './array-table'
+export type { IArrayTableProps } from './array-table'
 
 export { ArrayTabs } from './array-tabs'
 export type { IArrayTabsProps } from './array-tabs'

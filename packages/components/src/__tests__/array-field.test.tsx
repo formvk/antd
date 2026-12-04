@@ -53,6 +53,70 @@ describe('ArrayItems', () => {
   })
 })
 
+describe('ArrayTable 分页', () => {
+  const users = Array.from({ length: 11 }, (_, index) => ({ name: `user-${index}` }))
+  const userTable = (options?: any) =>
+    f.ArrayTable(
+      f.Object({
+        name: f.Column({ title: '姓名', properties: { name: f.Input() } }),
+      }),
+      options
+    )
+  const renderTable = (options?: any) => {
+    const form = createForm({ values: { users } })
+    return render(
+      <Form form={form}>
+        <SchemaField schema={createSchema({ users: userTable(options) })} />
+      </Form>
+    )
+  }
+
+  it('默认仅渲染当前页并显示分页器', () => {
+    const html = renderTable()
+    expect(html).toContain('value="user-9"')
+    expect(html).not.toContain('value="user-10"')
+    expect(html).toContain('formvk-array-table-pagination')
+  })
+
+  it('pagination=false 时渲染全部数据并隐藏分页器', () => {
+    const html = renderTable({ componentProps: { pagination: false } })
+    expect(html).toContain('value="user-10"')
+    expect(html).not.toContain('formvk-array-table-pagination')
+  })
+
+  it('行 key 优先使用内核 recordKey，并保留全局索引', () => {
+    const form = createForm({
+      values: {
+        users: [
+          { id: 'a', name: 'alice' },
+          { id: 'b', name: 'bob' },
+        ],
+      },
+    })
+    const schema = createSchema({
+      users: f.ArrayTable(
+        f.Object({
+          id: f.Input({ hidden: true }),
+          name: f.Column({ title: '姓名', properties: { name: f.Input() } }),
+        }),
+        { recordKey: 'id' }
+      ),
+    })
+    const html = render(
+      <Form form={form}>
+        <SchemaField schema={schema} />
+      </Form>
+    )
+    expect(html).toContain('data-row-key="a"')
+    expect(html).toContain('data-row-key="b"')
+    expect(html).toContain('data-index="0"')
+    expect(html).toContain('data-index="1"')
+    // 拖拽与样式定位使用全局索引，而不是业务 rowKey
+    expect(html).toContain('formvk-array-table-row-1')
+    expect(html).toContain('formvk-array-table-row-2')
+  })
+})
+
 describe('renderTitle', () => {
   it('ArrayCards / ArrayCollapse / ArrayTabs 使用自定义标题', () => {
     const form = createForm({
