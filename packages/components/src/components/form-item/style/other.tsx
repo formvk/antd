@@ -421,6 +421,13 @@ export const genOtherStyle: GenerateStyle = token => {
           [`${componentCls}-control-content-component`]: {
             width: '100%',
             minHeight: controlHeight,
+            // 阅读态等无自带行高的内容依赖该行高撑满控件区域
+            lineHeight: controlHeight,
+
+            // ColorPicker 触发器会继承上面的行高，需恢复 antd 自身文本行高
+            [`${antCls}-color-picker-trigger`]: {
+              lineHeight,
+            },
 
             [`&-has-feedback-icon`]: {
               flex: 1,
