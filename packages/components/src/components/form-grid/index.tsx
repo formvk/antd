@@ -3,8 +3,7 @@ import cls from 'classnames'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, FC, PropsWithChildren } from 'react'
 
-import { FormGridContext } from '../../hooks'
-import { usePrefixCls } from '../../hooks'
+import { FormGridProvider, usePrefixCls } from '../../hooks'
 import { pickDataProps } from '../../shared'
 import { useFormLayout } from '../form-layout'
 import { Grid } from './grid'
@@ -64,7 +63,7 @@ const InternalFormGrid = observer(
       }
     }, [grid])
     return (
-      <FormGridContext.Provider value={grid}>
+      <FormGridProvider value={grid}>
         <div
           {...dataProps}
           className={cls(`${prefixCls}-layout`, hashId, cssVarCls, className)}
@@ -77,7 +76,7 @@ const InternalFormGrid = observer(
         >
           {children}
         </div>
-      </FormGridContext.Provider>
+      </FormGridProvider>
     )
   },
   {

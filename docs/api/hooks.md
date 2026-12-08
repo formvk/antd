@@ -54,10 +54,10 @@ export const MyDecorator = (props: IFormItemProps) => {
 ### useFormGrid
 
 ```ts
-function useFormGrid(): Grid<HTMLElement>
+function useFormGrid(): Grid<HTMLElement> | null
 ```
 
-读取 [FormGrid](/components/form-grid) 的上下文实例，可在 FormGrid 子树内获取栅格布局能力。
+读取 [FormGrid](/components/form-grid) 的上下文实例，可在 FormGrid 子树内获取栅格布局能力；未包裹在 FormGrid 内时返回 `null`。上下文由内核 `createContextHook` 创建。
 
 ## 数组
 
@@ -160,7 +160,7 @@ export const LocaleText = () => {
 function usePlaceholder(value?: any): any
 ```
 
-值有效且不为空字符串时返回 `value`，否则返回 `PlaceholderContext` 的内容（默认 `N/A`）。同时导出 `PlaceholderContext` 与 `Placeholder` Provider：
+值有效且不为空字符串时返回 `value`，否则返回占位符上下文的内容（默认 `N/A`）。同时导出 `Placeholder` Provider，上下文由内核 `createContextHook` 创建：
 
 ```tsx
 import { Placeholder } from '@formvk/antd'
@@ -208,12 +208,12 @@ function useSortableItem(): Partial<ISortableItemContext>
 
 ## 表格渲染器
 
-表格渲染器相关 Hooks 从 `@formvk/antd` 导出，需在 `CrudTable` 或 `TableRenderProvider` 子树内使用。
+表格渲染器相关 Hooks 从 `@formvk/antd` 导出，需在 `CrudTable` 或 `TableRenderProvider` 子树内使用。表格模型本身由内核 `TableProvider` / `useTable` 管理，`TableModelProvider` 在其上补充占位符与表达式作用域。
 
 | Hook | 签名 | 说明 |
 | --- | --- | --- |
 | `useTableRenderContext` | `() => TableRenderContextValue<Model>` | 读取完整上下文；缺少上下文时抛出错误 |
-| `useTableModel` | `() => Model` | 读取表格模型 |
+| `useTableModel` | `() => Model` | 读取表格模型（内核 `useTable`） |
 | `useTableScope` | `(scope?: Record<string, unknown>) => object` | 合并上下文 scope、组件 scope 与 `$table` / `$state` |
 | `useTableRenderProps` | `(props: ColumnRenderProps) => RenderProps` | 在渲染器参数中合并 `scope`、`text`、`record`、`index`、`table`、`$state` |
 | `useTablePlaceholder` | `(value?: ReactNode) => ReactNode` | 值有效时返回值，否则取上下文占位符，最后回退 `--` |
@@ -227,7 +227,7 @@ export const StatusCell = (props: { value?: string }) => {
 }
 ```
 
-同时导出 `TableRenderContext`、`TableRenderProvider`、`TableModelProvider` 以及 `TableRenderContextValue`、`TableModelProviderProps` 类型。
+同时导出 `TableRenderProvider`、`TableModelProvider` 以及 `TableRenderContextValue`、`TableRenderProviderProps`、`TableModelProviderProps` 类型。需要在自定义组件中直接读取表格模型时，可使用内核的 `useTable`。
 
 ## useToken
 

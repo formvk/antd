@@ -26,7 +26,7 @@ import { usePlaceholder, usePrefixCls } from '../../hooks'
 import { formatDayjsValue } from '../../shared'
 import { useStyle } from './style'
 
-export { Placeholder, PlaceholderContext, usePlaceholder } from '../../hooks'
+export { Placeholder, usePlaceholder } from '../../hooks'
 
 interface IReadPrettyTag {
   key: string | number

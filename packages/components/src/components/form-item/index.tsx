@@ -11,7 +11,7 @@ import type { FC, PropsWithChildren, ReactNode } from 'react'
 
 import { usePrefixCls } from '../../hooks'
 import { pickDataProps } from '../../shared'
-import { FormLayoutShallowContext } from '../form-layout'
+import { FormLayoutShallowProvider } from '../form-layout'
 import { Help } from './Help'
 import { useFormItemLayout, useOverflow } from './hooks'
 import { useStyle } from './style'
@@ -236,7 +236,7 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = props => {
           )}
         >
           <ConfigProvider variant={variant} componentSize={size === 'default' ? undefined : size}>
-            <FormLayoutShallowContext.Provider value={EMPTY_LAYOUT}>{formatChildren}</FormLayoutShallowContext.Provider>
+            <FormLayoutShallowProvider value={EMPTY_LAYOUT}>{formatChildren}</FormLayoutShallowProvider>
           </ConfigProvider>
           {feedbackIcon && <div className={cls(`${prefixCls}-feedback-icon`)}>{feedbackIcon}</div>}
         </div>

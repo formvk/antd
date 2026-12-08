@@ -1,7 +1,9 @@
-import { createContext, useContext } from 'react'
+import { createContextHook } from '@formvk/react'
 
 import type { Grid } from '../components/form-grid/grid'
 
-export const FormGridContext = createContext<Grid<HTMLElement>>(null as any)
+const [FormGridProvider, useFormGridContext] = createContextHook<Grid<HTMLElement>>('FormGrid')
 
-export const useFormGrid = () => useContext(FormGridContext)
+export { FormGridProvider }
+
+export const useFormGrid = () => useFormGridContext(true) ?? null

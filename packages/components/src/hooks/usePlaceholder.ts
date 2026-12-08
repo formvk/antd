@@ -1,12 +1,12 @@
+import { createContextHook } from '@formvk/react'
 import { isValid } from '@formvk/shared'
-import { createContext, useContext } from 'react'
 import type { ReactNode } from 'react'
 
-export const PlaceholderContext = createContext<ReactNode>('N/A')
+const [PlaceholderProvider, usePlaceholderContext] = createContextHook<ReactNode>('Placeholder')
 
-export const Placeholder = PlaceholderContext.Provider
+export const Placeholder = PlaceholderProvider
 
 export const usePlaceholder = (value?: any) => {
-  const placeholder = useContext(PlaceholderContext) || 'N/A'
+  const placeholder = usePlaceholderContext(true) || 'N/A'
   return isValid(value) && value !== '' ? value : placeholder
 }

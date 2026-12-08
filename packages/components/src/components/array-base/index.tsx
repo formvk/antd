@@ -11,7 +11,7 @@ import cls from 'classnames'
 import { useMemo } from 'react'
 import type { CSSProperties, FC, HTMLAttributes, Ref } from 'react'
 
-import { ArrayBaseContext, ItemContext, useArray, useIndex, usePrefixCls } from '../../hooks'
+import { ArrayBaseProvider, ItemProvider, useArray, useIndex, usePrefixCls } from '../../hooks'
 import { SortableHandle } from '../../shared'
 import { useStyle } from './style'
 
@@ -81,12 +81,12 @@ const InternalArrayBase: ReactFC<IArrayBaseProps> = props => {
     [field, schema, props]
   )
   if (!field || !schema) return null
-  return <ArrayBaseContext.Provider value={contextValue}>{props.children}</ArrayBaseContext.Provider>
+  return <ArrayBaseProvider value={contextValue}>{props.children}</ArrayBaseProvider>
 }
 
 export const ArrayBaseItem: ReactFC<IArrayBaseItemProps> = props => {
   const { children, ...restProps } = props
-  return <ItemContext.Provider value={restProps}>{children}</ItemContext.Provider>
+  return <ItemProvider value={restProps}>{children}</ItemProvider>
 }
 
 const InternalSortHandle = SortableHandle(props => {

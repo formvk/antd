@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
-import { DrawerForm, ModalForm } from './widgets'
-import type { DrawerFormProps, ModalFormProps } from './widgets'
+import { DrawerForm, ModalForm, PopoverForm } from './widgets'
+import type { DrawerFormProps, ModalFormProps, PopoverFormProps } from './widgets'
 
 export type PopupFormProps =
   | (DrawerFormProps & {
@@ -11,8 +11,12 @@ export type PopupFormProps =
   | (ModalFormProps & {
       type: 'modal'
     })
+  | (PopoverFormProps & {
+      type: 'popover'
+    })
 
 export const PopupForm: FC<PopupFormProps> = props => {
   const { type, ...rest } = props
+  if (type === 'popover') return <PopoverForm {...(rest as PopoverFormProps)} />
   return type === 'modal' ? <ModalForm {...(rest as ModalFormProps)} /> : <DrawerForm {...(rest as DrawerFormProps)} />
 }

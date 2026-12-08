@@ -1,4 +1,5 @@
 import type { PopupModel } from '@formvk/models'
+import { PopupProvider } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
 import { Modal } from 'antd'
 import type { ModalProps } from 'antd'
@@ -41,9 +42,11 @@ export const ModalForm = observer((props: ModalFormProps) => {
         popup.close()
       }}
     >
-      <SchemaForm form={popup.form} schema={schema} scope={scope} components={components}>
-        {children}
-      </SchemaForm>
+      <PopupProvider value={popup}>
+        <SchemaForm form={popup.form} schema={schema} scope={scope} components={components}>
+          {children}
+        </SchemaForm>
+      </PopupProvider>
     </Modal>
   )
 })

@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo } from 'react'
 import type { ReactNode } from 'react'
 
 import type { TableRenderContextValue } from '../../../../hooks'
-import { TableRenderContext, useTableModel, useTableRenderContext, useTableScope } from '../../../../hooks'
+import { TableRenderProvider, useTableModel, useTableRenderContext, useTableScope } from '../../../../hooks'
 
 type Columns<IRecord extends object> = NonNullable<TableProps<IRecord>['columns']>
 
@@ -64,7 +64,7 @@ function DataTableWidget<IRecord extends object = any>(props: DataTableProps<IRe
   )
 
   return (
-    <TableRenderContext.Provider value={contextValue}>
+    <TableRenderProvider value={contextValue}>
       <ExpressionScope value={expressionScope}>
         <Table
           {...rest}
@@ -75,7 +75,7 @@ function DataTableWidget<IRecord extends object = any>(props: DataTableProps<IRe
           dataSource={table.records}
         />
       </ExpressionScope>
-    </TableRenderContext.Provider>
+    </TableRenderProvider>
   )
 }
 

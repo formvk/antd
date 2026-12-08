@@ -3,6 +3,12 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     environment: 'node',
+    // 内核包使用 import.meta.env，需要交由 Vite 转换而不是按原生 ESM 外部化
+    server: {
+      deps: {
+        inline: [/@formvk\//],
+      },
+    },
     include: ['packages/*/src/**/__tests__/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',

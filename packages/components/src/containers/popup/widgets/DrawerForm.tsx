@@ -1,7 +1,8 @@
 import type { PopupModel } from '@formvk/models'
+import { PopupProvider } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
 import { Button, Drawer, Space } from 'antd'
-import type { DrawerProps } from 'antd'
+import type { ButtonProps, DrawerProps } from 'antd'
 import type { ReactNode } from 'react'
 
 import { useConfig } from '../../../hooks'
@@ -21,10 +22,27 @@ export interface DrawerFormProps
   okText?: ReactNode
   /** 取消按钮文案，默认取 antd 全球化配置中的 Modal 文案 */
   cancelText?: ReactNode
+  /** 确定按钮属性，透传给确定按钮 */
+  okButtonProps?: ButtonProps
+  /** 取消按钮属性，透传给取消按钮 */
+  cancelButtonProps?: ButtonProps
 }
 
 export const DrawerForm = observer((props: DrawerFormProps) => {
-  const { popup, onOk, onCancel, schema, scope, components, children, okText, cancelText, ...rest } = props
+  const {
+    popup,
+    onOk,
+    onCancel,
+    schema,
+    scope,
+    components,
+    children,
+    okText,
+    cancelText,
+    okButtonProps,
+    cancelButtonProps,
+    ...rest
+  } = props
   const { locale } = useConfig()
 
   const handleOk = async (e: PopupTriggerEvent) => {
@@ -49,16 +67,20 @@ export const DrawerForm = observer((props: DrawerFormProps) => {
       onClose={handleCancel}
       footer={
         <Space>
-          <Button onClick={handleCancel}>{cancelText ?? locale?.Modal?.cancelText ?? 'Cancel'}</Button>
-          <Button type="primary" loading={popup.form.submitting} onClick={handleOk}>
+          <Button {...cancelButtonProps} onClick={handleCancel}>
+            {cancelText ?? locale?.Modal?.cancelText ?? 'Cancel'}
+          </Button>
+          <Button type="primary" {...okButtonProps} loading={popup.form.submitting} onClick={handleOk}>
             {okText ?? locale?.Modal?.okText ?? 'OK'}
           </Button>
         </Space>
       }
     >
-      <SchemaForm form={popup.form} schema={schema} scope={scope} components={components}>
-        {children}
-      </SchemaForm>
+      <PopupProvider value={popup}>
+        <SchemaForm form={popup.form} schema={schema} scope={scope} components={components}>
+          {children}
+        </SchemaForm>
+      </PopupProvider>
     </Drawer>
   )
 })

@@ -1,5 +1,5 @@
 import type { ArrayField, FieldDisplayTypes, GeneralField } from '@formvk/core'
-import { RecursionField, useField, useFieldSchema } from '@formvk/react'
+import { createContextHook, RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
 import type { ReactFC } from '@formvk/reactive-react'
 import type { Schema } from '@formvk/schema'
@@ -11,7 +11,7 @@ import type { SelectProps } from 'antd/es/select'
 import type { ColumnProps, ColumnsType } from 'antd/es/table'
 import type { TableProps } from 'antd/es/table'
 import cls from 'classnames'
-import { createContext, createElement, useCallback, useContext, useMemo, useState } from 'react'
+import { createElement, useCallback, useMemo, useState } from 'react'
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
 import { usePrefixCls } from '../../hooks'
@@ -54,7 +54,8 @@ interface PaginationAction {
 
 const SortableRow = SortableElement(props => <tr {...props} />)
 
-const TableBodyRefContext = createContext<((node: HTMLTableSectionElement | null) => void) | null>(null)
+const [TableBodyRefProvider, useTableBodyRefContext] =
+  createContextHook<(node: HTMLTableSectionElement | null) => void>('ArrayTableBodyRef')
 
 const isColumnComponent = (schema: Schema) => {
   return isComponentOf(schema.component, 'Column')
@@ -199,10 +200,10 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
   { displayName: 'StatusSelect' }
 )
 
-const PaginationContext = createContext<PaginationAction>({})
-const usePagination = () => {
-  return useContext(PaginationContext)
-}
+const [ArrayTablePaginationProvider, usePaginationContext] = createContextHook<PaginationAction>('ArrayTablePagination')
+// 空分页对象保持模块级引用稳定，未包裹分页组件时复用同一份空值
+const EMPTY_PAGINATION: PaginationAction = {}
+const usePagination = () => usePaginationContext(true) ?? EMPTY_PAGINATION
 
 const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
   const [current, setCurrent] = useState(() => props.current ?? 1)
@@ -283,16 +284,16 @@ const ArrayTablePagination: ReactFC<IArrayTablePaginationProps> = props => {
   )
 
   return (
-    <PaginationContext.Provider value={paginationContext}>
+    <ArrayTablePaginationProvider value={paginationContext}>
       {props.children?.(showPagination ? dataSource?.slice(startIndex, endIndex + 1) : dataSource, renderPagination(), {
         startIndex,
       })}
-    </PaginationContext.Provider>
+    </ArrayTablePaginationProvider>
   )
 }
 
 const WrapperComp = (props: HTMLAttributes<HTMLTableSectionElement>) => {
-  const setTbodyEl = useContext(TableBodyRefContext)
+  const setTbodyEl = useTableBodyRefContext(true)
   const field = useField<ArrayField>()
   const prefixCls = usePrefixCls('formvk-array-table')
   if (!field) return null
@@ -383,7 +384,7 @@ const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTab
               onMoveUp={onMoveUp}
               onMoveDown={onMoveDown}
             >
-              <TableBodyRefContext.Provider value={setTbodyEl}>
+              <TableBodyRefProvider value={setTbodyEl}>
                 <SortableRoot
                   onSortStart={event => addTdStyles(event.active.id as number)}
                   onSortEnd={({ oldIndex, newIndex }) => field.move(oldIndex, newIndex)}
@@ -409,7 +410,7 @@ const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTab
                     }}
                   />
                 </SortableRoot>
-              </TableBodyRefContext.Provider>
+              </TableBodyRefProvider>
               <div style={{ marginTop: 5, marginBottom: 5 }}>{pager}</div>
               {sources.map((column, key) => {
                 //专门用来承接对Column的状态管理

@@ -5,8 +5,8 @@ import { createElement, useContext, useMemo } from 'react'
 import type { CSSProperties, ElementType, FC, FormEventHandler, PropsWithChildren, ReactNode } from 'react'
 
 import {
-  FormLayoutDeepContext,
-  FormLayoutShallowContext,
+  FormLayoutDeepProvider,
+  FormLayoutShallowProvider,
   useFormDeepLayout,
   useFormShallowLayout,
   usePrefixCls,
@@ -130,8 +130,8 @@ export interface IFormLayoutContext extends Omit<
 }
 
 export {
-  FormLayoutDeepContext,
-  FormLayoutShallowContext,
+  FormLayoutDeepProvider,
+  FormLayoutShallowProvider,
   useFormDeepLayout,
   useFormLayout,
   useFormShallowLayout,
@@ -228,11 +228,9 @@ export const FormLayout: FC<PropsWithChildren<IFormLayoutProps>> = ({
         variant={props.variant}
         direction={direction}
       >
-        <FormLayoutDeepContext.Provider value={newDeepLayout}>
-          <FormLayoutShallowContext.Provider value={shallowProps ?? EMPTY_SHALLOW_LAYOUT}>
-            {children}
-          </FormLayoutShallowContext.Provider>
-        </FormLayoutDeepContext.Provider>
+        <FormLayoutDeepProvider value={newDeepLayout}>
+          <FormLayoutShallowProvider value={shallowProps ?? EMPTY_SHALLOW_LAYOUT}>{children}</FormLayoutShallowProvider>
+        </FormLayoutDeepProvider>
       </ConfigProvider>
     )
   }

@@ -1,13 +1,14 @@
 import { DndContext } from '@dnd-kit/core'
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core'
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
+import { createContextHook } from '@formvk/react'
 import type { ReactFC } from '@formvk/reactive-react'
-import { createContext, useContext, useMemo } from 'react'
+import { useMemo } from 'react'
 import type { CSSProperties, HTMLAttributes, PropsWithChildren, ReactElement } from 'react'
 
-import { SortableItemContext, useSortableItem } from '../hooks'
+import { SortableItemProvider, useSortableItem } from '../hooks'
 
-const SortableStartContext = createContext(0)
+const [SortableStartProvider, useSortableStartContext] = createContextHook<number>('SortableStart')
 
 export interface ISortableRootProps {
   accessibility?: {
@@ -44,11 +45,11 @@ export function SortableRoot(props: PropsWithChildren<ISortableRootProps>) {
 export function SortableItems(props: PropsWithChildren<{ list: any[]; start?: number }>) {
   const start = props.start ?? 0
   return (
-    <SortableStartContext.Provider value={start}>
+    <SortableStartProvider value={start}>
       <SortableContext items={props.list.map((_, index) => index + start + 1)} strategy={verticalListSortingStrategy}>
         {props.children}
       </SortableContext>
-    </SortableStartContext.Provider>
+    </SortableStartProvider>
   )
 }
 
@@ -82,7 +83,7 @@ export function SortableElement<T extends HTMLAttributes<HTMLElement>>(
 ): ReactFC<T & ISortableElementProps> {
   return function SortableElementComponent(props: T & ISortableElementProps) {
     const { index = 0, lockAxis, ...restProps } = props
-    const start = useContext(SortableStartContext)
+    const start = useSortableStartContext(true) ?? 0
     const sortable = useSortable({
       id: index + start + 1,
     })
@@ -125,7 +126,7 @@ export function SortableElement<T extends HTMLAttributes<HTMLElement>>(
     }, [isDragging, resolvedTransform, transition, props.style])
 
     return (
-      <SortableItemContext.Provider value={sortable}>
+      <SortableItemProvider value={sortable}>
         {
           Component({
             ...restProps,
@@ -133,7 +134,7 @@ export function SortableElement<T extends HTMLAttributes<HTMLElement>>(
             ref: setNodeRef,
           } as unknown as T) as ReactElement
         }
-      </SortableItemContext.Provider>
+      </SortableItemProvider>
     )
   }
 }
