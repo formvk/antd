@@ -1,5 +1,6 @@
 export * from './useArray'
 export * from './useClickAway'
+export * from './useColumnSources'
 export * from './useConfig'
 export * from './useFormGrid'
 export * from './useFormItemLayout'

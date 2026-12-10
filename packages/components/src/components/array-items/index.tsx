@@ -2,13 +2,12 @@ import type { ArrayField } from '@formvk/core'
 import { RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
 import type { ReactFC } from '@formvk/reactive-react'
-import type { ISchema } from '@formvk/schema'
 import cls from 'classnames'
 import type { HTMLAttributes } from 'react'
 
 import { usePrefixCls } from '../../hooks'
 import type { ArrayItemSchemaMode } from '../../shared'
-import { getArrayItemSchema, isComponentOf, SortableContainer, SortableElement } from '../../shared'
+import { getArrayItemSchema, isAdditionComponent, SortableContainer, SortableElement } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import type { IArrayBaseProps } from '../array-base'
 import { useStyle } from './style'
@@ -33,10 +32,6 @@ const SortableList = SortableContainer(props => {
     </div>
   )
 })
-
-const isAdditionComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'Addition')
-}
 
 const useAddition = () => {
   const schema = useFieldSchema()

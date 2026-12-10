@@ -10,7 +10,7 @@ import type { FC, PropsWithChildren } from 'react'
 import { dayjsable, formatDayjsValue } from '../../shared'
 import { TextDatePicker, TextDateRangePicker } from '../preview-text'
 
-type DatePickerProps<PickerProps> = Exclude<PickerProps, 'value' | 'onChange'> & {
+type DatePickerProps<PickerProps> = Omit<PickerProps, 'value' | 'onChange'> & {
   value: string
   onChange: (value: string | string[]) => void
 }

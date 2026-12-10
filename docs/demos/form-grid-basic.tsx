@@ -22,7 +22,6 @@ const schema = createSchema<FormValues>({
       minWidth: 200,
       minColumns: 1,
       maxColumns: 3,
-      colWrap: true,
     },
     properties: Object.fromEntries(fields.map((key, index) => [key, f.Input({ title: titles[index] })])),
   }),

@@ -2,51 +2,16 @@ import type { ArrayField } from '@formvk/core'
 import { RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
 import type { ReactFC } from '@formvk/reactive-react'
-import type { ISchema } from '@formvk/schema'
 import { Card, Empty } from 'antd'
 import type { CardProps } from 'antd/es/card'
 import cls from 'classnames'
 
 import { usePrefixCls } from '../../hooks'
 import type { ArrayItemSchemaMode, ArrayTitleRender } from '../../shared'
-import { getArrayItemSchema, isComponentOf } from '../../shared'
+import { getArrayItemSchema, isAdditionComponent, isIndexComponent, isOperationComponent } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import type { IArrayBaseProps } from '../array-base'
 import { useStyle } from './style'
-
-const isAdditionComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'Addition')
-}
-
-const isIndexComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'Index')
-}
-
-const isRemoveComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'Remove')
-}
-
-const isCopyComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'Copy')
-}
-
-const isMoveUpComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'MoveUp')
-}
-
-const isMoveDownComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'MoveDown')
-}
-
-const isOperationComponent = (schema: ISchema) => {
-  return (
-    isAdditionComponent(schema) ||
-    isRemoveComponent(schema) ||
-    isCopyComponent(schema) ||
-    isMoveDownComponent(schema) ||
-    isMoveUpComponent(schema)
-  )
-}
 
 export interface IArrayCardsProps extends Omit<CardProps, 'onCopy'>, IArrayBaseProps {
   /**

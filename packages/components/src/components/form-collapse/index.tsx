@@ -4,13 +4,14 @@ import { observer } from '@formvk/reactive-react'
 import type { ReactFC } from '@formvk/reactive-react'
 import type { Schema, SchemaKey } from '@formvk/schema'
 import { toArr } from '@formvk/shared'
-import { Badge, Collapse } from 'antd'
+import { Collapse } from 'antd'
 import type { CollapseProps } from 'antd/es/collapse'
 import cls from 'classnames'
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 
 import { usePrefixCls } from '../../hooks'
-import { isComponentOf } from '../../shared'
+import { FeedbackBadge, isComponentOf } from '../../shared'
 
 type ActiveKeys = string | number | Array<string | number>
 
@@ -92,7 +93,6 @@ export const createFormCollapse = (defaultActiveKeys?: ActiveKeys): IFormCollaps
 
 const InternalFormCollapse: ReactFC<IFormCollapseProps> = observer(props => {
   const { formCollapse, children: _children, ...rest } = props
-  const field = useField()
   const panels = usePanels()
   const prefixCls = usePrefixCls('formvk-collapse', rest)
   // 对齐参考实现 useMemo 惰性创建：外部未传入时使用内部兜底实例
@@ -106,21 +106,7 @@ const InternalFormCollapse: ReactFC<IFormCollapseProps> = observer(props => {
     return panels.map(item => item.key)
   }
 
-  const badgedHeader = (key: SchemaKey, panelProps: any) => {
-    if (!field) return panelProps.header
-    const errors = field.form.queryFeedbacks({
-      type: 'error',
-      address: `${field.address.concat(key)}.*`,
-    })
-    if (errors.length) {
-      return (
-        <Badge size="small" count={errors.length}>
-          {panelProps.header}
-        </Badge>
-      )
-    }
-    return panelProps.header
-  }
+  const badgedHeader = (name: SchemaKey, header: ReactNode) => <FeedbackBadge name={name}>{header}</FeedbackBadge>
   return (
     <Collapse
       {...rest}
@@ -137,7 +123,7 @@ const InternalFormCollapse: ReactFC<IFormCollapseProps> = observer(props => {
           ...panelProps,
           key,
           forceRender: true,
-          label: badgedHeader(name, panelProps),
+          label: badgedHeader(name, panelProps.header),
           children: <RecursionField schema={schema} name={name} />,
         }))
       }

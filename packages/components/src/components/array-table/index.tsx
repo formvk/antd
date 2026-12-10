@@ -1,32 +1,31 @@
-import type { ArrayField, FieldDisplayTypes, GeneralField } from '@formvk/core'
+import type { ArrayField } from '@formvk/core'
 import { createContextHook, RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
 import type { ReactFC } from '@formvk/reactive-react'
-import type { Schema } from '@formvk/schema'
-import { isArr, isBool, isFn } from '@formvk/shared'
+import { isBool, isFn } from '@formvk/shared'
 import { Badge, Pagination, Select, Space, Table } from 'antd'
 import type { SizeType } from 'antd/es/config-provider/SizeContext'
 import type { PaginationProps } from 'antd/es/pagination'
 import type { SelectProps } from 'antd/es/select'
-import type { ColumnProps, ColumnsType } from 'antd/es/table'
 import type { TableProps } from 'antd/es/table'
 import cls from 'classnames'
 import { createElement, useCallback, useMemo, useState } from 'react'
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
-import { usePrefixCls } from '../../hooks'
-import { isComponentOf, SortableElement, SortableItems, SortableRoot } from '../../shared'
+import { buildTableColumns, useColumnSources, usePrefixCls } from '../../hooks'
+import {
+  getArrayItemIndex,
+  isAdditionComponent,
+  isColumnComponent,
+  isOperationsComponent,
+  SortableElement,
+  SortableItems,
+  SortableRoot,
+} from '../../shared'
 import { Addition, ArrayBase, ArrayBaseItem, useArray } from '../array-base'
 import type { IAdditionProps, IArrayBaseProps } from '../array-base'
 import { useStyle } from './style'
 
-interface ObservableColumnSource {
-  field?: GeneralField
-  columnProps: ColumnProps<any>
-  schema: Schema
-  display?: FieldDisplayTypes
-  name: string
-}
 interface IArrayTablePaginationProps extends PaginationProps {
   dataSource?: any[]
   showPagination: boolean
@@ -57,94 +56,7 @@ const SortableRow = SortableElement(props => <tr {...props} />)
 const [TableBodyRefProvider, useTableBodyRefContext] =
   createContextHook<(node: HTMLTableSectionElement | null) => void>('ArrayTableBodyRef')
 
-const isColumnComponent = (schema: Schema) => {
-  return isComponentOf(schema.component, 'Column')
-}
-
-const isOperationsComponent = (schema: Schema) => {
-  return isComponentOf(schema.component, 'Operations')
-}
-
-const isAdditionComponent = (schema: Schema) => {
-  return isComponentOf(schema.component, 'Addition')
-}
-
-const useArrayTableSources = () => {
-  const arrayField = useField()
-  const schema = useFieldSchema()
-  const parseSources = (columnSchema: Schema, propertyKey?: string | number): ObservableColumnSource[] => {
-    if (isColumnComponent(columnSchema) || isOperationsComponent(columnSchema) || isAdditionComponent(columnSchema)) {
-      const schemaProps = columnSchema.get('componentProps') || {}
-      const name = schemaProps.dataIndex || columnSchema['name'] || propertyKey
-      if (!name) return []
-      const field = arrayField?.query(arrayField.address.concat(String(name))).take()
-      const columnName = String(name)
-      const columnProps = (field?.component as any[] | undefined)?.[1] || schemaProps
-      const display = field?.display || columnSchema.get('display')
-      return [
-        {
-          name: columnName,
-          display,
-          field,
-          schema: columnSchema,
-          columnProps: {
-            ...columnProps,
-            title: columnProps.title || field?.title || columnSchema.get('title'),
-          },
-        },
-      ]
-    } else if (columnSchema.properties) {
-      return columnSchema.mapProperties((propertySchema, key) => parseSources(propertySchema, key)).flat()
-    }
-    return []
-  }
-
-  const parseArrayItems = (schemaItems: Schema['items']) => {
-    if (!schemaItems) return []
-    const sources: ObservableColumnSource[] = []
-    const items = isArr(schemaItems) ? schemaItems : [schemaItems]
-    return items.reduce((columns, itemSchema) => {
-      const item = parseSources(itemSchema)
-      if (item) {
-        return columns.concat(item)
-      }
-      return columns
-    }, sources)
-  }
-
-  if (!schema) throw new Error('can not found schema object')
-
-  return parseArrayItems(schema.items)
-}
 const indexKey = '__DO_NOT_USE_THIS_PROPERTY_index__'
-const useArrayTableColumns = (
-  _dataSource: any[],
-  field: ArrayField | undefined,
-  sources: ObservableColumnSource[]
-): ColumnsType<any> => {
-  return sources.reduce<ColumnsType<any>>((buf, { name, columnProps, schema, display }) => {
-    // SSR 首帧字段尚未挂载时 display 为 undefined，内核默认 display 即 visible，
-    // 此处不能把 undefined 误判为隐藏，否则列会在首帧被过滤掉
-    if (display && display !== 'visible') return buf
-    if (!isColumnComponent(schema)) return buf
-    return buf.concat({
-      ...columnProps,
-      key: name,
-      dataIndex: name,
-      render: (_value: any, record: any) => {
-        const index = record[indexKey]
-
-        const children = (
-          <ArrayBaseItem index={index} record={() => field?.value?.[index]}>
-            <RecursionField schema={schema} name={index} onlyRenderProperties />
-          </ArrayBaseItem>
-        )
-
-        return index > -1 ? children : null
-      },
-    })
-  }, [])
-}
 
 const useAddition = () => {
   const schema = useFieldSchema()
@@ -163,9 +75,7 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
     const [hashId, cssVarCls] = useStyle(prefixCls)
     if (!field) return null
     const errors = field.errors
-    const parseIndex = (address?: string) => {
-      return Number(address?.slice(address.indexOf(field.address.toString())).match(/(\d+)/)?.[1])
-    }
+    const parseIndex = (address?: string) => getArrayItemIndex(field.address.toString(), address)
     const options = props.options?.map(({ label, value }) => {
       const val = Number(value)
       const hasError = errors.some(({ address }) => {
@@ -335,7 +245,12 @@ const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTab
   const prefixCls = usePrefixCls('formvk-array-table')
   const [hashId, cssVarCls] = useStyle(prefixCls)
   // Hook 必须在 early return 之前调用，保证渲染间调用顺序一致
-  const sources = useArrayTableSources()
+  const schema = useFieldSchema()
+  const sources = useColumnSources(
+    schema?.items,
+    propertySchema =>
+      isColumnComponent(propertySchema) || isOperationsComponent(propertySchema) || isAdditionComponent(propertySchema)
+  )
   const addition = useAddition()
   // 不能改写表单值：基于记录构造浅拷贝并附加行索引，null 或原始值也能安全渲染
   const rawValue = field?.value
@@ -344,9 +259,22 @@ const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTab
         Object.assign({}, item && typeof item === 'object' ? item : {}, { [indexKey]: index })
       )
     : []
-  const columns = useArrayTableColumns(dataSource, field, sources)
+  const columns = buildTableColumns(sources, ({ schema: columnSchema }) => {
+    return (_value: any, record: any) => {
+      const index = record[indexKey]
+
+      const children = (
+        <ArrayBaseItem index={index} record={() => field?.value?.[index]}>
+          <RecursionField schema={columnSchema} name={index} onlyRenderProperties />
+        </ArrayBaseItem>
+      )
+
+      return index > -1 ? children : null
+    }
+  })
   const pagination = isBool(props.pagination) ? {} : props.pagination
   const showPagination = isBool(props.pagination) ? props.pagination : true
+  if (!schema) throw new Error('can not found schema object')
   if (!field) return null
   const defaultRowKey = (record: any) => {
     const index = record[indexKey]

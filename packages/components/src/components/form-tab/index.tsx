@@ -3,14 +3,13 @@ import { observable } from '@formvk/reactive'
 import { observer } from '@formvk/reactive-react'
 import type { ReactFC } from '@formvk/reactive-react'
 import type { Schema, SchemaKey } from '@formvk/schema'
-import { Badge, Tabs } from 'antd'
+import { Tabs } from 'antd'
 import type { TabsProps } from 'antd/es/tabs'
 import cls from 'classnames'
 import { useState } from 'react'
-import type { ReactNode } from 'react'
 
 import { usePrefixCls } from '../../hooks'
-import { isComponentOf } from '../../shared'
+import { FeedbackBadge, isComponentOf } from '../../shared'
 
 export interface IFormTab {
   activeKey?: string
@@ -19,11 +18,6 @@ export interface IFormTab {
 
 export interface IFormTabProps extends TabsProps {
   formTab?: IFormTab
-}
-
-interface IFeedbackBadgeProps {
-  name: SchemaKey
-  tab: ReactNode
 }
 
 const useTabs = () => {
@@ -50,23 +44,6 @@ const useTabs = () => {
   })
   return tabs
 }
-
-const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
-  const field = useField()
-  if (!field) return props.tab
-  const errors = field.form.queryFeedbacks({
-    type: 'error',
-    address: `${field.address.concat(props.name)}.*`,
-  })
-  if (errors.length) {
-    return (
-      <Badge size="small" count={errors.length}>
-        {props.tab}
-      </Badge>
-    )
-  }
-  return props.tab
-})
 
 // formvk reactive 无 model/markRaw：用 observable 直接承载状态，方法内写操作即响应式
 export const createFormTab = (defaultActiveKey?: string): IFormTab => {
@@ -102,7 +79,7 @@ export const FormTab: ReactFC<IFormTabProps> = observer(props => {
         // oxlint-disable-next-line no-map-spread
         tabs.map(({ props: tabProps, schema, name }, key) => ({
           key,
-          label: <FeedbackBadge name={name} tab={tabProps.tab} />,
+          label: <FeedbackBadge name={name}>{tabProps.tab}</FeedbackBadge>,
           ...tabProps,
           children: <RecursionField schema={schema} name={name} />,
         }))

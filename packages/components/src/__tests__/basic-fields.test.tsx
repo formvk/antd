@@ -94,4 +94,41 @@ describe('新增基础字段', () => {
     expect(html).toContain('ant-rate')
     expect(html).toContain('ant-color-picker')
   })
+
+  it('InputNumber 阅读态 formatter 不会把空值渲染成 undefined', () => {
+    const form = createForm({ readPretty: true, values: {} })
+    const schema = createSchema({
+      amount: f.InputNumber({
+        title: '数量',
+        componentProps: { formatter: (value: string | number | undefined) => `${value} 个` },
+      }),
+    })
+
+    const html = render(
+      <Form form={form}>
+        <SchemaField schema={schema} />
+      </Form>
+    )
+
+    expect(html).not.toContain('undefined')
+    expect(html).toContain('N/A')
+  })
+
+  it('InputNumber 阅读态有值时正常应用 formatter', () => {
+    const form = createForm({ readPretty: true, values: { amount: 3 } })
+    const schema = createSchema({
+      amount: f.InputNumber({
+        title: '数量',
+        componentProps: { formatter: (value: string | number | undefined) => `${value} 个` },
+      }),
+    })
+
+    const html = render(
+      <Form form={form}>
+        <SchemaField schema={schema} />
+      </Form>
+    )
+
+    expect(html).toContain('3 个')
+  })
 })

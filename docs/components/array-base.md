@@ -2,7 +2,7 @@
 
 数组组件的底层基座，提供数组字段的上下文与一组操作组件。`ArrayItems`、`ArrayCards`、`ArrayCollapse`、`ArrayTabs`、`ArrayTable` 都基于 `ArrayBase` 与下列操作组件组合而成，一般只在自定义数组组件时直接使用。
 
-<demo react="../demos/array-base.tsx" title="ArrayBase 示例" description="组合 Index、SortHandle、Copy、Remove、MoveUp、MoveDown 与 Addition，展示操作回调与 disabled" />
+<demo react="../demos/array-base.tsx" title="ArrayBase 操作组件示例" description="以 ArrayItems 为容器组合 Index、SortHandle、Copy、Remove、MoveUp、MoveDown 与 Addition，展示 ArrayBase 的操作回调与 disabled" />
 
 ## 何时使用
 

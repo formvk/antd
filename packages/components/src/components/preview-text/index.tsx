@@ -20,7 +20,7 @@ import type {
 import type { DefaultOptionType } from 'antd/es/cascader'
 import type { RangePickerProps as DateRangePickerProps } from 'antd/es/date-picker'
 import cls from 'classnames'
-import type { FC, HTMLAttributes, PropsWithChildren, ReactNode } from 'react'
+import type { CSSProperties, FC, HTMLAttributes, PropsWithChildren, ReactNode } from 'react'
 
 import { usePlaceholder, usePrefixCls } from '../../hooks'
 import { formatDayjsValue } from '../../shared'
@@ -86,18 +86,20 @@ export const TextInput: FC<PropsWithChildren<InputProps>> = observer(props => {
 export const TextInputNumber: FC<PropsWithChildren<InputNumberProps>> = observer(props => {
   const prefixCls = usePrefixCls('form-text', props)
   const [hashId, cssVarCls] = useStyle(prefixCls)
+  // 空值不参与 formatter，否则 String(undefined) 会渲染出 "undefined"
+  const formatted = isValid(props.value)
+    ? props.formatter
+      ? props.formatter(String(props.value), {
+          userTyping: false,
+          input: '',
+        })
+      : props.value
+    : props.value
   return (
     <Space className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
       {props.addonBefore}
       {props.prefix}
-      {usePlaceholder(
-        props.formatter
-          ? props.formatter(String(props.value), {
-              userTyping: false,
-              input: '',
-            })
-          : props.value
-      )}
+      {usePlaceholder(formatted)}
       {props['suffix']}
       {props.addonAfter}
     </Space>
@@ -310,65 +312,34 @@ export const TextColorPicker: FC<PropsWithChildren<ColorPickerProps>> = props =>
   )
 }
 
-export const TextDatePicker: FC<PropsWithChildren<DatePickerProps>> = props => {
+interface ITextDayjsPickerProps {
+  value?: any
+  format?: any
+  className?: string
+  style?: CSSProperties
+  prefixCls?: string
+}
+
+/** DatePicker / TimePicker 阅读态共用：格化为文本，区间以 ~ 连接 */
+const TextDayjsPicker: FC<PropsWithChildren<ITextDayjsPickerProps>> = props => {
   const placeholder = usePlaceholder()
   const prefixCls = usePrefixCls('form-text', props)
   const [hashId, cssVarCls] = useStyle(prefixCls)
-  const getLabels = () => {
-    const labels = formatDayjsValue(props.value, props.format, placeholder)
-    return isArr(labels) ? labels.join('~') : labels
-  }
+  const labels = formatDayjsValue(props.value, props.format, placeholder)
   return (
     <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
-      {getLabels()}
+      {isArr(labels) ? labels.join('~') : labels}
     </div>
   )
 }
 
-export const TextDateRangePicker: FC<PropsWithChildren<DateRangePickerProps>> = props => {
-  const placeholder = usePlaceholder()
-  const prefixCls = usePrefixCls('form-text', props)
-  const [hashId, cssVarCls] = useStyle(prefixCls)
-  const getLabels = () => {
-    const labels = formatDayjsValue(props.value, props.format, placeholder)
-    return isArr(labels) ? labels.join('~') : labels
-  }
-  return (
-    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
-      {getLabels()}
-    </div>
-  )
-}
+export const TextDatePicker: FC<PropsWithChildren<DatePickerProps>> = TextDayjsPicker
 
-export const TextTimePicker: ReactFC<TimePickerProps> = props => {
-  const placeholder = usePlaceholder()
-  const prefixCls = usePrefixCls('form-text', props)
-  const [hashId, cssVarCls] = useStyle(prefixCls)
-  const getLabels = () => {
-    const labels = formatDayjsValue(props.value, props.format, placeholder)
-    return isArr(labels) ? labels.join('~') : labels
-  }
-  return (
-    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
-      {getLabels()}
-    </div>
-  )
-}
+export const TextDateRangePicker: FC<PropsWithChildren<DateRangePickerProps>> = TextDayjsPicker
 
-export const TextTimeRangePicker: FC<PropsWithChildren<TimeRangePickerProps>> = props => {
-  const placeholder = usePlaceholder()
-  const prefixCls = usePrefixCls('form-text', props)
-  const [hashId, cssVarCls] = useStyle(prefixCls)
-  const getLabels = () => {
-    const labels = formatDayjsValue(props.value, props.format, placeholder)
-    return isArr(labels) ? labels.join('~') : labels
-  }
-  return (
-    <div className={cls(prefixCls, hashId, cssVarCls, props.className)} style={props.style}>
-      {getLabels()}
-    </div>
-  )
-}
+export const TextTimePicker: ReactFC<TimePickerProps> = TextDayjsPicker
+
+export const TextTimeRangePicker: FC<PropsWithChildren<TimeRangePickerProps>> = TextDayjsPicker
 
 export interface ITextProps extends HTMLAttributes<HTMLDivElement> {
   prefixCls?: string

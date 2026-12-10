@@ -2,16 +2,21 @@ import type { ArrayField } from '@formvk/core'
 import { RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
 import type { ReactFC } from '@formvk/reactive-react'
-import type { ISchema } from '@formvk/schema'
 import { toArr } from '@formvk/shared'
-import { Badge, Card, Collapse, Empty } from 'antd'
+import { Card, Collapse, Empty } from 'antd'
 import type { CollapseProps } from 'antd/es/collapse'
 import cls from 'classnames'
 import { useEffect, useState } from 'react'
 
 import { usePrefixCls } from '../../hooks'
 import type { ArrayItemSchemaMode, ArrayTitleRender } from '../../shared'
-import { getArrayItemSchema, isComponentOf } from '../../shared'
+import {
+  FeedbackBadge,
+  getArrayItemSchema,
+  isAdditionComponent,
+  isIndexComponent,
+  isOperationComponent,
+} from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import type { IArrayBaseProps } from '../array-base'
 import { useStyle } from './style'
@@ -25,32 +30,6 @@ export interface IArrayCollapseProps extends CollapseProps, IArrayBaseProps {
   itemSchemaMode?: ArrayItemSchemaMode
   /** 自定义面板标题，缺省渲染 panel header / 字段 title */
   renderTitle?: ArrayTitleRender
-}
-
-const isAdditionComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'Addition')
-}
-
-const isIndexComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'Index')
-}
-
-const isRemoveComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'Remove')
-}
-
-const isMoveUpComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'MoveUp')
-}
-
-const isMoveDownComponent = (schema: ISchema) => {
-  return isComponentOf(schema.component, 'MoveDown')
-}
-
-const isOperationComponent = (schema: ISchema) => {
-  return (
-    isAdditionComponent(schema) || isRemoveComponent(schema) || isMoveDownComponent(schema) || isMoveUpComponent(schema)
-  )
 }
 
 const takeDefaultActiveKeys = (field: ArrayField, defaultOpenPanelCount: number) => {
@@ -146,12 +125,6 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
           const panelProps = items.get('componentProps') || {}
           const header = () => {
             const headerText = renderTitle ? renderTitle(field, index) : panelProps.header || field.title
-
-            const path = field.address.concat(index)
-            const errors = field.form.queryFeedbacks({
-              type: 'error',
-              address: `${path}.**`,
-            })
             return (
               <ArrayBaseItem index={index} record={() => field.value?.[index]}>
                 <RecursionField
@@ -163,13 +136,9 @@ const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
                   }}
                   onlyRenderProperties
                 />
-                {errors.length ? (
-                  <Badge size="small" count={errors.length}>
-                    {headerText}
-                  </Badge>
-                ) : (
-                  headerText
-                )}
+                <FeedbackBadge name={index} deep>
+                  {headerText}
+                </FeedbackBadge>
               </ArrayBaseItem>
             )
           }

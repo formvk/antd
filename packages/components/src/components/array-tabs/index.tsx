@@ -8,7 +8,7 @@ import { useState } from 'react'
 import type { FC, PropsWithChildren, ReactNode } from 'react'
 
 import type { ArrayItemSchemaMode, ArrayTitleRender } from '../../shared'
-import { getArrayItemSchema } from '../../shared'
+import { getArrayItemSchema, isArrayItemAddress } from '../../shared'
 import { ArrayBase } from '../array-base'
 import type { IArrayBaseProps } from '../array-base'
 
@@ -31,7 +31,9 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
   const field = useField<ArrayField>()
   if (!field) return null
   const tab = props.title === undefined ? `${field.title || 'Untitled'} ${props.index + 1}` : props.title
-  const errors = field.errors.filter(error => error.address?.includes(`${field.address}.${props.index}`))
+  const errors = field.errors.filter(error =>
+    isArrayItemAddress(field.address.toString(), props.index, error.address?.toString())
+  )
   if (errors.length) {
     return (
       <Badge size="small" count={errors.length}>

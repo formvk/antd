@@ -1,6 +1,6 @@
 # FormLayout
 
-布局配置容器，`Form` 内部已内置一层，通常无需手动使用。所有配置都支持数组形式，并按 `breakpoints` 断点生效（容器宽度小于等于断点时命中对应下标）。
+布局配置容器，`Form` 内部已内置一层，通常无需手动使用。`layout` / `labelAlign` / `wrapperAlign` / `labelCol` / `wrapperCol` 支持数组形式，并按 `breakpoints` 断点生效（容器宽度小于等于断点时命中对应下标）。
 
 默认渲染 `<div>`，可通过 `component` 替换根容器；`Form` 内部使用 `component="form"` 直接渲染 `<form>` 根节点，不再额外包裹一层 `div`。
 
@@ -85,4 +85,4 @@ antd 参考：[Form](https://ant.design/components/form-cn#api) 的布局相关�
 
 - `Form` 已经渲染了一层 `FormLayout`，全表配置直接写在 `Form` 上即可，无需手动再包一层。
 - `Form` 默认用 `component="form"` 直接渲染 `<form>` 根节点；单独使用 `FormLayout` 时默认渲染 `<div>`。
-- 数组属性与 `breakpoints` 一一对应：容器宽度 `<= breakpoints[i]` 时，取属性数组的第 `i` 项。
+- 支持数组的属性（`layout` / `labelAlign` / `wrapperAlign` / `labelCol` / `wrapperCol`）与 `breakpoints` 一一对应：容器宽度 `<= breakpoints[i]` 时，取属性数组的第 `i` 项。

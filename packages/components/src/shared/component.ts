@@ -21,6 +21,42 @@ export const isComponentOf = (component: unknown, keyword: string): boolean => {
   return isStr(name) && name.includes(keyword)
 }
 
+type ComponentSchema = {
+  component?: unknown
+}
+
+/** 是否为表格列组件（Column） */
+export const isColumnComponent = (schema: ComponentSchema) => isComponentOf(schema?.component, 'Column')
+
+/** 是否为操作列组件（Operations） */
+export const isOperationsComponent = (schema: ComponentSchema) => isComponentOf(schema?.component, 'Operations')
+
+/** 是否为默认新增项组件（Addition） */
+export const isAdditionComponent = (schema: ComponentSchema) => isComponentOf(schema?.component, 'Addition')
+
+/** 是否为序号组件（Index） */
+export const isIndexComponent = (schema: ComponentSchema) => isComponentOf(schema?.component, 'Index')
+
+/** 是否为删除组件（Remove） */
+export const isRemoveComponent = (schema: ComponentSchema) => isComponentOf(schema?.component, 'Remove')
+
+/** 是否为复制组件（Copy） */
+export const isCopyComponent = (schema: ComponentSchema) => isComponentOf(schema?.component, 'Copy')
+
+/** 是否为上移组件（MoveUp） */
+export const isMoveUpComponent = (schema: ComponentSchema) => isComponentOf(schema?.component, 'MoveUp')
+
+/** 是否为下移组件（MoveDown） */
+export const isMoveDownComponent = (schema: ComponentSchema) => isComponentOf(schema?.component, 'MoveDown')
+
+/** 是否为操作类组件（新增 / 删除 / 复制 / 上移 / 下移），用于区分内容区与操作区 */
+export const isOperationComponent = (schema: ComponentSchema) =>
+  isAdditionComponent(schema) ||
+  isRemoveComponent(schema) ||
+  isCopyComponent(schema) ||
+  isMoveDownComponent(schema) ||
+  isMoveUpComponent(schema)
+
 /**
  * 字段处于 loading / validating 时，用加载图标替换控件的 suffix。
  * Input / Select / Cascader 等控件的 mapProps 共用，避免各组件重复实现。

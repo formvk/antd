@@ -1,31 +1,21 @@
-import type { FieldDisplayTypes, GeneralField } from '@formvk/core'
 import { RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
 import type { ReactFC } from '@formvk/reactive-react'
-import type { Schema } from '@formvk/schema'
 import { isArr, isBool, isFn } from '@formvk/shared'
 import { Input, Table } from 'antd'
 import type { SearchProps } from 'antd/es/input'
-import type { ColumnProps, ColumnsType, TableProps } from 'antd/es/table'
+import type { TableProps } from 'antd/es/table'
 import cls from 'classnames'
 import { cloneElement, createElement, useMemo, useState } from 'react'
 import type { ReactElement } from 'react'
 
-import { usePrefixCls } from '../../hooks'
-import { isComponentOf } from '../../shared'
+import { buildTableColumns, useColumnSources, usePrefixCls } from '../../hooks'
+import { isColumnComponent } from '../../shared'
 import { checkSlackly, flattenOptions, getIndeterminate, getSize, getTitleAddon, useFilterOptions } from './hooks'
 import { useStyle } from './style'
 import { getOutputData, getUISelected } from './utils'
 
 const { Search } = Input
-
-interface ObservableColumnSource {
-  field?: GeneralField
-  columnProps: ColumnProps<any>
-  schema: Schema
-  display?: FieldDisplayTypes
-  name: string
-}
 
 type IFilterOption = boolean | ((keyword: string, option: any) => boolean)
 
@@ -43,73 +33,6 @@ export interface ISelectTableProps extends TableProps<any> {
   onSearch?: (keyword: string) => void
   onChange?: (value: any, options: any) => void
   value?: any
-}
-
-const isColumnComponent = (schema: Schema) => {
-  return isComponentOf(schema.component, 'Column')
-}
-
-const useSources = () => {
-  const arrayField = useField()
-  const schema = useFieldSchema()
-  const parseSources = (columnSchema: Schema, propertyKey?: string | number): ObservableColumnSource[] => {
-    if (isColumnComponent(columnSchema)) {
-      const schemaProps = columnSchema.get('componentProps') || {}
-      const name = schemaProps.dataIndex || columnSchema['name'] || propertyKey
-      if (!name) return []
-      const field = arrayField?.query(arrayField.address.concat(String(name))).take()
-      const columnName = String(name)
-      const columnProps = (field?.component as any[] | undefined)?.[1] || schemaProps
-      const display = field?.display || columnSchema.get('display')
-      return [
-        {
-          name: columnName,
-          display,
-          field,
-          schema: columnSchema,
-          columnProps: {
-            ...columnProps,
-            title: columnProps.title || field?.title || columnSchema.get('title'),
-          },
-        },
-      ]
-    } else if (columnSchema.properties) {
-      return columnSchema.mapProperties((propertySchema, key) => parseSources(propertySchema, key)).flat()
-    }
-    return []
-  }
-
-  const parseArrayItems = (schemaItems: Schema['items']) => {
-    if (!schemaItems) return []
-    const sources: ObservableColumnSource[] = []
-    const items = isArr(schemaItems) ? schemaItems : [schemaItems]
-    return items.reduce((columns, itemSchema) => {
-      const item = parseSources(itemSchema)
-      if (item) {
-        return columns.concat(item)
-      }
-      return columns
-    }, sources)
-  }
-
-  if (!arrayField || !schema) return []
-  const validSchema = schema?.type === 'array' && schema?.items ? schema.items : schema
-
-  return parseArrayItems(validSchema)
-}
-
-const useColumns = (sources: ObservableColumnSource[]): ColumnsType<any> => {
-  return sources.reduce<ColumnsType<any>>((buf, { name, columnProps, schema, display }) => {
-    // SSR 首帧字段尚未挂载时 display 为 undefined，内核默认 display 即 visible，
-    // 此处不能把 undefined 误判为隐藏，否则列会在首帧被过滤掉
-    if (display && display !== 'visible') return buf
-    if (!isColumnComponent(schema)) return buf
-    return buf.concat({
-      ...columnProps,
-      key: name,
-      dataIndex: name,
-    })
-  }, [])
 }
 
 const addPrimaryKey = (dataSource: any[], rowKey: (record: any) => string, primaryKey: string): any[] =>
@@ -140,10 +63,12 @@ const InternalSelectTable: ReactFC<ISelectTableProps> = observer(props => {
   const [hashId, cssVarCls] = useStyle(prefixCls)
   const [searchValue, setSearchValue] = useState<string | undefined>(undefined)
   const field = useField() as any
+  const schema = useFieldSchema()
   // Hook 必须在 early return 之前调用，保证渲染间调用顺序一致
   const primaryKey = isFn(rowKey) ? '__formvk_key__' : rowKey
-  const sources = useSources()
-  const columns = useColumns(sources)
+  const validSchema = schema?.type === 'array' && schema?.items ? schema.items : schema
+  const sources = useColumnSources(validSchema)
+  const columns = buildTableColumns(sources)
 
   // 候选数据统一来自 Schema enum（内核注入到 field.dataSource）
   let dataSource = isArr(field?.dataSource) ? field.dataSource : []

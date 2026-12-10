@@ -141,7 +141,7 @@ const schema = createSchema<FormValues>({
 
 const initialValues: FormValues = {
   username: 'Alice',
-  bio: 'Formily 爱好者',
+  bio: 'Formvk 爱好者',
   password: '123456',
   age: 28,
   email: 'alice@example.com',
