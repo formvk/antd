@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.1.0-beta.7](https://github.com/formvk/antd/compare/v1.1.0-beta.6...v1.1.0-beta.7) (2026-12-15)
+
+### Bug Fixes
+
+- 修复多个组件的异常与边界问题，优化表单布局与拖拽功能 ([55af3ce](https://github.com/formvk/antd/commit/55af3cebcb6e4cb01a1818ce387e07ae973d44c7))
+- **form-item:** 修复阅读态下 ColorPicker 行高异常问题 ([0f930c9](https://github.com/formvk/antd/commit/0f930c97f6aa6deeb7ac68d4d46be13f7c38d612))
+
+### Features
+
+- 新增 Operations 组件重构数组操作列逻辑 ([b918537](https://github.com/formvk/antd/commit/b9185370d2b1cf2b1dd9d59b819b64a7ce24a4b1))
+- 新增 PopoverForm 弹窗表单组件，重构 Context 使用方式 ([5965455](https://github.com/formvk/antd/commit/59654550ab1e433e34e45f971b2c3696bf1188d4))
+- 新增错误徽标组件 FeedbackBadge 并重构相关组件的错误提示 ([81c7fcf](https://github.com/formvk/antd/commit/81c7fcf078f823e2f8df5a56eab2689fba9113ad))
+- 新增分段控制器组件 Segmented 及相关优化 ([9421115](https://github.com/formvk/antd/commit/9421115a88c29294cd03657a6f61eb40ffafddb1))
+- **array-table:** 新增 ArrayTable 组件并完善相关功能 ([dbb94a7](https://github.com/formvk/antd/commit/dbb94a70d62bb5d53aff9b98eb72df63a0fa2fc7))
+- **form-item:** 优化小尺寸表单项标签样式并更新依赖版本 ([af22866](https://github.com/formvk/antd/commit/af22866e191bd1a26986ac5ead1ff0bf43658644))
+- **renders:** 重构图片和链接渲染器为基于 Ant Design 组件的实现 ([97bb6b2](https://github.com/formvk/antd/commit/97bb6b2f2ff41907152408d95fd30e70c69970de))
+
 # [1.1.0-beta.6](https://github.com/formvk/antd/compare/v1.1.0-beta.5...v1.1.0-beta.6) (2026-12-03)
 
 ### Features
