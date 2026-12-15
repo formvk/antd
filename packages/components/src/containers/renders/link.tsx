@@ -1,5 +1,7 @@
 import type { TableModel } from '@formvk/models'
-import type { AnchorHTMLAttributes, ReactNode } from 'react'
+import { Button } from 'antd'
+import type { ButtonProps } from 'antd'
+import type { ReactNode } from 'react'
 
 import { useTablePlaceholder } from '../../hooks'
 import { createRender } from './createRender'
@@ -10,14 +12,14 @@ export interface LinkRenderOptions<
   Model extends TableModel = TableModel,
   Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
-> extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
+> extends Omit<ButtonProps, 'href' | 'children' | 'type'> {
   /** 空值占位符，默认继承 CrudTable 的 placeholder */
   placeholder?: ReactNode
   /** 由单元格值推导链接地址，默认使用单元格值 */
   format?: (props: RenderProps<Model, Scope, string, Record>) => string
 }
 
-/** 链接渲染，默认新窗口打开 */
+/** 链接渲染，使用 antd Button 的 link 形态，默认新窗口打开 */
 export function link<
   Model extends TableModel = TableModel,
   Scope extends object = { [key: string]: any },
@@ -35,9 +37,9 @@ export function link<
     }
 
     return (
-      <a {...rest} href={url} target={target} rel={rel}>
+      <Button {...rest} type="link" href={url} target={target} rel={rel}>
         {renderPlaceholder(props.text, url)}
-      </a>
+      </Button>
     )
   })
 }

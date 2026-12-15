@@ -95,20 +95,25 @@ import { TableRenderProvider, renders } from '@formvk/antd'
 
 ### `renders.image(options?)`
 
+使用 antd `Image` 渲染缩略图，除 `src` / `placeholder` / `className` / `style` 外的 `ImageProps`（如 `width` / `height` / `preview` / `fallback` / `classNames` / `styles`）均可透传。
+
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `size` | `number` | `20` | 图片宽高 |
+| `width` / `height` | `number` | `32` | 图片宽高 |
 | `format` | `(props) => string` | — | 由单元格值推导图片地址 |
-| `className` / `style` | — | — | 图片样式 |
+| `classNames` / `styles` | — | — | antd Image 语义化类名 / 样式，`styles.image` 作用于图片元素 |
 | `placeholder` | `ReactNode` | 继承上下文 | 空值占位符 |
 
 ### `renders.link(options?)`
+
+使用 antd `Button` 的 `type="link"` 形态渲染，除 `href` / `children` / `type` 外的 `ButtonProps` 均可透传。
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `format` | `(props) => string` | — | 由单元格值推导链接地址，默认使用单元格值 |
 | `target` | `string` | `_blank` | 打开方式 |
-| 其他 | `AnchorHTMLAttributes` | — | 透传给 `<a>` |
+| `rel` | `string` | `noopener noreferrer` | 链接关系 |
+| 其他 | `ButtonProps` | — | 透传给 antd Button |
 | `placeholder` | `ReactNode` | 继承上下文 | 空值占位符 |
 
 ### `renders.createRender(Component)`

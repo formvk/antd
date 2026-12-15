@@ -101,7 +101,7 @@ const Demo = () => {
         {
           title: '封面',
           dataIndex: 'avatar',
-          render: renders.image({ size: 32, style: { borderRadius: 4 } }),
+          render: renders.image({ styles: { image: { borderRadius: 4 } } }),
         },
         { title: '链接', dataIndex: 'homepage', render: renders.link() },
         { title: '创建时间', dataIndex: 'createdAt', render: renders.time() },

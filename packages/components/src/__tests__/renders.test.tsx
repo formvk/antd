@@ -91,7 +91,7 @@ describe('表格渲染器', () => {
 
   it('image 与 link 渲染器输出图片与链接', () => {
     const html = renderTable([
-      { title: '头像', dataIndex: 'avatar', render: renders.image({ size: 32 }) },
+      { title: '头像', dataIndex: 'avatar', render: renders.image() },
       {
         title: '主页',
         dataIndex: 'homepage',
