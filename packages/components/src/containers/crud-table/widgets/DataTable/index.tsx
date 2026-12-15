@@ -33,25 +33,40 @@ function DataTableWidget<IRecord extends object = any>(props: DataTableProps<IRe
   const table = useTableModel<TableModel<IRecord>>()
   const context = useTableRenderContext<TableModel<IRecord>>()
   const expressionScope = useTableScope(scope)
+  const pageSize = pagination === false ? undefined : pagination?.pageSize
 
   useEffect(() => {
-    table.onMount()
-  }, [table])
+    // 用户在容器上声明的 pageSize 优先，先同步回模型再发起首屏加载
+    if (pageSize !== undefined) table.setPagination({ pageSize })
+    if (table.options.auto === false) return
+    void table.onSearch().catch(error => {
+      console.error('[formvk] DataTable 加载失败', error)
+    })
+  }, [table, pageSize])
 
   const handleChange = useCallback<NonNullable<TableProps<IRecord>['onChange']>>(
     (nextPagination, sorter, filters, extra) => {
       onChange?.(nextPagination, sorter, filters, extra)
-      table.onSearch({
-        current: nextPagination.current ?? table.pagination.current,
-        pageSize: nextPagination.pageSize ?? table.pagination.pageSize,
-        total: nextPagination.total ?? table.pagination.total,
-      })
+      if (pagination === false) return
+      const current = nextPagination.current ?? table.pagination.current
+      const nextPageSize = nextPagination.pageSize ?? table.pagination.pageSize
+      // 排序、筛选也会触发 onChange，这里只在分页变化时重新请求
+      if (current === table.pagination.current && nextPageSize === table.pagination.pageSize) return
+      void table
+        .onSearch({
+          current,
+          pageSize: nextPageSize,
+          total: nextPagination.total ?? table.pagination.total,
+        })
+        .catch(error => {
+          console.error('[formvk] DataTable 加载失败', error)
+        })
     },
-    [table, onChange]
+    [table, onChange, pagination]
   )
 
   const mergedPagination =
-    pagination === false ? false : { ...(typeof pagination === 'object' ? pagination : null), ...table.pagination }
+    pagination === false ? false : { ...table.pagination, ...(typeof pagination === 'object' ? pagination : null) }
 
   const compiledColumns = useMemo(
     () => computed(() => table.compile<Columns<IRecord>[number]>(columns ?? [], expressionScope)),
@@ -68,7 +83,7 @@ function DataTableWidget<IRecord extends object = any>(props: DataTableProps<IRe
       <ExpressionScope value={expressionScope}>
         <Table
           {...rest}
-          loading={table.form.submitting}
+          loading={table.loading || table.loadingMore || table.form.submitting}
           onChange={handleChange}
           pagination={mergedPagination}
           columns={compiledColumns.value}

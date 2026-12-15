@@ -109,17 +109,6 @@ export const genOtherStyle: GenerateStyle = token => {
           ${antCls}-input,
           ${antCls}-input-number,
           ${antCls}-input-affix-wrapper,
-          ${antCls}-input-affix-wrapper,
-          ${antCls}-input`]: {
-          borderColor: colorWarning,
-        },
-
-        [`${antCls}-select-selector,
-          ${antCls}-cascader-picker,
-          ${antCls}-picker,
-          ${antCls}-input,
-          ${antCls}-input-number,
-          ${antCls}-input-affix-wrapper,
           ${antCls}-input-affix-wrapper:hover,
           ${antCls}-input:hover`]: {
           borderColor: colorWarning,
@@ -167,16 +156,6 @@ export const genOtherStyle: GenerateStyle = token => {
       },
 
       '&-error': {
-        [`${antCls}-select-selector,
-            ${antCls}-cascader-picker,
-            ${antCls}-picker,
-            ${antCls}-input,
-            ${antCls}-input-number,
-            ${antCls}-input-affix-wrapper,
-            ${antCls}-input`]: {
-          borderColor: `${colorError} !important`,
-        },
-
         [`${antCls}-select-selector,
             ${antCls}-cascader-picker,
             ${antCls}-picker,

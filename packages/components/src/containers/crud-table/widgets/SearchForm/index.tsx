@@ -12,8 +12,10 @@ function SearchFormWidget(props: SearchFormProps) {
   const table = useTableModel()
   const expressionScope = useTableScope(scope)
 
+  // onAutoSubmit 在表单校验通过后触发，这里直接按当前表单值加载；
+  // 不要调用 table.search()，它内部会再次 form.submit，导致校验与提交生命周期重复执行
   const onAutoSubmit = useCallback(async () => {
-    await table.search()
+    await table.resetSearch()
   }, [table])
 
   return (

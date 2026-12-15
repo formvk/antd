@@ -1,5 +1,6 @@
 import { SchemaForm } from '@formvk/antd'
 import { createForm, createSchema } from '@formvk/react'
+import { Slider } from 'antd'
 import { useState } from 'react'
 
 import { f } from '@/form-components'
@@ -38,8 +39,17 @@ const schema = createSchema<FormValues>({
 
 const Demo = () => {
   const [form] = useState(() => createForm<FormValues>())
+  const [width, setWidth] = useState(640)
 
-  return <SchemaForm schema={schema} form={form} layout="vertical" />
+  return (
+    <div style={{ width, maxWidth: '100%' }}>
+      <label style={{ display: 'block', marginBottom: 12 }}>
+        容器宽度：{width}px
+        <Slider min={320} max={960} value={width} onChange={setWidth} />
+      </label>
+      <SchemaForm schema={schema} form={form} layout="vertical" />
+    </div>
+  )
 }
 
 export default Demo

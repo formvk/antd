@@ -2,7 +2,9 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
-    environment: 'node',
+    environment: 'jsdom',
+    setupFiles: ['./vitest.setup.ts'],
+
     // 内核包使用 import.meta.env，需要交由 Vite 转换而不是按原生 ESM 外部化
     server: {
       deps: {

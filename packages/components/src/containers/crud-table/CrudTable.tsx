@@ -1,6 +1,7 @@
 import type { TableModel } from '@formvk/models'
 import { observer } from '@formvk/reactive-react'
 import type { ISchema } from '@formvk/schema'
+import { useMemo } from 'react'
 import type { ComponentType } from 'react'
 
 import { TableModelProvider } from '../../hooks'
@@ -56,8 +57,14 @@ function CrudTableWidget<IRecord extends object = any>(props: CrudTableProps<IRe
     ...rest
   } = props
 
-  const addPopupConfig = { type: 'drawer', ...popupProps, ...addProps } as CrudTablePopupProps
-  const editPopupConfig = { type: 'drawer', ...popupProps, ...editProps } as CrudTablePopupProps
+  const addPopupConfig = useMemo(
+    () => ({ type: 'drawer', ...popupProps, ...addProps }) as CrudTablePopupProps,
+    [popupProps, addProps]
+  )
+  const editPopupConfig = useMemo(
+    () => ({ type: 'drawer', ...popupProps, ...editProps }) as CrudTablePopupProps,
+    [popupProps, editProps]
+  )
 
   return (
     <TableModelProvider value={table} placeholder={placeholder} scope={scope}>

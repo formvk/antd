@@ -163,6 +163,7 @@ const MyArray = props => (
 | Token | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `sortHandleColor` | `string` | `'#888'` | `SortHandle` 拖拽手柄图标颜色 |
+| `actionPadding` | `string` | `'0 0 0 6px'` | `Copy` / `Remove` / `MoveUp` / `MoveDown` 按钮内边距 |
 
 ## 注意事项
 

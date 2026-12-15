@@ -42,7 +42,10 @@ const Demo = () => {
         <Submit block>登录</Submit>
       </SchemaForm>
       <div style={{ textAlign: 'center', color: 'var(--vp-c-text-2, #666)' }}>
-        还没有账号？<a>立即注册</a>
+        还没有账号？
+        <a href="#register" onClick={event => event.preventDefault()}>
+          立即注册
+        </a>
       </div>
       {result ? <div style={{ color: 'var(--vp-c-green-1, #389e0d)' }}>{result}</div> : null}
     </div>

@@ -27,7 +27,7 @@ export const Password: ReactFC<IPasswordProps> = connect((props: IPasswordProps)
     <span className={className}>
       <Input.Password {...others} value={value} />
       {checkStrength && (
-        <PasswordStrength value={String(value)}>
+        <PasswordStrength value={String(value ?? '')}>
           {score => {
             return (
               <div

@@ -32,17 +32,13 @@ const schema = createSchema<FormValues>({
         componentProps: { width: 120 },
         properties: { age: f.Input() },
       }),
-      actions: f.Column({
+      operations: f.Operations({
         title: '操作',
         componentProps: { width: 160, fixed: 'right' },
         properties: {
-          action: f.FormItem({
-            properties: {
-              remove: f.Remove({ content: '删除' }),
-              up: f.MoveUp(),
-              down: f.MoveDown(),
-            },
-          }),
+          remove: f.Remove({ content: '删除' }),
+          up: f.MoveUp(),
+          down: f.MoveDown(),
         },
       }),
     }),

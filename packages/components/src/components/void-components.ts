@@ -49,7 +49,7 @@ export { ArrayItemsItem } from './array-items'
 export { ArrayTableAddition } from './array-table'
 
 // 跨容器复用的结构标记组件
-export { CollapsePanel, Column, StepPane, TabPane } from './markers'
-export type { ICollapsePanelProps, IColumnProps, IStepPaneProps, ITabPaneProps } from './markers'
+export { CollapsePanel, Column, Operations, StepPane, TabPane } from './markers'
+export type { ICollapsePanelProps, IColumnProps, IOperationsProps, IStepPaneProps, ITabPaneProps } from './markers'
 
 export { Button } from 'antd'

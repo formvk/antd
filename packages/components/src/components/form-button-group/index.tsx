@@ -52,12 +52,16 @@ function getInheritedBackgroundColor(el: HTMLElement) {
   return getInheritedBackgroundColor(el.parentElement)
 }
 
+let cachedDefaultBackground: string | undefined
+
 function getDefaultBackground() {
-  // have to add to the document in order to use getComputedStyle
+  // 默认背景色只与浏览器有关，缓存一次即可，避免每次探测都往 head 插入节点
+  if (cachedDefaultBackground !== undefined) return cachedDefaultBackground
   const div = document.createElement('div')
   document.head.appendChild(div)
   const bg = window.getComputedStyle(div).backgroundColor
   document.head.removeChild(div)
+  cachedDefaultBackground = bg
   return bg
 }
 

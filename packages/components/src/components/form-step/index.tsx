@@ -6,7 +6,7 @@ import type { Schema, SchemaKey } from '@formvk/schema'
 import { Steps, theme } from 'antd'
 import type { StepsProps } from 'antd/es/steps'
 import cls from 'classnames'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import { usePrefixCls } from '../../hooks'
 import { isComponentOf } from '../../shared'
@@ -126,19 +126,26 @@ export const FormStep = connect(
     const prefixCls = usePrefixCls('formvk-step', restProps)
     const schema = useFieldSchema()
     const steps = useMemo(() => (schema ? parseSteps(schema) : []), [schema])
+    // 与 FormTab / FormCollapse 保持一致：未传入实例时使用内部兜底实例，保证 Steps 可切换
+    const [fallbackStep] = useState<IFormStep>(() => createFormStep())
+    const mergedFormStep = formStep ?? fallbackStep
     const { token } = theme.useToken()
     // connect 会写入响应式 env，必须放在渲染之后执行，否则会在渲染期触发订阅更新导致死循环
     useEffect(() => {
-      if (field) formStep?.connect?.(steps, field)
-    }, [formStep, steps, field])
+      if (field) mergedFormStep.connect?.(steps, field)
+    }, [mergedFormStep, steps, field])
     if (!field || !schema) return null
-    const current = props.current ?? formStep?.current ?? 0
+    const current = props.current ?? mergedFormStep.current ?? 0
     return (
       <div className={cls(prefixCls, className)}>
         <Steps
           {...restProps}
           style={{ marginBottom: token.marginSM, ...props.style }}
           current={current}
+          onChange={key => {
+            restProps.onChange?.(key)
+            mergedFormStep.setCurrent(key)
+          }}
           items={steps.map(({ props: stepProps, schema: stepSchema }, key) => {
             // antd v6 以 content 取代 description：content > description > schema.description
             const { description, ...restStepProps } = stepProps

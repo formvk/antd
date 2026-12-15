@@ -30,7 +30,6 @@ describe('Form 布局渲染', () => {
     const html = renderForm()
     expect(html.startsWith('<form')).toBe(true)
     expect(html).toContain('ant-form-horizontal')
-    expect(html).not.toMatch(/^<div[^>]*><form/)
   })
 
   it('labelAlign 支持 start / end，labelCol / wrapperCol 支持 ColProps', () => {

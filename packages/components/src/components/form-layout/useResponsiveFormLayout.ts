@@ -3,6 +3,8 @@ import type { ColProps } from 'antd'
 import type { RefObject } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+import { getBreakpointIndex, getResponsiveFactor } from '../../shared/responsive'
+
 type ColValue = number | ColProps
 
 interface IProps {
@@ -30,24 +32,9 @@ interface IUseResponsiveFormLayout {
   }
 }
 
-export const calcBreakpointIndex: ICalcBreakpointIndex = (breakpoints, width) => {
-  if (!breakpoints) return
-  for (let i = 0; i < breakpoints.length; i++) {
-    if (width <= breakpoints[i]) {
-      return i
-    }
-  }
-}
+export const calcBreakpointIndex: ICalcBreakpointIndex = getBreakpointIndex
 
-export const calcFactor = <T>(value: T | T[], breakpointIndex?: number): T => {
-  if (Array.isArray(value)) {
-    // 未命中断点时取最后一项；索引 0 是合法断点，不能用 || 兜底
-    if (breakpointIndex === -1) return value[0]
-    return value[breakpointIndex ?? value.length - 1] ?? value[value.length - 1]
-  } else {
-    return value
-  }
-}
+export const calcFactor = getResponsiveFactor
 
 const factor = <T>(value: T | T[], breakpointIndex?: number): T =>
   isValid(value) ? calcFactor(value as any, breakpointIndex) : value

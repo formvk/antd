@@ -44,7 +44,7 @@ const Demo = observer(() => {
         容器宽度：{width}px
         <Slider min={320} max={860} value={width} onChange={setWidth} />
       </label>
-      {/* 数组按 breakpoints 生效：宽屏 inline/左对齐，窄屏 vertical/右对齐 */}
+      {/* 数组按 breakpoints 生效：窄屏 vertical/左对齐，中屏 horizontal/右对齐，宽屏 inline/右对齐 */}
       <SchemaForm
         schema={schema}
         form={form}

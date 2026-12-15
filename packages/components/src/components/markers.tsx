@@ -8,6 +8,9 @@ export type ICollapsePanelProps = CollapsePanelProps
 
 export type IColumnProps = ColumnProps<any>
 
+/** 操作列与 Column 一样读取 antd 列属性（width / fixed 等） */
+export type IOperationsProps = ColumnProps<any>
+
 export interface ITabPaneProps extends TabPaneProps {
   /** 面板标识 */
   key: string | number
@@ -28,6 +31,13 @@ CollapsePanel.displayName = 'CollapsePanel'
  */
 export const Column: FC<IColumnProps> = () => null
 Column.displayName = 'Column'
+
+/**
+ * 表格操作列结构标记。
+ * ArrayTable 会把 properties 中的删除 / 上移 / 下移 / 复制等操作聚合成一列。
+ */
+export const Operations: FC<PropsWithChildren<IOperationsProps>> = props => props.children
+Operations.displayName = 'Operations'
 
 /**
  * 标签页面板结构标记。

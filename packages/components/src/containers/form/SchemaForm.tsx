@@ -16,11 +16,14 @@ export interface SchemaFormProps extends FormProps {
   children?: ReactNode
 }
 
+// 复用同一引用，避免未传 schema 时每次渲染都重建 Schema 并击穿下游 memo
+const EMPTY_SCHEMA: ISchema = {}
+
 export const SchemaForm = (props: SchemaFormProps) => {
   const { schema, scope, components, children, ...rest } = props
   return (
     <Form {...rest}>
-      <SchemaField schema={schema ?? {}} scope={scope} components={components} />
+      <SchemaField schema={schema ?? EMPTY_SCHEMA} scope={scope} components={components} />
       {children}
     </Form>
   )

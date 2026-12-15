@@ -31,7 +31,9 @@ export function option<
   Scope extends object = { [key: string]: any },
   Record extends object = Model['records'][number],
 >(config: OptionRenderOptions<Model, Scope, Record> | OptionRenderOptions<Model, Scope, Record>['options']) {
-  const options = Array.isArray(config) || typeof config === 'function' ? { options: config } : config
+  const options = (Array.isArray(config) || typeof config === 'function' ? { options: config } : config) ?? {
+    options: [],
+  }
   const { last = true, separator = '/', ellipsis } = options
 
   return createRender<Model, Scope, any, Record>(props => {
@@ -46,17 +48,24 @@ export function option<
       if (last) {
         return renderPlaceholder(chain[chain.length - 1]?.label, placeholder)
       }
-      return chain.map(item => item.label).join(separator)
+      // label 可能是 ReactNode，逐项渲染而不是 join，避免输出 [object Object]
+      const nodes: ReactNode[] = []
+      chain.forEach((item, index) => {
+        if (index) nodes.push(separator)
+        nodes.push(<Fragment key={String(item.value)}>{renderPlaceholder(item.label, placeholder)}</Fragment>)
+      })
+      return nodes
     }
 
     if (Array.isArray(props.text)) {
       if (!props.text.length) {
         return placeholder
       }
-      const content = props.text.flatMap((value, index) => [
-        ...(index ? [separator] : []),
-        <Fragment key={String(value)}>{renderContent(value)}</Fragment>,
-      ])
+      const content: ReactNode[] = []
+      props.text.forEach((value, index) => {
+        if (index) content.push(separator)
+        content.push(<Fragment key={String(value)}>{renderContent(value)}</Fragment>)
+      })
       return ellipsis ? <EllipsisText>{content}</EllipsisText> : content
     }
 

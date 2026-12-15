@@ -13,6 +13,7 @@ export const useStyle = genStyleHook(
       helpBackgroundColor,
       helpBorderRadius,
       helpShadow,
+      marginXXS,
     } = token
     const itemCls = `${antCls}-formvk-item`
 
@@ -61,6 +62,12 @@ export const useStyle = genStyleHook(
           background: colorBgContainer,
           border: `1px solid ${colorBorder}`,
           zIndex: 10,
+        },
+
+        [`${componentCls}-operations`]: {
+          display: 'flex',
+          alignItems: 'center',
+          gap: marginXXS,
         },
       },
     }

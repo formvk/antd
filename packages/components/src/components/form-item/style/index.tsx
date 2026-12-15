@@ -4,7 +4,7 @@ import { getAnimationStyle } from './animation'
 import { genOtherStyle } from './other'
 
 const genSmallStyle: GenerateStyle = token => {
-  const { componentCls, antCls, controlHeightSM, marginLG, fontSizeSM, lineHeightSM, calc } = token
+  const { componentCls, antCls, controlHeightSM, fontSizeSM, lineHeightSM, calc } = token
   return {
     fontSize: fontSizeSM,
     lineHeight: controlHeightSM,
@@ -122,27 +122,11 @@ const genSmallStyle: GenerateStyle = token => {
         },
       },
     },
-
-    [`&${componentCls}-feedback-layout-terse`]: {
-      marginBottom: 8,
-
-      [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-        marginBottom: 0,
-      },
-    },
-
-    [`&${componentCls}-feedback-layout-loose`]: {
-      marginBottom: marginLG,
-
-      [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-        marginBottom: 0,
-      },
-    },
   }
 }
 
 const genLargeStyle: GenerateStyle = token => {
-  const { componentCls, antCls, fontSizeLG, controlHeightLG, controlHeightSM, marginLG, lineHeightLG, calc } = token
+  const { componentCls, antCls, fontSizeLG, controlHeightLG, controlHeightSM, lineHeightLG, calc } = token
   return {
     fontSize: fontSizeLG,
     lineHeight: controlHeightLG,
@@ -277,22 +261,6 @@ const genLargeStyle: GenerateStyle = token => {
           lineHeight: calc(controlHeightLG).sub(10).equal(),
           height: calc(controlHeightLG).sub(8).equal(),
         },
-      },
-    },
-
-    [`&${componentCls}-feedback-layout-terse`]: {
-      marginBottom: 8,
-
-      [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-        marginBottom: 0,
-      },
-    },
-
-    [`&${componentCls}-feedback-layout-loose`]: {
-      marginBottom: marginLG,
-
-      [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-        marginBottom: 0,
       },
     },
   }

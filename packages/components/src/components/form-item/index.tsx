@@ -151,7 +151,7 @@ export const BaseItem: FC<PropsWithChildren<IFormItemProps>> = props => {
   const renderLabelText = () => {
     const mergedRequiredMark = requiredMark === undefined ? true : requiredMark
     const isCustomRequiredMark = typeof mergedRequiredMark === 'function'
-    const showAsterisk = asterisk && mergedRequiredMark !== false && mergedRequiredMark !== 'optional'
+    const showAsterisk = asterisk && mergedRequiredMark !== false
     const labelChildren = (
       <div className={`${prefixCls}-label-content`} ref={containerRef}>
         <span ref={contentRef}>

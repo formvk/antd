@@ -7,6 +7,7 @@ import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent
 
 import { SchemaForm } from '../../form'
 import type { SchemaFormProps } from '../../form'
+import { splitFormProps } from '../form-props'
 
 /** 弹窗确认/取消回调的事件联合类型，同时覆盖鼠标与键盘触发 */
 export type PopupTriggerEvent = KeyboardEvent | ReactKeyboardEvent<any> | ReactMouseEvent<any>
@@ -19,22 +20,28 @@ export interface ModalFormProps
   popup: PopupModel
   onOk?: (e: PopupTriggerEvent) => boolean | void | Promise<boolean | void>
   onCancel?: (e: PopupTriggerEvent) => boolean | void | Promise<boolean | void>
+  /** 提交失败回调，校验失败不会触发；未传时异常会继续抛出 */
+  onSubmitFailed?: (error: unknown) => void
 }
 
 export const ModalForm = observer((props: ModalFormProps) => {
-  const { popup, onOk, onCancel, schema, scope, components, children, ...rest } = props
+  const { popup, onOk, onCancel, onSubmitFailed, schema, scope, components, children, ...rest } = props
+  const { formProps, popupProps } = splitFormProps(rest)
 
   return (
     <Modal
-      {...rest}
+      {...popupProps}
       open={popup.visible}
       confirmLoading={popup.form.submitting}
       onOk={async e => {
         if ((await onOk?.(e)) === false) return
         try {
           await popup.onSubmit()
-        } catch {
-          // 校验失败时保持弹窗开启，避免未处理的 Promise 异常
+        } catch (error) {
+          // 校验失败（feedbacks 数组）时保持弹窗开启，服务端异常交给 onSubmitFailed
+          if (Array.isArray(error)) return
+          if (onSubmitFailed) onSubmitFailed(error)
+          else throw error
         }
       }}
       onCancel={async e => {
@@ -43,7 +50,7 @@ export const ModalForm = observer((props: ModalFormProps) => {
       }}
     >
       <PopupProvider value={popup}>
-        <SchemaForm form={popup.form} schema={schema} scope={scope} components={components}>
+        <SchemaForm {...formProps} form={popup.form} schema={schema} scope={scope} components={components}>
           {children}
         </SchemaForm>
       </PopupProvider>

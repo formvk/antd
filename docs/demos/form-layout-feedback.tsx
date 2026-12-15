@@ -27,8 +27,7 @@ const Demo = () => {
       size="large"
       feedbackLayout="terse"
       tooltipLayout="text"
-      bordered
-      inset
+      bordered={false}
       fullness
     />
   )

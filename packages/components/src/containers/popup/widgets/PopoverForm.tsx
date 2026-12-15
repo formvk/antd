@@ -8,6 +8,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { useConfig } from '../../../hooks'
 import { SchemaForm } from '../../form'
 import type { SchemaFormProps } from '../../form'
+import { splitFormProps } from '../form-props'
 import type { PopupTriggerEvent } from './ModalForm'
 
 /** PopoverForm 语义化类名，root / container / arrow / title / content 透传给 antd Popover */
@@ -50,6 +51,8 @@ export interface PopoverFormProps
   okButtonProps?: ButtonProps
   /** 取消按钮属性，透传给默认操作区的取消按钮 */
   cancelButtonProps?: ButtonProps
+  /** 提交失败回调，校验失败不会触发；未传时异常会继续抛出 */
+  onSubmitFailed?: (error: unknown) => void
   /** 语义化类名 */
   classNames?: IPopoverFormSemanticClassNames
   /** 语义化样式 */
@@ -72,11 +75,13 @@ export const PopoverForm = observer((props: PopoverFormProps) => {
     footer,
     okButtonProps,
     cancelButtonProps,
+    onSubmitFailed,
     classNames,
     styles,
     ...rest
   } = props
   const { locale } = useConfig()
+  const { formProps, popupProps } = splitFormProps(rest)
 
   const { footer: footerClassName, ...popoverClassNames } = classNames ?? {}
   const { footer: footerStyle, ...popoverStyles } = styles ?? {}
@@ -85,8 +90,11 @@ export const PopoverForm = observer((props: PopoverFormProps) => {
     if ((await onOk?.(e)) === false) return
     try {
       await popup.onSubmit()
-    } catch {
-      // 校验失败时保持弹层开启，避免未处理的 Promise 异常
+    } catch (error) {
+      // 校验失败（feedbacks 数组）时保持弹层开启，服务端异常交给 onSubmitFailed
+      if (Array.isArray(error)) return
+      if (onSubmitFailed) onSubmitFailed(error)
+      else throw error
     }
   }
 
@@ -97,10 +105,24 @@ export const PopoverForm = observer((props: PopoverFormProps) => {
 
   const defaultFooter = (
     <Space style={{ width: '100%', justifyContent: 'flex-end' }}>
-      <Button {...cancelButtonProps} onClick={handleCancel}>
+      <Button
+        {...cancelButtonProps}
+        onClick={e => {
+          cancelButtonProps?.onClick?.(e)
+          void handleCancel(e)
+        }}
+      >
         {cancelText ?? locale?.Modal?.cancelText ?? 'Cancel'}
       </Button>
-      <Button type="primary" {...okButtonProps} loading={popup.form.submitting} onClick={handleOk}>
+      <Button
+        type="primary"
+        {...okButtonProps}
+        loading={okButtonProps?.loading ?? popup.form.submitting}
+        onClick={e => {
+          okButtonProps?.onClick?.(e)
+          void handleOk(e)
+        }}
+      >
         {okText ?? locale?.Modal?.okText ?? 'OK'}
       </Button>
     </Space>
@@ -108,14 +130,14 @@ export const PopoverForm = observer((props: PopoverFormProps) => {
 
   return (
     <Popover
-      {...rest}
+      {...popupProps}
       classNames={popoverClassNames}
       styles={popoverStyles}
       open={popup.visible}
       content={
         <PopupProvider value={popup}>
           <div style={{ display: 'grid', gap: 8 }}>
-            <SchemaForm form={popup.form} schema={schema} scope={scope} components={components} />
+            <SchemaForm {...formProps} form={popup.form} schema={schema} scope={scope} components={components} />
             {footer === null ? null : (
               <div className={footerClassName} style={footerStyle}>
                 {footer ?? defaultFooter}
@@ -125,7 +147,9 @@ export const PopoverForm = observer((props: PopoverFormProps) => {
         </PopupProvider>
       }
       onOpenChange={visible => {
-        if (!visible) {
+        if (visible) {
+          popup.open()
+        } else {
           void handleCancel()
         }
       }}

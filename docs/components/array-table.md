@@ -30,6 +30,7 @@
 | 组件 | 说明 |
 | --- | --- |
 | `Column` | 列容器，`componentProps` 同 antd `ColumnType` |
+| `Operations` | 操作列容器，自动把内部操作按钮横向排列为一列 |
 | `ArrayTableAddition` | 表格底部的新增按钮 |
 | `Index` | 序号列内容 |
 | `SortHandle` | 拖拽排序手柄 |
@@ -48,17 +49,13 @@ const schema = createSchema({
         componentProps: { width: 180 },
         properties: { name: f.Input({ required: true }) },
       }),
-      actions: f.Column({
+      operations: f.Operations({
         title: '操作',
         componentProps: { width: 160, fixed: 'right' },
         properties: {
-          action: f.FormItem({
-            properties: {
-              remove: f.Remove({ content: '删除' }),
-              up: f.MoveUp(),
-              down: f.MoveDown(),
-            },
-          }),
+          remove: f.Remove({ content: '删除' }),
+          up: f.MoveUp(),
+          down: f.MoveDown(),
         },
       }),
     }),

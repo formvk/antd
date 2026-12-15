@@ -36,6 +36,8 @@ export interface FormHelpToken {
 export interface ArrayBaseToken {
   /** 拖拽手柄颜色 */
   sortHandleColor: string
+  /** Copy / Remove / MoveUp / MoveDown 按钮内边距 */
+  actionPadding: string
 }
 
 /** ArrayItems 组件 token */

@@ -24,7 +24,7 @@ export function link<
   Record extends object = Model['records'][number],
 >(options: LinkRenderOptions<Model, Scope, Record> | LinkRenderOptions<Model, Scope, Record>['format'] = {}) {
   const config = typeof options === 'function' ? { format: options } : options
-  const { placeholder: _placeholder, format, target = '_blank', ...rest } = config
+  const { placeholder: _placeholder, format, target = '_blank', rel = 'noopener noreferrer', ...rest } = config
 
   return createRender<Model, Scope, string, Record>(props => {
     const placeholder = useTablePlaceholder(_placeholder)
@@ -35,7 +35,7 @@ export function link<
     }
 
     return (
-      <a {...rest} href={url} target={target}>
+      <a {...rest} href={url} target={target} rel={rel}>
         {renderPlaceholder(props.text, url)}
       </a>
     )

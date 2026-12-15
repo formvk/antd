@@ -107,7 +107,11 @@ const StatusSelect: ReactFC<IStatusSelectProps> = observer(
       />
     )
   },
-  { displayName: 'StatusSelect' }
+  {
+    displayName: 'StatusSelect',
+    // 删除行时 errors 会在父组件渲染期间变化，延后到微任务避免渲染期更新告警
+    scheduler: updater => queueMicrotask(updater),
+  }
 )
 
 const [ArrayTablePaginationProvider, usePaginationContext] = createContextHook<PaginationAction>('ArrayTablePagination')
@@ -262,10 +266,16 @@ const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTab
   const columns = buildTableColumns(sources, ({ schema: columnSchema }) => {
     return (_value: any, record: any) => {
       const index = record[indexKey]
-
+      const isOperations = isOperationsComponent(columnSchema)
       const children = (
         <ArrayBaseItem index={index} record={() => field?.value?.[index]}>
-          <RecursionField schema={columnSchema} name={index} onlyRenderProperties />
+          {isOperations ? (
+            <div className={`${prefixCls}-operations`}>
+              <RecursionField schema={columnSchema} name={index} onlyRenderProperties />
+            </div>
+          ) : (
+            <RecursionField schema={columnSchema} name={index} onlyRenderProperties />
+          )}
         </ArrayBaseItem>
       )
 

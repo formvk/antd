@@ -5,8 +5,6 @@ import { useState } from 'react'
 
 import { f } from '@/form-components'
 
-const LAST_STEP = 2
-
 // compose 实例与 schema 都放在模块作用域，schema 保持静态
 const formStep = createFormStep()
 
@@ -60,7 +58,7 @@ const Demo = observer(() => {
         <Button disabled={formStep.current === 0} onClick={() => formStep.back()}>
           上一步
         </Button>
-        {formStep.current < LAST_STEP ? (
+        {formStep.allowNext ? (
           <Button type="primary" onClick={() => formStep.next()}>
             下一步
           </Button>

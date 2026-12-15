@@ -9,7 +9,7 @@ import { Button } from 'antd'
 import type { ButtonProps } from 'antd/es/button'
 import cls from 'classnames'
 import { useMemo } from 'react'
-import type { CSSProperties, FC, HTMLAttributes, Ref } from 'react'
+import type { FC, HTMLAttributes, Ref } from 'react'
 
 import { ArrayBaseProvider, ItemProvider, useArray, useIndex, usePrefixCls } from '../../hooks'
 import { SortableHandle } from '../../shared'
@@ -37,12 +37,7 @@ type CopyProps = CommonProps & {
   copyRecord?: (record: any, index: number) => any
 }
 
-// Copy / Remove / MoveUp / MoveDown 共用的紧凑文本按钮样式
-const ACTION_BUTTON_STYLE: CSSProperties = {
-  padding: '0 0 0 6px',
-  width: 'auto',
-  height: 'auto',
-}
+// Copy / Remove / MoveUp / MoveDown 共用的紧凑文本按钮样式由 useStyle 统一生成
 
 export interface IArrayBaseProps {
   disabled?: boolean
@@ -174,7 +169,7 @@ export const Copy = observer<CopyProps & { ref?: Ref<HTMLButtonElement> }, { for
       <Button
         type="text"
         {...restProps}
-        style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
+        style={props.style}
         disabled={props.disabled || self?.disabled || array.props?.disabled}
         className={cls(
           `${prefixCls}-copy`,
@@ -230,7 +225,7 @@ export const Remove = observer<
       <Button
         type="text"
         {...restProps}
-        style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
+        style={props.style}
         disabled={props.disabled || self?.disabled || array.props?.disabled}
         className={cls(
           `${prefixCls}-remove`,
@@ -269,16 +264,19 @@ export const MoveDown = observer<
     const self = useField()
     const array = useArray()
     const prefixCls = usePrefixCls('formvk-array-base')
+    const [hashId, cssVarCls] = useStyle(prefixCls)
     if (!array) return null
     if (array.field?.pattern !== 'editable') return null
     return (
       <Button
         type="text"
         {...restProps}
-        style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
+        style={props.style}
         disabled={props.disabled || self?.disabled || array.props?.disabled}
         className={cls(
           `${prefixCls}-move-down`,
+          hashId,
+          cssVarCls,
           self?.disabled ? `${prefixCls}-move-down-disabled` : '',
           props.className
         )}
@@ -312,15 +310,22 @@ export const MoveUp = observer<
     const self = useField()
     const array = useArray()
     const prefixCls = usePrefixCls('formvk-array-base')
+    const [hashId, cssVarCls] = useStyle(prefixCls)
     if (!array) return null
     if (array.field?.pattern !== 'editable') return null
     return (
       <Button
         type="text"
         {...restProps}
-        style={{ ...ACTION_BUTTON_STYLE, ...props.style }}
+        style={props.style}
         disabled={props.disabled || self?.disabled || array.props?.disabled}
-        className={cls(`${prefixCls}-move-up`, self?.disabled ? `${prefixCls}-move-up-disabled` : '', props.className)}
+        className={cls(
+          `${prefixCls}-move-up`,
+          hashId,
+          cssVarCls,
+          self?.disabled ? `${prefixCls}-move-up-disabled` : '',
+          props.className
+        )}
         ref={ref}
         onClick={e => {
           if (self?.disabled) return

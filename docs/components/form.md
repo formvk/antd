@@ -84,7 +84,7 @@ f.Input({ title: '姓名', readPretty: true })
 
 ## 必选样式
 
-`requiredMark` 支持 antd 的全部形态：`true`（默认，必填字段显示星号）、`false`（隐藏）、`'optional'`（可选字段追加可选文案）以及自定义渲染函数。函数接收 label 与 required 状态，返回值作为 label 内容：
+`requiredMark` 支持 antd 的全部形态：`true`（默认，必填字段显示星号）、`false`（隐藏星号）、`'optional'`（必填字段保留星号，可选字段追加可选文案）以及自定义渲染函数。函数接收 label 与 required 状态，返回值作为 label 内容：
 
 ```tsx
 const customRequiredMark: RequiredMark = (label, { required }) => (
@@ -262,7 +262,7 @@ antd 的 `Form.Provider` 与 `onFormFinish` 由「多个独立的 `createForm` �
 | `scrollToFirstError` | `Form` 内置，支持 `boolean` 或 `scrollIntoView` 配置（含 `focus`），提交失败后自动滚动到第一个错误字段 |
 | `validateMessages` | `createForm({ validateMessages })`，按规则 key 覆盖全局文案，支持字段标题与规则字段插值；`messageVariables` 等价于在规则上直接声明变量字段 |
 | `classNames` / `styles` 语义化样式 | `Form` / `FormLayout` 支持 `root` / `label` / `content` / `help` / `helpItem` / `extra`，字段级同名配置可覆盖，见 [FormLayout 语义化样式](/components/form-layout#语义化样式) |
-| `labelAlign` | `left` / `right` / `start` / `end`，`start` / `end` 跟随 LTR / RTL 方向 |
+| `labelAlign` | `left` / `right` / `start` / `end`，`start` / `end` 跟随 LTR / RTL 方向；`layout='vertical'` 时 label 在控件上方，按左对齐展示 |
 | `labelCol` / `wrapperCol` | `number \| ColProps`，数字等价于 `span`，对象支持 `offset` / `flex` / `order` 与响应式断点 |
 
 > `preserve`、`clearOnDestroy` 等字段 / 实例生命周期选项没有对应配置：数组项删除后值随之移除，弹窗表单建议交给 `PopupForm` 管理实例。

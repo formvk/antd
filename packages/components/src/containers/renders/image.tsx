@@ -16,6 +16,8 @@ export interface ImageRenderOptions<
   format?: (props: RenderProps<Model, Scope, string, Record>) => string
   /** 图片宽高，默认 `20` */
   size?: number
+  /** 图片替代文本，默认空字符串 */
+  alt?: string
   className?: string
   style?: CSSProperties
 }
@@ -27,14 +29,19 @@ export function image<
   Record extends object = Model['records'][number],
 >(options: ImageRenderOptions<Model, Scope, Record> | ImageRenderOptions<Model, Scope, Record>['format'] = {}) {
   const config = typeof options === 'function' ? { format: options } : options
-  const { className, style, format, size = 20 } = config
+  const { className, style, format, size = 20, alt = '' } = config
 
   return createRender<Model, Scope, string, Record>(props => {
     const placeholder = useTablePlaceholder(config.placeholder)
     const url = format && props.text ? format(props) : props.text
 
     return url ? (
-      <img alt="" className={className} src={url} style={{ width: size, height: size, ...style }} />
+      <img
+        alt={alt}
+        className={className}
+        src={url}
+        style={{ width: size, height: size, objectFit: 'cover', ...style }}
+      />
     ) : (
       placeholder
     )

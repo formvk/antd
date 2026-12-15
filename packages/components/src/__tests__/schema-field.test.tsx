@@ -189,7 +189,7 @@ describe('SchemaField 基础渲染', () => {
       )
 
     const optionalHtml = renderForm('optional')
-    expect(optionalHtml).not.toContain('ant-formvk-item-asterisk')
+    expect(optionalHtml).toContain('ant-formvk-item-asterisk')
     expect(optionalHtml).toContain('(optional)')
 
     const hiddenHtml = renderForm(false)

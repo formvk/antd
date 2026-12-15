@@ -1,6 +1,7 @@
 import { batch, computed, observable, reaction, shallowRef } from '@formvk/reactive'
 import type { ComputedValue } from '@formvk/reactive'
 
+import { getBreakpointIndex, getResponsiveFactor } from '../../shared/responsive'
 import { ChildListMutationObserver } from './child-mutation-observer'
 
 export interface IGridOptions {
@@ -23,25 +24,9 @@ const SpanRegExp = /span\s*(\d+)/
 
 const isValid = (value: any) => value !== undefined && value !== null
 
-const calcBreakpointIndex = (breakpoints: number[], width: number) => {
-  if (Array.isArray(breakpoints)) {
-    for (let i = 0; i < breakpoints.length; i++) {
-      if (width <= breakpoints[i]) {
-        return i
-      }
-    }
-  }
-  return -1
-}
+const calcBreakpointIndex = getBreakpointIndex
 
-const calcFactor = <T>(value: T | T[], breakpointIndex: number): T => {
-  if (Array.isArray(value)) {
-    if (breakpointIndex === -1) return value[0]
-    return value[breakpointIndex] ?? value[value.length - 1]
-  } else {
-    return value
-  }
-}
+const calcFactor = getResponsiveFactor
 
 const parseGridNode = (elements: HTMLCollection): GridNode[] => {
   return Array.from(elements).reduce<GridNode[]>((buf, element, index) => {

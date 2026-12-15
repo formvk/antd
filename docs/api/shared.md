@@ -323,6 +323,7 @@ type TokenWithCommonCls<T> = T & {
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `sortHandleColor` | `string` | 拖拽手柄颜色 |
+| `actionPadding` | `string` | 操作按钮内边距 |
 
 ### ArrayItemsToken
 

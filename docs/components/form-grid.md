@@ -10,7 +10,7 @@
 
 ## 基础栅格
 
-<demo react="../demos/form-grid-basic.tsx" title="minWidth / minColumns / maxColumns / colWrap" description="按容器宽度自动计算列数，最多三列" />
+<demo react="../demos/form-grid-basic.tsx" title="minWidth / minColumns / maxColumns" description="按容器宽度自动计算列数，最多三列" />
 
 ## 响应式断点
 
@@ -43,7 +43,7 @@ antd 参考：[Grid](https://ant.design/components/grid-cn)。
 | `shouldVisible` | `(node, grid) => boolean` | — | 控制节点是否展示 |
 | `onDigest` | `(grid) => void` | — | 每次重新布局完成后的回调 |
 | `onInitialized` | `(grid) => void` | — | 首次布局完成后的回调 |
-| `prefixCls` | `string` | `'ant'` | 样式前缀 |
+| `prefixCls` | `string` | 继承 `ConfigProvider`（`'ant'`） | antd 类名前缀，不含结尾 `-` |
 | `className` / `style` | `string` / `CSSProperties` | — | 自定义类名与样式 |
 
 ### GridColumn

@@ -25,6 +25,7 @@ function createTablePopup(type: 'add' | 'edit') {
   }
 
   const Observed = observer(TablePopup)
+  Observed.displayName = type === 'add' ? 'AddPopup' : 'EditPopup'
   return Observed
 }
 

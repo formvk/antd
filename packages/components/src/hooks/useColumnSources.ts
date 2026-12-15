@@ -4,7 +4,7 @@ import type { Schema } from '@formvk/schema'
 import { isArr } from '@formvk/shared'
 import type { ColumnProps, ColumnsType } from 'antd/es/table'
 
-import { isColumnComponent } from '../shared'
+import { isColumnComponent, isOperationsComponent } from '../shared'
 
 export interface ObservableColumnSource {
   field?: GeneralField
@@ -73,7 +73,7 @@ export const buildTableColumns = (
     // SSR 首帧字段尚未挂载时 display 为 undefined，内核默认 display 即 visible，
     // 此处不能把 undefined 误判为隐藏，否则列会在首帧被过滤掉
     if (display && display !== 'visible') return buf
-    if (!isColumnComponent(schema)) return buf
+    if (!isColumnComponent(schema) && !isOperationsComponent(schema)) return buf
     const render = getRender?.(source)
     return buf.concat({
       ...columnProps,
