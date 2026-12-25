@@ -5,14 +5,14 @@ import { useField, observer } from '@formvk/react'
 import cls from 'classnames'
 import React, { Fragment, useRef, useState } from 'react'
 
-import { useFoldItemStyles } from './styles'
+import { useFoldItemStyle } from './styles'
 
 const ExpandedMap = new Map<string, boolean>()
 
 const InternalFoldItem = observer<IFormItemProps>(({ className, children, ...props }) => {
   const prefix = usePrefix('fold-item')
   const field = useField()
-  const { styles } = useFoldItemStyles()
+  const [hashId, cssVarCls] = useFoldItemStyle(prefix)
   const address = field.address.toString()
   const [expand, setExpand] = useState<{ value: boolean }>(() => ({
     value: Boolean(ExpandedMap.get(address)),
@@ -34,9 +34,9 @@ const InternalFoldItem = observer<IFormItemProps>(({ className, children, ...pro
     }
   })
   return (
-    <div className={cls(prefix, styles.root, className)}>
+    <div className={cls(prefix, hashId, cssVarCls, className)}>
       <div
-        className={cls(prefix + '-base', styles.base)}
+        className={cls(prefix + '-base')}
         onClick={() => {
           const next = !expand.value
           expand.value = next
@@ -48,7 +48,7 @@ const InternalFoldItem = observer<IFormItemProps>(({ className, children, ...pro
           {...(props as any)}
           label={
             <span
-              className={cls(prefix + '-title', styles.title, {
+              className={cls(prefix + '-title', {
                 expand: expand.value,
               })}
             >
@@ -67,9 +67,7 @@ const InternalFoldItem = observer<IFormItemProps>(({ className, children, ...pro
           </div>
         </BaseItem>
       </div>
-      {expand.value && slots.current.extra && (
-        <div className={cls(prefix + '-extra', styles.extra)}>{slots.current.extra}</div>
-      )}
+      {expand.value && slots.current.extra && <div className={cls(prefix + '-extra')}>{slots.current.extra}</div>}
     </div>
   )
 })

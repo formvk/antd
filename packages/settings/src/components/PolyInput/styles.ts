@@ -1,30 +1,33 @@
-import { createStyles } from '../../styling/createStyles'
+import { genStyleHook } from '../../styling/genStyleHook'
 
-export const usePolyInputStyles = createStyles(() => ({
-  root: {
-    display: 'flex',
-    width: '100%',
-    alignItems: 'center',
-  },
-  content: {
-    flexGrow: 2,
-    marginRight: 2,
-    display: 'flex',
-    '.ant-select': {
+export const usePolyInputStyle = genStyleHook('PolyInput', token => {
+  const { componentCls, antCls, colorBorderSecondary } = token
+  return {
+    [componentCls]: {
+      display: 'flex',
       width: '100%',
+      alignItems: 'center',
+      [`${componentCls}-content`]: {
+        flexGrow: 2,
+        marginRight: 2,
+        display: 'flex',
+        [`${antCls}-select`]: {
+          width: '100%',
+        },
+        [`${antCls}-input-number`]: {
+          width: '100%',
+        },
+      },
+      [`${componentCls}-controller`]: {
+        border: `1px solid ${colorBorderSecondary}`,
+        borderRadius: 2,
+        cursor: 'pointer',
+        padding: '0 8px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexGrow: 0,
+      },
     },
-    '.ant-input-number': {
-      width: '100%',
-    },
-  },
-  controller: {
-    border: '1px solid #f5f5f5',
-    borderRadius: 2,
-    cursor: 'pointer',
-    padding: '0 8px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexGrow: 0,
-  },
-}))
+  }
+})

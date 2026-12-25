@@ -1,10 +1,9 @@
-import { Select, RadioGroup, InputNumber } from '@formvk/antd'
+import { ColorPicker, Select, RadioGroup, InputNumber } from '@formvk/antd'
 import { usePrefix, IconWidget } from '@formvk/designable-react'
 import { RecursionField, useField, observer } from '@formvk/react'
 import cls from 'classnames'
 import React from 'react'
 
-import { ColorInput } from '../ColorInput'
 import { FoldItem } from '../FoldItem'
 import { InputItems } from '../InputItems'
 import { SizeInput } from '../SizeInput'
@@ -108,7 +107,7 @@ export const FontStyleSetter = observer<IFontStyleSetterProps>(props => {
               schema={{
                 type: 'string',
                 name: 'color',
-                component: ColorInput,
+                component: ColorPicker,
               }}
             />
           </InputItems.Item>

@@ -1,4 +1,4 @@
-import { Form } from '@formvk/antd'
+import { SchemaForm } from '@formvk/antd'
 import { createForm, onFormValuesChange } from '@formvk/core'
 import type { Form as CoreForm } from '@formvk/core'
 import type { TreeNode } from '@formvk/designable-core'
@@ -12,14 +12,14 @@ import {
 } from '@formvk/designable-react'
 import { observer } from '@formvk/react'
 import { toJS } from '@formvk/reactive'
+import { lazyMerge } from '@formvk/shared'
 import { Empty } from 'antd'
 import cls from 'classnames'
 import React, { useMemo } from 'react'
 
 import { useFormItem, useLocales, useSnapshot } from './effects'
-import { SchemaField } from './SchemaField'
 import { SettingsFormContext } from './shared/context'
-import { useSettingsFormStyles } from './styles'
+import { useSettingsFormStyle } from './styles'
 import type { ISettingFormProps } from './types'
 
 /**
@@ -76,7 +76,7 @@ export const SettingsForm = observer<ISettingFormProps>(props => {
   const node = useSelectedNode(currentWorkspaceId)
   const selected = useSelected(currentWorkspaceId)
   const prefix = usePrefix('settings-form')
-  const { styles } = useSettingsFormStyles()
+  const [hashId, cssVarCls] = useSettingsFormStyle(prefix)
   const schema = node?.designerProps?.propsSchema
   const isEmpty = !(node && node.designerProps?.propsSchema && selected.length === 1)
 
@@ -108,10 +108,12 @@ export const SettingsForm = observer<ISettingFormProps>(props => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [node, schema, operation, isEmpty])
 
+  const scope = useMemo(() => lazyMerge({ $node: node }, props.scope ?? {}), [node, props.scope])
+
   const render = () => {
     if (!isEmpty) {
       return (
-        <div className={cls(prefix, props.className, styles.form)} style={props.style} key={node.id}>
+        <div className={cls(prefix, props.className)} style={props.style} key={node.id}>
           <SettingsFormContext.Provider value={props}>
             {/*
               设置面板在 ComponentTreeWidget 的 TreeNodeProvider 之外渲染，
@@ -120,8 +122,11 @@ export const SettingsForm = observer<ISettingFormProps>(props => {
               @formvk/react 的 createContextHook 会直接抛错导致整棵树卸载。
             */}
             <TreeNodeProvider value={node}>
-              <Form
+              <SchemaForm
                 form={form as any}
+                schema={schema}
+                components={props.components}
+                scope={scope}
                 colon={false}
                 {...({
                   labelWidth: 120,
@@ -130,25 +135,23 @@ export const SettingsForm = observer<ISettingFormProps>(props => {
                   feedbackLayout: 'none',
                   tooltipLayout: 'text',
                 } as any)}
-              >
-                <SchemaField schema={schema} components={props.components} scope={{ $node: node, ...props.scope }} />
-              </Form>
+              />
             </TreeNodeProvider>
           </SettingsFormContext.Provider>
         </div>
       )
     }
     return (
-      <div className={cls(prefix + '-empty', styles.empty)}>
+      <div className={cls(prefix + '-empty')}>
         <Empty />
       </div>
     )
   }
 
   return (
-    <div className={cls(prefix + '-wrapper', styles.wrapper)}>
+    <div className={cls(prefix + '-wrapper', hashId, cssVarCls)}>
       {!isEmpty && <NodePathBar node={node} />}
-      <div className={cls(prefix + '-content', styles.content)}>{render()}</div>
+      <div className={cls(prefix + '-content')}>{render()}</div>
     </div>
   )
 })

@@ -7,7 +7,7 @@ import cls from 'classnames'
 import React from 'react'
 
 import { FlexStyleSetter } from '../FlexStyleSetter'
-import { useDisplayStyleSetterStyles } from './styles'
+import { useDisplayStyleSetterStyle } from './styles'
 export interface IDisplayStyleSetterProps {
   className?: string
   style?: React.CSSProperties
@@ -18,12 +18,12 @@ export interface IDisplayStyleSetterProps {
 export const DisplayStyleSetter = observer<IDisplayStyleSetterProps>(props => {
   const field = useField<FieldType>()
   const prefix = usePrefix('display-style-setter')
-  const { styles } = useDisplayStyleSetterStyles()
+  const [hashId, cssVarCls] = useDisplayStyleSetterStyle(prefix)
   return (
     <>
-      <BaseItem label={field.title} className={cls(prefix, props.className)} style={props.style}>
+      <BaseItem label={field.title} className={cls(prefix, hashId, cssVarCls, props.className)} style={props.style}>
         <Radio.Group
-          className={cls(prefix + '-radio', styles.radio)}
+          className={cls(prefix + '-radio')}
           options={[
             {
               label: <IconWidget infer="DisplayBlock" size={16} />,

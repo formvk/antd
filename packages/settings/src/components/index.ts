@@ -1,4 +1,3 @@
-export * from './ColorInput'
 export * from './CornerInput'
 export * from './ImageInput'
 export * from './PositionInput'

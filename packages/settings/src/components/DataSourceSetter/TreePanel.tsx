@@ -9,7 +9,6 @@ import { Fragment } from 'react'
 import { GlobalRegistry } from '../../compat/GlobalRegistry'
 import { Header } from './Header'
 import { traverseTree } from './shared'
-import { useDataSourceSetterStyles } from './styles'
 import { Title } from './Title'
 import type { ITreeDataSource, INodeItem } from './types'
 
@@ -31,7 +30,6 @@ export interface ITreePanelProps {
 
 export const TreePanel = observer<ITreePanelProps>(props => {
   const prefix = usePrefix('data-source-setter')
-  const { styles } = useDataSourceSetterStyles()
   const dropHandler = (info: Parameters<Required<TreeProps>['onDrop']>[0]) => {
     const dropKey = info.node?.key
     const dragKey = info.dragNode?.key
@@ -111,7 +109,7 @@ export const TreePanel = observer<ITreePanelProps>(props => {
           </Button>
         }
       />
-      <div className={cls(prefix + '-layout-item-content', styles.layoutItemContent)}>
+      <div className={cls(prefix + '-layout-item-content')}>
         <Tree
           blockNode
           draggable={true}

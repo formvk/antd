@@ -4,7 +4,6 @@ import { clone, toArr } from '@formvk/shared'
 import cls from 'classnames'
 
 import { traverseTree } from './shared'
-import { useDataSourceSetterStyles } from './styles'
 import type { INodeItem, ITreeDataSource } from './types'
 
 export interface ITitleProps extends INodeItem {
@@ -13,7 +12,6 @@ export interface ITitleProps extends INodeItem {
 
 export const Title = observer<ITitleProps>(props => {
   const prefix = usePrefix('data-source-setter-node-title')
-  const { styles } = useDataSourceSetterStyles()
   const getTitleValue = (dataSource: { label: string; value: any }[]) => {
     const optionalKeys = ['label', 'title', 'header']
     let nodeTitle: string | undefined
@@ -44,10 +42,10 @@ export const Title = observer<ITitleProps>(props => {
   }
 
   return (
-    <div className={cls(prefix, styles.nodeTitle)}>
+    <div className={cls(prefix)}>
       <span style={{ marginRight: '5px' }}>{renderTitle(props?.map || [])}</span>
       <IconWidget
-        className={cls(prefix + '-icon', styles.nodeTitleIcon)}
+        className={cls(prefix + '-icon')}
         infer="Remove"
         onClick={() => {
           const newDataSource = clone(props?.treeDataSource?.dataSource)

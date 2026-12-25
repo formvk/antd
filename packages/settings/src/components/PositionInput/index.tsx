@@ -2,7 +2,7 @@ import { usePrefix } from '@formvk/designable-react'
 import cls from 'classnames'
 import React from 'react'
 
-import { usePositionInputStyles } from './styles'
+import { usePositionInputStyle } from './styles'
 
 export interface IPositionInputProps {
   className?: string
@@ -13,25 +13,25 @@ export interface IPositionInputProps {
 
 export const PositionInput: React.FC<IPositionInputProps> = props => {
   const prefix = usePrefix('position-input')
-  const { styles } = usePositionInputStyles()
+  const [hashId, cssVarCls] = usePositionInputStyle(prefix)
   const current = props.value || 'center'
   const createCellProps = (type: string) => ({
-    className: cls(prefix + '-cell', styles.cell, { active: current === type }),
+    className: cls(prefix + '-cell', { active: current === type }),
     onClick() {
       props.onChange?.(type)
     },
   })
   return (
-    <div className={cls(prefix, styles.root, props.className)} style={props.style}>
-      <div className={cls(prefix + '-row', styles.row)}>
+    <div className={cls(prefix, hashId, cssVarCls, props.className)} style={props.style}>
+      <div className={cls(prefix + '-row')}>
         <div {...createCellProps('top')}>┳</div>
       </div>
-      <div className={cls(prefix + '-row', styles.row)}>
+      <div className={cls(prefix + '-row')}>
         <div {...createCellProps('left')}>┣</div>
         <div {...createCellProps('center')}>╋</div>
         <div {...createCellProps('right')}>┫</div>
       </div>
-      <div className={cls(prefix + '-row', styles.row)}>
+      <div className={cls(prefix + '-row')}>
         <div {...createCellProps('bottom')}>┻</div>
       </div>
     </div>

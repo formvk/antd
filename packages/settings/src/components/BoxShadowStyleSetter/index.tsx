@@ -1,9 +1,9 @@
 import { usePrefix } from '@formvk/designable-react'
 import { useField, observer } from '@formvk/react'
+import { ColorPicker } from 'antd'
 import cls from 'classnames'
 import React from 'react'
 
-import { ColorInput } from '../ColorInput'
 import { FoldItem } from '../FoldItem'
 import { InputItems } from '../InputItems'
 import { SizeInput } from '../SizeInput'
@@ -32,10 +32,11 @@ export const BoxShadowStyleSetter = observer<IBoxShadowStyleSetterProps>(props =
       },
     }
   }
+  const colorConnector = createBoxShadowConnector(4)
   return (
     <FoldItem className={cls(prefix, props.className)} style={props.style} label={field.title}>
       <FoldItem.Base>
-        <ColorInput {...createBoxShadowConnector(4)} />
+        <ColorPicker value={colorConnector.value} onChange={(_color, css) => colorConnector.onChange(css)} />
       </FoldItem.Base>
       <FoldItem.Extra>
         <InputItems width="50%">

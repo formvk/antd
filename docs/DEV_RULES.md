@@ -103,20 +103,20 @@ playground/src/
 
 ### `@formvk/designable-antd-settings`
 
-- 样式统一使用 antd cssinjs：基于 `packages/settings/src/styling/createStyles.ts`（`@ant-design/cssinjs@2.1.2` 不导出 `createStyles`，不要直接从 `@ant-design/cssinjs` import `createStyles`）。包内已全部迁移为 `styles.ts` + `createStyles`，禁止再引入 `.less` / `.css` 或导出 `style.css`。
-- `createStyles` 生成的类名自带唯一 scope，`useStyleRegister` 使用 `hashId: ''`，不要拼接 antd hashId（否则生成的后代选择器无法命中 DOM）。
-- 保留原 `dr-*` 语义类名作为外部覆盖/查询钩子，并在组件 `className` 上同时挂载生成的 styles 类。
+- 样式统一沿用 `@formvk/antd` 的 `genStyleHook`（antd `genStyleHooks` + Design Token）方案：`packages/settings/src/styling/component-token.ts` 声明组件 token，组件通过 `usePrefix` 获取语义前缀并调用 `const [hashId, cssVarCls] = useXxxStyle(prefix)`，根节点挂载 `cls(prefix, hashId, cssVarCls, className)`，样式在 `styles.ts` 中按 `componentCls` 嵌套编写；禁止再自建 `createStyles` 或引入 `.less` / `.css` 或导出 `style.css`。
+- 保留原 `dr-*` 语义类名作为外部覆盖/查询钩子，子元素使用 `prefix + '-xxx'` 语义类；不要恢复随机 scope 类名方案。
 - 迁移期保留的 `@formvk/antd` 设置组件、三个 setter（DataSourceSetter / ValidatorSetter / ReactionsSetter）与 `SettingsForm` 均在包内维护。
+- `SettingsForm` 基于 `@formvk/antd` 的 `SchemaForm` 封装，不维护自定义 `SchemaField` 或内置 `schemaComponents` 表；antd 组件通过外层 `OptionsProvider` / `components` 解析，设置控件在 schema 中用组件引用直接声明。
 - 已知 designable beta.1 适配约束：
   - `SettingsForm` 必须用 `<TreeNodeProvider value={node}>` 包裹（beta.1 的 `useTreeNode()` 缺 Provider 会直接抛错）。
-  - FormVK `RecursionField` 只有通过 `name` prop 才会创建 array 字段：`DataSettingPanel` 使用 `<SetterSchemaField name="map" ... />`，`ValidatorSetter` 使用 `name="rules"`。
+  - FormVK `RecursionField` 只有通过 `name` prop 才会创建根 array 字段：`ValidatorSetter` 使用 `<SchemaField name="rules" ... />`；`DataSettingPanel` 通过根 object schema 的 `properties.map` 承载数组字段。
   - `ValidatorSetter` 内层不要嵌套 antd `<Form>`，使用 `FormProvider`。
 - 设置面板 schema 的组件名直接使用 `@formvk/antd` 名称（如 `InputNumber`），不要保留蓝本别名兼容（`NumberPicker` 已移除）。
 
 ### `@formvk/designable-antd-plugins`
 
 - 通用插件包，必须保持 tree-shakeable：单入口 ESM 构建（`sideEffects: false`，不暴露 `./plugins/*` / `./presets/*` 子路径），顶层保持纯声明，避免模块级副作用；工厂函数/纯调用使用 `/*@__PURE__*/` 或 `/*#__NO_SIDE_EFFECTS__*/` 标注，确保消费方按命名导出引入时未使用的插件不会被打包。
-- 样式同样使用包内 `packages/plugins/src/styling/createStyles.ts` 的 cssinjs 方案，不引入 `.less` / `.css` 文件。
+- 样式同样使用 `@formvk/antd` 的 `genStyleHook` + Design Token 方案，保留 `df-*` 语义类作为外部覆盖钩子，不引入 `.less` / `.css` 文件。
 - 插件用 `IDesignerPlugin = { name, setup(ctx) }`，通过 `ctx.slots.register(name, { id, component, order })` 注册槽位；beta.1 可用槽位包括 `toolbar.left/right`、`composite.nav-item`、`composite.header-actions`、`settings.empty`、`resource.search`、`aux.selector`、`aux.actions`、`canvas.empty`。
 - 提供一键预设（`presets/full.ts` 的 `antdDesignerPlugins`）与按需预设（`presets/minimal.ts` 的 `minimalDesignerPlugins`）；preset 只做聚合，不引入无关实现。
 - 业务专属插件不放该包，放 `playground/src/containers/designer/plugins/`。

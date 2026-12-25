@@ -1,18 +1,25 @@
 {
-  "version": 2,
   "skills": {
     "documentation-writer": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "computedHash": "ee53d65b163cd7eb953a930c95841cfe398cc2c0bd24c06508bbaa07c432be35",
       "skillPath": "skills/documentation-writer/SKILL.md",
-      "computedHash": "ee53d65b163cd7eb953a930c95841cfe398cc2c0bd24c06508bbaa07c432be35"
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "formvk-component-bridge": {
-      "source": "formvk/core",
       "commit": "ae6acbb0f08689810f57a676c033f2e645fcabaa",
-      "sourceType": "github",
+      "computedHash": "5a473d09d8fde75244bbb3cfa871d6fcb38ae54ec254b578849587493c486eff",
       "skillPath": "skills/formvk-component-bridge/SKILL.md",
-      "computedHash": "5a473d09d8fde75244bbb3cfa871d6fcb38ae54ec254b578849587493c486eff"
+      "source": "formvk/core",
+      "sourceType": "github"
+    },
+    "formvk-form-dev": {
+      "commit": "169cf7c13685537e0cf9ecf21aaeaa2d1243e065",
+      "computedHash": "4121cd8dfd992f4e0d487ef4dada7a242a4f4147187176d71b368ace51fc1471",
+      "skillPath": "skills/formvk-form-dev/SKILL.md",
+      "source": "formvk/core",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

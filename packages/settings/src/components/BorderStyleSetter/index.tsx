@@ -1,4 +1,4 @@
-import { Select } from '@formvk/antd'
+import { ColorPicker, Select } from '@formvk/antd'
 import type { Field as FieldType } from '@formvk/core'
 import { usePrefix } from '@formvk/designable-react'
 import { RecursionField, useField, observer } from '@formvk/react'
@@ -7,11 +7,10 @@ import cls from 'classnames'
 import React, { Fragment, useMemo } from 'react'
 
 import { camelCase } from '../../shared/utils'
-import { ColorInput } from '../ColorInput'
 import { FoldItem } from '../FoldItem'
 import { PositionInput } from '../PositionInput'
 import { SizeInput } from '../SizeInput'
-import { useBorderStyleSetterStyles } from './styles'
+import { useBorderStyleSetterStyle } from './styles'
 
 const Positions = ['center', 'top', 'right', 'bottom', 'left']
 
@@ -40,7 +39,8 @@ export interface IBorderStyleSetterProps {
 
 export const BorderStyleSetter = observer<IBorderStyleSetterProps>(({ className, style }) => {
   const field = useField<FieldType>()
-  const { styles } = useBorderStyleSetterStyles()
+  const prefix = usePrefix('border-style-setter')
+  const [hashId, cssVarCls] = useBorderStyleSetterStyle(prefix)
   const currentPosition = useMemo(
     () =>
       observable({
@@ -55,21 +55,20 @@ export const BorderStyleSetter = observer<IBorderStyleSetterProps>(({ className,
         value: 'none',
       },
       {
-        label: <span className={cls('border-style-solid-line', styles.solidLine)} />,
+        label: <span className={cls('border-style-solid-line', hashId)} />,
         value: 'solid',
       },
       {
-        label: <span className={cls('border-style-dashed-line', styles.dashedLine)} />,
+        label: <span className={cls('border-style-dashed-line', hashId)} />,
         value: 'dashed',
       },
       {
-        label: <span className={cls('border-style-dotted-line', styles.dottedLine)} />,
+        label: <span className={cls('border-style-dotted-line', hashId)} />,
         value: 'dotted',
       },
     ],
-    [styles]
+    [hashId]
   )
-  const prefix = usePrefix('border-style-setter')
   const createReaction = (position: string) => (targetField: FieldType) => {
     targetField.display = currentPosition.value === position ? 'visible' : 'hidden'
     if (position !== 'center') {
@@ -85,8 +84,8 @@ export const BorderStyleSetter = observer<IBorderStyleSetterProps>(({ className,
   return (
     <FoldItem label={field.title}>
       <FoldItem.Extra>
-        <div className={cls(prefix, styles.root, className)} style={style}>
-          <div className={cls(prefix + '-position', styles.position)}>
+        <div className={cls(prefix, hashId, cssVarCls, className)} style={style}>
+          <div className={cls(prefix + '-position')}>
             <PositionInput
               value={currentPosition.value}
               onChange={value => {
@@ -94,7 +93,7 @@ export const BorderStyleSetter = observer<IBorderStyleSetterProps>(({ className,
               }}
             />
           </div>
-          <div className={cls(prefix + '-input', styles.input)}>
+          <div className={cls(prefix + '-input')}>
             {Positions.map(position => {
               const styleName = createBorderProp(position, 'style')
               const widthName = createBorderProp(position, 'width')
@@ -132,7 +131,7 @@ export const BorderStyleSetter = observer<IBorderStyleSetterProps>(({ className,
                       type: 'string',
                       name: colorName,
                       reactions: createReaction(position),
-                      component: ColorInput,
+                      component: ColorPicker,
                     }}
                   />
                 </Fragment>

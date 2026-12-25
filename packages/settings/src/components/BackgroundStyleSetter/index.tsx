@@ -1,10 +1,9 @@
-import { Select, Input } from '@formvk/antd'
+import { ColorPicker, Select, Input } from '@formvk/antd'
 import { usePrefix } from '@formvk/designable-react'
 import { RecursionField, useField, observer } from '@formvk/react'
 import cls from 'classnames'
 import React from 'react'
 
-import { ColorInput } from '../ColorInput'
 import { FoldItem } from '../FoldItem'
 import { BackgroundImageInput } from '../ImageInput'
 import { InputItems } from '../InputItems'
@@ -27,7 +26,7 @@ export const BackgroundStyleSetter = observer<IBackgroundStyleSetterProps>(props
           schema={{
             type: 'string',
             name: 'backgroundColor',
-            component: ColorInput,
+            component: ColorPicker,
           }}
         />
       </FoldItem.Base>

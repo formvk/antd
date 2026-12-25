@@ -10,7 +10,7 @@ import React, { useCallback, useState, useRef, useEffect } from 'react'
 import { globalThisPolyfill, uid } from '../../shared/utils'
 import { initMonaco } from './config'
 import { format } from './format'
-import { useMonacoInputStyles } from './styles'
+import { useMonacoInputStyle } from './styles'
 
 export type Monaco = typeof monaco
 export interface MonacoInputProps extends Omit<EditorProps, 'onChange'> {
@@ -54,7 +54,7 @@ const InternalMonacoInput: React.FC<MonacoInputProps> = ({
   const changedRef = useRef(false)
   const uidRef = useRef(uid())
   const prefix = usePrefix('monaco-input')
-  const { styles } = useMonacoInputStyles()
+  const [hashId, cssVarCls] = useMonacoInputStyle(prefix)
   const input = props.value || props.defaultValue
 
   useEffect(() => {
@@ -103,7 +103,7 @@ const InternalMonacoInput: React.FC<MonacoInputProps> = ({
     return (
       href && (
         <Tooltip title={<TextWidget token="SettingComponents.MonacoInput.helpDocument" />}>
-          <div className={cls(prefix + '-helper', styles.helper)}>
+          <div className={cls(prefix + '-helper')}>
             <a target="_blank" href={href} rel="noreferrer">
               <IconWidget infer="Help" />
             </a>
@@ -227,7 +227,7 @@ const InternalMonacoInput: React.FC<MonacoInputProps> = ({
   const renderHelpCode = () => {
     if (!helpCode) return null
     return (
-      <div className={cls(prefix + '-view', styles.view)} style={{ width: helpCodeViewWidth || '50%' }}>
+      <div className={cls(prefix + '-view')} style={{ width: helpCodeViewWidth || '50%' }}>
         <Editor
           value={helpCode}
           theme={theme === 'dark' ? 'monokai' : 'chrome-devtools'}
@@ -261,13 +261,13 @@ const InternalMonacoInput: React.FC<MonacoInputProps> = ({
 
   return (
     <div
-      className={cls(prefix, styles.root, className, {
+      className={cls(prefix, hashId, cssVarCls, className, {
         loaded,
       })}
       style={{ width, height }}
     >
       {renderHelper()}
-      <div className={cls(prefix + '-view', styles.view)}>
+      <div className={cls(prefix + '-view')}>
         <Editor
           {...props}
           theme={theme === 'dark' ? 'monokai' : 'chrome-devtools'}

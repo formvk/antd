@@ -3,7 +3,7 @@ import { Button } from 'antd'
 import cls from 'classnames'
 import React, { useEffect, useMemo, useState, useRef } from 'react'
 
-import { usePolyInputStyles } from './styles'
+import { usePolyInputStyle } from './styles'
 
 export interface IInput {
   style?: React.CSSProperties
@@ -52,7 +52,7 @@ const createTypes = (types: PolyTypes, exclude?: string[], include?: string[]) =
 export function createPolyInput(polyTypes: PolyTypes = []): React.FC<IInput> {
   return ({ className, style, value, onChange, exclude, include, ...props }) => {
     const prefix = usePrefix('poly-input')
-    const { styles } = usePolyInputStyles()
+    const [hashId, cssVarCls] = usePolyInputStyle(prefix)
     const types = useMemo(() => createTypes(polyTypes, exclude, include), [exclude, include])
     const [current, setCurrent] = useState(types[0]?.type)
     const type = types?.find(item => item.type === current)
@@ -77,9 +77,9 @@ export function createPolyInput(polyTypes: PolyTypes = []): React.FC<IInput> {
     }
 
     return (
-      <div className={cls(prefix, styles.root, className)} style={style}>
+      <div className={cls(prefix, hashId, cssVarCls, className)} style={style}>
         {component && (
-          <div className={cls(prefix + '-content', styles.content)}>
+          <div className={cls(prefix + '-content')}>
             {React.createElement(component, {
               ...props,
               value: type?.toInputValue ? type?.toInputValue(value) : value,
@@ -92,7 +92,7 @@ export function createPolyInput(polyTypes: PolyTypes = []): React.FC<IInput> {
           </div>
         )}
         <Button
-          className={cls(prefix + '-controller', styles.controller)}
+          className={cls(prefix + '-controller')}
           style={{
             width: !component ? '100%' : 'auto',
           }}

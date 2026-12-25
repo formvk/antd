@@ -1,4 +1,4 @@
-import { Form } from '@formvk/antd'
+import { SchemaForm } from '@formvk/antd'
 import { createForm, isVoidField } from '@formvk/core'
 import { usePrefix, TextWidget } from '@formvk/designable-react'
 import { requestIdle } from '@formvk/designable-shared'
@@ -7,14 +7,14 @@ import { Modal, Button, Tag, Tooltip } from 'antd'
 import cls from 'classnames'
 import React, { useEffect, useMemo, useState } from 'react'
 
-import { SetterComponents, SetterSchemaField } from '../../compat/components'
+import { SetterComponents } from '../../compat/components'
 import { GlobalRegistry } from '../../compat/GlobalRegistry'
 import { MonacoInput } from '../MonacoInput'
 import { initDeclaration } from './declarations'
 import { FieldPropertySetter } from './FieldPropertySetter'
 import { FulfillRunHelper } from './helpers'
 import { PathSelector } from './PathSelector'
-import { useReactionsSetterStyles } from './styles'
+import { useReactionsSetterStyle } from './styles'
 import type { IReaction } from './types'
 
 export interface IReactionsSetterProps {
@@ -120,7 +120,7 @@ export const ReactionsSetter: React.FC<IReactionsSetterProps> = props => {
   const [modalOpen, setModalOpen] = useState(false)
   const [innerVisible, setInnerVisible] = useState(false)
   const prefix = usePrefix('reactions-setter')
-  const { styles } = useReactionsSetterStyles()
+  const [hashId, cssVarCls] = useReactionsSetterStyle(prefix)
   const form = useMemo(() => {
     return createForm({
       values: clone(props.value),
@@ -407,19 +407,19 @@ export const ReactionsSetter: React.FC<IReactionsSetterProps> = props => {
             })
         }}
       >
-        <div className={cls(prefix, styles.root)}>
+        <div className={cls(prefix, hashId, cssVarCls)}>
           {innerVisible && (
-            <Form form={form as any}>
-              <SetterSchemaField
-                schema={schema}
-                components={{
-                  TypeView,
-                  PathSelector,
-                  FieldPropertySetter,
-                  MonacoInput,
-                }}
-              />
-            </Form>
+            <SchemaForm
+              form={form as any}
+              schema={schema}
+              components={{
+                ...SetterComponents,
+                TypeView,
+                PathSelector,
+                FieldPropertySetter,
+                MonacoInput,
+              }}
+            />
           )}
         </div>
       </Modal>

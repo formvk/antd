@@ -2,12 +2,9 @@ import { AppstoreOutlined, FormOutlined, HistoryOutlined, UnorderedListOutlined 
 import { minimalDesignerPlugins } from '@formvk/designable-antd-plugins'
 import {
   bindGlobalRegistry,
-  DataSourceSetter,
-  ReactionsSetter,
   registerFormvkSettersLocales,
   registerSettingsLocales,
   SettingsForm,
-  ValidatorSetter,
 } from '@formvk/designable-antd-settings'
 import { createDesigner } from '@formvk/designable-core'
 import type { ITreeNode } from '@formvk/designable-core'
@@ -37,6 +34,7 @@ import { normalizeImportedJson, transformToTreeNode } from './transforms'
 import type { IFormDesignerPayload } from './transforms'
 import { JsonView } from './widgets/JsonView'
 import { Preview } from './widgets/Preview'
+import { DesignerRuntimeProvider } from './widgets/RuntimeForm'
 import { toolbarPlugin } from './widgets/Toolbar'
 
 // eslint-disable-next-line import/no-unassigned-import
@@ -168,13 +166,9 @@ export const DesignerContainer = ({ initialSchema, theme = 'light', locale = 'zh
               </WorkspacePanel>
 
               <SettingsPanel title="属性设置">
-                <SettingsForm
-                  components={{
-                    DataSourceSetter,
-                    ValidatorSetter,
-                    ReactionsSetter,
-                  }}
-                />
+                <DesignerRuntimeProvider>
+                  <SettingsForm />
+                </DesignerRuntimeProvider>
               </SettingsPanel>
             </StudioPanel>
           </Workbench>

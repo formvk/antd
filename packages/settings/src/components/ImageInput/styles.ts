@@ -1,7 +1,10 @@
-import { createStyles } from '../../styling/createStyles'
+import { genStyleHook } from '../../styling/genStyleHook'
 
-export const useImageInputStyles = createStyles(() => ({
-  root: {
-    width: '100%',
-  },
-}))
+export const useImageInputStyle = genStyleHook('ImageInput', token => {
+  const { componentCls } = token
+  return {
+    [componentCls]: {
+      width: '100%',
+    },
+  }
+})

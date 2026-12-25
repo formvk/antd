@@ -5,7 +5,7 @@ import cls from 'classnames'
 import React, { useContext } from 'react'
 
 import { SettingsFormContext } from '../../shared/context'
-import { useImageInputStyles } from './styles'
+import { useImageInputStyle } from './styles'
 export interface ImageInputProps extends Omit<InputProps, 'onChange'> {
   value?: string
   onChange?: (value: string) => void
@@ -14,9 +14,9 @@ export interface ImageInputProps extends Omit<InputProps, 'onChange'> {
 export const ImageInput: React.FC<ImageInputProps> = ({ className, style, ...props }) => {
   const prefix = usePrefix('image-input')
   const context = useContext(SettingsFormContext)
-  const { styles } = useImageInputStyles()
+  const [hashId, cssVarCls] = useImageInputStyle(prefix)
   return (
-    <div className={cls(prefix, styles.root, className)} style={style}>
+    <div className={cls(prefix, hashId, cssVarCls, className)} style={style}>
       <Input
         {...props}
         onChange={e => {

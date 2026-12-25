@@ -6,7 +6,7 @@ import React, { useState } from 'react'
 
 import { MonacoInput } from '../MonacoInput'
 import { FieldProperties } from './properties'
-import { useReactionsSetterStyles } from './styles'
+import { useFieldPropertySetterStyle } from './styles'
 export interface IFieldProperty {
   [key: string]: string
 }
@@ -25,7 +25,7 @@ const template = (code?: string) => {
 export const FieldPropertySetter: React.FC<IFieldPropertySetterProps> = props => {
   const [selectKeys, setSelectKeys] = useState(['visible'])
   const prefix = usePrefix('field-property-setter')
-  const { styles } = useReactionsSetterStyles()
+  const [hashId, cssVarCls] = useFieldPropertySetterStyle(prefix)
   const value = { ...props.value }
 
   const parseExpression = (expression: string) => {
@@ -48,7 +48,7 @@ export const FieldPropertySetter: React.FC<IFieldPropertySetterProps> = props =>
   const currentProperty = FieldProperties.find(item => item.key === selectKeys[0])
 
   return (
-    <div className={cls(prefix, styles.fieldPropertySetter)}>
+    <div className={cls(prefix, hashId, cssVarCls)}>
       <Menu
         mode="vertical"
         style={{
@@ -79,8 +79,8 @@ export const FieldPropertySetter: React.FC<IFieldPropertySetterProps> = props =>
           )
         })}
       </Menu>
-      <div className={cls(prefix + '-coder-wrapper', styles.coderWrapper)}>
-        <div className={cls(prefix + '-coder-start', styles.coderStart)}>
+      <div className={cls(prefix + '-coder-wrapper')}>
+        <div className={cls(prefix + '-coder-start')}>
           {`$self.${selectKeys[0]} = (`}
           <span
             style={{
@@ -95,7 +95,7 @@ export const FieldPropertySetter: React.FC<IFieldPropertySetterProps> = props =>
             {'`'}
           </span>
         </div>
-        <div className={cls(prefix + '-coder', styles.coder)}>
+        <div className={cls(prefix + '-coder')}>
           <MonacoInput
             key={selectKeys[0]}
             language="javascript.expression"
@@ -123,7 +123,7 @@ export const FieldPropertySetter: React.FC<IFieldPropertySetterProps> = props =>
             }}
           />
         </div>
-        <div className={cls(prefix + '-coder-end', styles.coderEnd)}>{`)`}</div>
+        <div className={cls(prefix + '-coder-end')}>{`)`}</div>
       </div>
     </div>
   )

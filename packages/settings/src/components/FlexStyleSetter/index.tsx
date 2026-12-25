@@ -5,7 +5,7 @@ import cls from 'classnames'
 import React from 'react'
 
 import { InputItems } from '../InputItems'
-import { useFlexStyleSetterStyles } from './styles'
+import { useFlexStyleSetterStyle } from './styles'
 export interface IFlexStyleSetterProps {
   className?: string
   style?: React.CSSProperties
@@ -14,9 +14,9 @@ export interface IFlexStyleSetterProps {
 export const FlexStyleSetter = observer<IFlexStyleSetterProps>(props => {
   const field = useField()
   const prefix = usePrefix('flex-style-setter')
-  const { styles } = useFlexStyleSetterStyles()
+  const [hashId, cssVarCls] = useFlexStyleSetterStyle(prefix)
   return (
-    <div className={cls(prefix, styles.root, props.className)} style={props.style}>
+    <div className={cls(prefix, hashId, cssVarCls, props.className)} style={props.style}>
       <InputItems vertical>
         <RecursionField
           name="flexDirection"

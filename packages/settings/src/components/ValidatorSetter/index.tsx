@@ -1,12 +1,12 @@
 import { isVoidField, createForm, onFieldReact, onFormValuesChange } from '@formvk/core'
 import type { ArrayField } from '@formvk/core'
 import { TextWidget } from '@formvk/designable-react'
-import { FormProvider, observer, useField } from '@formvk/react'
+import { FormProvider, SchemaField, observer, useField } from '@formvk/react'
 import { toJS } from '@formvk/reactive'
 import { Select } from 'antd'
 import { useEffect, useMemo, useRef } from 'react'
 
-import { SetterSchemaField } from '../../compat/components'
+import { SetterComponents } from '../../compat/components'
 import { GlobalRegistry } from '../../compat/GlobalRegistry'
 import { FoldItem } from '../FoldItem'
 
@@ -258,8 +258,8 @@ export const ValidatorSetter = observer<IValidatorSetterProps>(props => {
           上下文，使用不产出 DOM 的 FormProvider 即可。
         */}
         <FormProvider form={innerForm as any}>
-          {/* 根 array schema 的字段名必须经 name prop 传入，详见 DataSettingPanel 同类注释 */}
-          <SetterSchemaField schema={validatorRulesSchema} name="rules" />
+          {/* FormVK RecursionField 仅通过 name prop 创建根 array 字段 */}
+          <SchemaField schema={validatorRulesSchema} name="rules" components={SetterComponents} />
         </FormProvider>
       </FoldItem.Extra>
     </FoldItem>

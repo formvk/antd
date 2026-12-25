@@ -7,7 +7,7 @@ import cls from 'classnames'
 import React, { Fragment, useState, useLayoutEffect } from 'react'
 import { createPortal } from 'react-dom'
 
-import { useDrawerSetterStyles } from './styles'
+import { useDrawerSetterStyle } from './styles'
 
 export interface IDrawerSetterProps {
   text: React.ReactNode
@@ -22,7 +22,7 @@ export const DrawerSetter = observer<IDrawerSetterProps>(props => {
   const [root, setRoot] = useState<Element>()
   const prefix = usePrefix('drawer-setter')
   const formWrapperCls = usePrefix('settings-form-wrapper')
-  const { styles } = useDrawerSetterStyles()
+  const [hashId, cssVarCls] = useDrawerSetterStyle(prefix)
   useLayoutEffect(() => {
     const wrapper = document.querySelector('.' + formWrapperCls)
     if (wrapper) {
@@ -33,12 +33,12 @@ export const DrawerSetter = observer<IDrawerSetterProps>(props => {
   const renderDrawer = () => {
     if (root && visible) {
       return createPortal(
-        <div className={cls(prefix, styles.root, remove ? styles.exit : styles.enter)}>
-          <div className={cls(prefix + '-header', styles.header)} onClick={handleClose}>
+        <div className={cls(prefix, hashId, cssVarCls, remove ? prefix + '-exit' : prefix + '-enter')}>
+          <div className={cls(prefix + '-header')} onClick={handleClose}>
             <IconWidget infer="Return" size={18} />
-            <span className={cls(prefix + '-header-text', styles.headerText)}>{props.text || field.title}</span>
+            <span className={cls(prefix + '-header-text')}>{props.text || field.title}</span>
           </div>
-          <div className={cls(prefix + '-body', styles.body)}>
+          <div className={cls(prefix + '-body')}>
             <FormLayout
               colon={false}
               labelWidth={120}

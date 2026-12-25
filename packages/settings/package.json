@@ -55,11 +55,7 @@
     "@monaco-editor/react": "^4.7.0",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.23",
-    "monaco-editor": "^0.52.2",
-    "react-color": "^2.19.3"
-  },
-  "devDependencies": {
-    "@types/react-color": "^3.0.13"
+    "monaco-editor": "^0.52.2"
   },
   "peerDependencies": {
     "antd": "^6.0.0",

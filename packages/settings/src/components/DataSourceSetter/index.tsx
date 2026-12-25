@@ -8,7 +8,7 @@ import React, { Fragment, useMemo, useState } from 'react'
 
 import { DataSettingPanel } from './DataSettingPanel'
 import { transformDataToValue, transformValueToData } from './shared'
-import { useDataSourceSetterStyles } from './styles'
+import { useDataSourceSetterStyle } from './styles'
 import { TreePanel } from './TreePanel'
 import type { IDataSourceItem, ITreeDataSource } from './types'
 
@@ -40,7 +40,7 @@ export const DataSourceSetter = observer<IDataSourceSetterProps>(props => {
   } = props
   const theme = useTheme()
   const prefix = usePrefix('data-source-setter')
-  const { styles } = useDataSourceSetterStyles()
+  const [hashId, cssVarCls] = useDataSourceSetterStyle(prefix)
   const [modalOpen, setModalOpen] = useState(false)
   const treeDataSource: ITreeDataSource = useMemo(
     () =>
@@ -71,17 +71,17 @@ export const DataSourceSetter = observer<IDataSourceSetterProps>(props => {
         }}
       >
         <div
-          className={cls(prefix, className, `${prefix}-${theme}`, `${prefix}-layout`, styles.root, styles.layout)}
+          className={cls(prefix, className, `${prefix}-${theme}`, `${prefix}-layout`, hashId, cssVarCls)}
           style={props.style}
         >
-          <div className={cls(`${prefix}-layout-item`, 'left', styles.layoutItem)}>
+          <div className={cls(`${prefix}-layout-item`, 'left')}>
             <TreePanel
               defaultOptionValue={defaultOptionValue as any}
               allowTree={allowTree}
               treeDataSource={treeDataSource}
             />
           </div>
-          <div className={cls(`${prefix}-layout-item`, 'right', styles.layoutItem)}>
+          <div className={cls(`${prefix}-layout-item`, 'right')}>
             <DataSettingPanel allowExtendOption={allowExtendOption} treeDataSource={treeDataSource} effects={effects} />
           </div>
         </div>
