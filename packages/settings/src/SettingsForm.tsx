@@ -32,9 +32,9 @@ const NodePathBar: React.FC<{ node?: TreeNode }> = ({ node }) => {
   if (!node) return null
   const componentName = (node.props.component as string | undefined) || node.componentName
   return (
-    <div className={prefix + '-path'}>
-      <span className={prefix + '-path-component'}>{componentName || 'Node'}</span>
-      <span className={prefix + '-path-id'}>#{node.id}</span>
+    <div className={`${prefix}-path`}>
+      <span className={`${prefix}-path-component`}>{componentName || 'Node'}</span>
+      <span className={`${prefix}-path-id`}>#{node.id}</span>
     </div>
   )
 }
@@ -142,16 +142,16 @@ export const SettingsForm = observer<ISettingFormProps>(props => {
       )
     }
     return (
-      <div className={cls(prefix + '-empty')}>
+      <div className={cls(`${prefix}-empty`)}>
         <Empty />
       </div>
     )
   }
 
   return (
-    <div className={cls(prefix + '-wrapper', hashId, cssVarCls)}>
+    <div className={cls(`${prefix}-wrapper`, hashId, cssVarCls)}>
       {!isEmpty && <NodePathBar node={node} />}
-      <div className={cls(prefix + '-content')}>{render()}</div>
+      <div className={cls(`${prefix}-content`)}>{render()}</div>
     </div>
   )
 })

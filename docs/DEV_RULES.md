@@ -98,6 +98,7 @@ playground/src/
   - 每个 widget 的样式放自己的 `style.less`；物料专属样式放该物料文件夹的 `style.less`；公用画布样式放 `sources/shared/style.less`。
   - 在对应 `index.tsx` 中 `import './style.less'`，并加 `// eslint-disable-next-line import/no-unassigned-import` 保持 oxlint 0 warning。
 - playground 使用 **Less**（`playground` 的 devDependencies 保留 `less`）。重复 BEM 前缀必须用 `&` 嵌套（如 `.df-json { &-view {} &-toolbar {} }`），子选择器、伪类同理。
+- 样式类名拼接统一使用模板字符串（如 `` `${prefix}-header` ``），不要使用 `prefix + '-header'` 这类字符串加法。
 - 不保留已失效或重复的样式（如空画布提示已由 `@formvk/designable-antd-plugins` 的 cssinjs 提供，不再在全局 CSS 重复定义；`.df-settings-*` 等旧样式已删除）。
 
 ## 7. settings 与 plugins 包

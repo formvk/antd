@@ -90,7 +90,7 @@ export const DataSettingPanel = observer<IDataSettingPanelProps>(props => {
     return (
       <Fragment>
         <Header title={<TextWidget token="SettingComponents.DataSourceSetter.nodeProperty" />} extra={null} />
-        <div className={cls(prefix + '-layout-item-content')}>
+        <div className={cls(`${prefix}-layout-item-content`)}>
           <TextWidget token="SettingComponents.DataSourceSetter.pleaseSelectNode" />
         </div>
       </Fragment>
@@ -114,7 +114,7 @@ export const DataSettingPanel = observer<IDataSettingPanelProps>(props => {
           ) : null
         }
       />
-      <div className={cls(prefix + '-layout-item-content')}>
+      <div className={cls(`${prefix}-layout-item-content`)}>
         <SchemaForm
           form={form as any}
           labelWidth={60}

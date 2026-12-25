@@ -103,7 +103,7 @@ const InternalMonacoInput: React.FC<MonacoInputProps> = ({
     return (
       href && (
         <Tooltip title={<TextWidget token="SettingComponents.MonacoInput.helpDocument" />}>
-          <div className={cls(prefix + '-helper')}>
+          <div className={cls(`${prefix}-helper`)}>
             <a target="_blank" href={href} rel="noreferrer">
               <IconWidget infer="Help" />
             </a>
@@ -227,7 +227,7 @@ const InternalMonacoInput: React.FC<MonacoInputProps> = ({
   const renderHelpCode = () => {
     if (!helpCode) return null
     return (
-      <div className={cls(prefix + '-view')} style={{ width: helpCodeViewWidth || '50%' }}>
+      <div className={cls(`${prefix}-view`)} style={{ width: helpCodeViewWidth || '50%' }}>
         <Editor
           value={helpCode}
           theme={theme === 'dark' ? 'monokai' : 'chrome-devtools'}
@@ -267,7 +267,7 @@ const InternalMonacoInput: React.FC<MonacoInputProps> = ({
       style={{ width, height }}
     >
       {renderHelper()}
-      <div className={cls(prefix + '-view')}>
+      <div className={cls(`${prefix}-view`)}>
         <Editor
           {...props}
           theme={theme === 'dark' ? 'monokai' : 'chrome-devtools'}

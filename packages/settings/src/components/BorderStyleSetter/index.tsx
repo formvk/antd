@@ -85,7 +85,7 @@ export const BorderStyleSetter = observer<IBorderStyleSetterProps>(({ className,
     <FoldItem label={field.title}>
       <FoldItem.Extra>
         <div className={cls(prefix, hashId, cssVarCls, className)} style={style}>
-          <div className={cls(prefix + '-position')}>
+          <div className={cls(`${prefix}-position`)}>
             <PositionInput
               value={currentPosition.value}
               onChange={value => {
@@ -93,7 +93,7 @@ export const BorderStyleSetter = observer<IBorderStyleSetterProps>(({ className,
               }}
             />
           </div>
-          <div className={cls(prefix + '-input')}>
+          <div className={cls(`${prefix}-input`)}>
             {Positions.map(position => {
               const styleName = createBorderProp(position, 'style')
               const widthName = createBorderProp(position, 'width')

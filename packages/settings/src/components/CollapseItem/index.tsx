@@ -19,19 +19,19 @@ export const CollapseItem = observer<ICollapseItemProps>(props => {
   return (
     <div className={cls(prefix, hashId, cssVarCls, props.className, { expand })} style={props.style}>
       <div
-        className={cls(prefix + '-header')}
+        className={cls(`${prefix}-header`)}
         onClick={e => {
           e.stopPropagation()
           e.preventDefault()
           setExpand(!expand)
         }}
       >
-        <div className={cls(prefix + '-header-expand')}>
+        <div className={cls(`${prefix}-header-expand`)}>
           <IconWidget infer="Expand" size={10} />
         </div>
-        <div className={prefix + '-header-content'}>{field.title}</div>
+        <div className={`${prefix}-header-content`}>{field.title}</div>
       </div>
-      <div className={cls(prefix + '-content')}>{props.children}</div>
+      <div className={cls(`${prefix}-content`)}>{props.children}</div>
     </div>
   )
 })

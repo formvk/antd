@@ -109,7 +109,7 @@ export const TreePanel = observer<ITreePanelProps>(props => {
           </Button>
         }
       />
-      <div className={cls(prefix + '-layout-item-content')}>
+      <div className={cls(`${prefix}-layout-item-content`)}>
         <Tree
           blockNode
           draggable={true}

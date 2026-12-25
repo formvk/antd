@@ -33,12 +33,12 @@ export const DrawerSetter = observer<IDrawerSetterProps>(props => {
   const renderDrawer = () => {
     if (root && visible) {
       return createPortal(
-        <div className={cls(prefix, hashId, cssVarCls, remove ? prefix + '-exit' : prefix + '-enter')}>
-          <div className={cls(prefix + '-header')} onClick={handleClose}>
+        <div className={cls(prefix, hashId, cssVarCls, remove ? `${prefix}-exit` : `${prefix}-enter`)}>
+          <div className={cls(`${prefix}-header`)} onClick={handleClose}>
             <IconWidget infer="Return" size={18} />
-            <span className={cls(prefix + '-header-text')}>{props.text || field.title}</span>
+            <span className={cls(`${prefix}-header-text`)}>{props.text || field.title}</span>
           </div>
-          <div className={cls(prefix + '-body')}>
+          <div className={cls(`${prefix}-body`)}>
             <FormLayout
               colon={false}
               labelWidth={120}

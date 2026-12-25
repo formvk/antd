@@ -79,8 +79,8 @@ export const FieldPropertySetter: React.FC<IFieldPropertySetterProps> = props =>
           )
         })}
       </Menu>
-      <div className={cls(prefix + '-coder-wrapper')}>
-        <div className={cls(prefix + '-coder-start')}>
+      <div className={cls(`${prefix}-coder-wrapper`)}>
+        <div className={cls(`${prefix}-coder-start`)}>
           {`$self.${selectKeys[0]} = (`}
           <span
             style={{
@@ -95,7 +95,7 @@ export const FieldPropertySetter: React.FC<IFieldPropertySetterProps> = props =>
             {'`'}
           </span>
         </div>
-        <div className={cls(prefix + '-coder')}>
+        <div className={cls(`${prefix}-coder`)}>
           <MonacoInput
             key={selectKeys[0]}
             language="javascript.expression"
@@ -123,7 +123,7 @@ export const FieldPropertySetter: React.FC<IFieldPropertySetterProps> = props =>
             }}
           />
         </div>
-        <div className={cls(prefix + '-coder-end')}>{`)`}</div>
+        <div className={cls(`${prefix}-coder-end`)}>{`)`}</div>
       </div>
     </div>
   )

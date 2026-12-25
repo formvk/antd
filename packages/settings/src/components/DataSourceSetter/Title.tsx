@@ -45,7 +45,7 @@ export const Title = observer<ITitleProps>(props => {
     <div className={cls(prefix)}>
       <span style={{ marginRight: '5px' }}>{renderTitle(props?.map || [])}</span>
       <IconWidget
-        className={cls(prefix + '-icon')}
+        className={cls(`${prefix}-icon`)}
         infer="Remove"
         onClick={() => {
           const newDataSource = clone(props?.treeDataSource?.dataSource)

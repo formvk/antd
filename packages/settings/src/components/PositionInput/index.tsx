@@ -16,22 +16,22 @@ export const PositionInput: React.FC<IPositionInputProps> = props => {
   const [hashId, cssVarCls] = usePositionInputStyle(prefix)
   const current = props.value || 'center'
   const createCellProps = (type: string) => ({
-    className: cls(prefix + '-cell', { active: current === type }),
+    className: cls(`${prefix}-cell`, { active: current === type }),
     onClick() {
       props.onChange?.(type)
     },
   })
   return (
     <div className={cls(prefix, hashId, cssVarCls, props.className)} style={props.style}>
-      <div className={cls(prefix + '-row')}>
+      <div className={cls(`${prefix}-row`)}>
         <div {...createCellProps('top')}>┳</div>
       </div>
-      <div className={cls(prefix + '-row')}>
+      <div className={cls(`${prefix}-row`)}>
         <div {...createCellProps('left')}>┣</div>
         <div {...createCellProps('center')}>╋</div>
         <div {...createCellProps('right')}>┫</div>
       </div>
-      <div className={cls(prefix + '-row')}>
+      <div className={cls(`${prefix}-row`)}>
         <div {...createCellProps('bottom')}>┻</div>
       </div>
     </div>

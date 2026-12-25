@@ -79,7 +79,7 @@ export function createPolyInput(polyTypes: PolyTypes = []): React.FC<IInput> {
     return (
       <div className={cls(prefix, hashId, cssVarCls, className)} style={style}>
         {component && (
-          <div className={cls(prefix + '-content')}>
+          <div className={cls(`${prefix}-content`)}>
             {React.createElement(component, {
               ...props,
               value: type?.toInputValue ? type?.toInputValue(value) : value,
@@ -92,7 +92,7 @@ export function createPolyInput(polyTypes: PolyTypes = []): React.FC<IInput> {
           </div>
         )}
         <Button
-          className={cls(prefix + '-controller')}
+          className={cls(`${prefix}-controller`)}
           style={{
             width: !component ? '100%' : 'auto',
           }}

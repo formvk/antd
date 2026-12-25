@@ -52,12 +52,12 @@ const Item: ReactFC<IInputItemProps> = props => {
       style={{ width: props.width || ctx.width, ...props.style }}
     >
       {props.icon && (
-        <div className={cls(itemPrefix + '-icon')}>
+        <div className={cls(`${itemPrefix}-icon`)}>
           <IconWidget infer={props.icon} size={16} />
         </div>
       )}
-      {props.title && <div className={itemPrefix + '-title'}>{props.title}</div>}
-      <div className={cls(itemPrefix + '-controller')}>{props.children}</div>
+      {props.title && <div className={`${itemPrefix}-title`}>{props.title}</div>}
+      <div className={cls(`${itemPrefix}-controller`)}>{props.children}</div>
     </div>
   )
 }

@@ -16,7 +16,7 @@ const CanvasEmpty = () => {
   return (
     <div className={cls(prefix, hashId, cssVarCls)}>
       <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="从左侧拖入组件开始搭建表单" />
-      <div className={cls(prefix + '-hints')}>
+      <div className={cls(`${prefix}-hints`)}>
         <span>点击选中节点，⌘/Ctrl + 点击可多选</span>
         <span>支持复制 / 删除 / 撤销 / 重做</span>
       </div>

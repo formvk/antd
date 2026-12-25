@@ -36,7 +36,7 @@ const InternalFoldItem = observer<IFormItemProps>(({ className, children, ...pro
   return (
     <div className={cls(prefix, hashId, cssVarCls, className)}>
       <div
-        className={cls(prefix + '-base')}
+        className={cls(`${prefix}-base`)}
         onClick={() => {
           const next = !expand.value
           expand.value = next
@@ -48,7 +48,7 @@ const InternalFoldItem = observer<IFormItemProps>(({ className, children, ...pro
           {...(props as any)}
           label={
             <span
-              className={cls(prefix + '-title', {
+              className={cls(`${prefix}-title`, {
                 expand: expand.value,
               })}
             >
@@ -67,7 +67,7 @@ const InternalFoldItem = observer<IFormItemProps>(({ className, children, ...pro
           </div>
         </BaseItem>
       </div>
-      {expand.value && slots.current.extra && <div className={cls(prefix + '-extra')}>{slots.current.extra}</div>}
+      {expand.value && slots.current.extra && <div className={cls(`${prefix}-extra`)}>{slots.current.extra}</div>}
     </div>
   )
 })

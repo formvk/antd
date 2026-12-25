@@ -23,7 +23,7 @@ export const DisplayStyleSetter = observer<IDisplayStyleSetterProps>(props => {
     <>
       <BaseItem label={field.title} className={cls(prefix, hashId, cssVarCls, props.className)} style={props.style}>
         <Radio.Group
-          className={cls(prefix + '-radio')}
+          className={cls(`${prefix}-radio`)}
           options={[
             {
               label: <IconWidget infer="DisplayBlock" size={16} />,

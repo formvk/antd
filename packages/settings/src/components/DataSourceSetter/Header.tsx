@@ -11,8 +11,8 @@ export interface IHeaderProps {
 export const Header = observer<IHeaderProps>(({ extra, title }) => {
   const prefix = usePrefix('data-source-setter')
   return (
-    <div className={cls(prefix + '-layout-item-header')}>
-      <div className={`${prefix + '-layout-item-title'}`}>{title}</div>
+    <div className={cls(`${prefix}-layout-item-header`)}>
+      <div className={`${prefix}-layout-item-title`}>{title}</div>
       {extra}
     </div>
   )
