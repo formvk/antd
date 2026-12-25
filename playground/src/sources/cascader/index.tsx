@@ -29,16 +29,14 @@ const Resource = createResource('Inputs', {
       props: {
         component: 'Cascader',
         title: '级联选择',
-        componentProps: {
-          placeholder: '请选择',
-          options: [
-            {
-              value: 'zhejiang',
-              label: '浙江',
-              children: [{ value: 'hangzhou', label: '杭州' }],
-            },
-          ],
-        },
+        enum: [
+          {
+            value: 'zhejiang',
+            label: '浙江',
+            children: [{ value: 'hangzhou', label: '杭州' }],
+          },
+        ],
+        componentProps: { placeholder: '请选择' },
       },
     },
   ],

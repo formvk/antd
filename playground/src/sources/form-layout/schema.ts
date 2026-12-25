@@ -1,34 +1,4 @@
-import { SizeInput } from '@formvk/designable-antd-settings'
-
 import { createVoidFieldSchema, f } from '../shared/schema'
+import { formLayoutFields } from '../shared/schema/formLayoutFields'
 
-export const schema = createVoidFieldSchema(
-  f.Object({
-    labelCol: f.InputNumber(),
-    wrapperCol: f.InputNumber(),
-    labelWidth: f.Field({ component: SizeInput }),
-    wrapperWidth: f.Field({ component: SizeInput }),
-    colon: f.Switch({ componentProps: { defaultChecked: true } }),
-    feedbackLayout: f.Select({
-      enum: ['loose', 'terse', 'popover', 'none', { value: null }],
-      componentProps: { defaultValue: 'loose' },
-    }),
-    size: f.Select({
-      enum: ['large', 'small', 'default', { value: null }],
-      componentProps: { defaultValue: 'default' },
-    }),
-    layout: f.Select({
-      enum: ['vertical', 'horizontal', 'inline', { value: null }],
-      componentProps: { defaultValue: 'horizontal' },
-    }),
-    tooltipLayout: f.Select({ enum: ['icon', 'text', { value: null }], componentProps: { defaultValue: 'icon' } }),
-    labelAlign: f.Select({ enum: ['left', 'right', { value: null }], componentProps: { defaultValue: 'right' } }),
-    wrapperAlign: f.Select({ enum: ['left', 'right', { value: null }], componentProps: { defaultValue: 'left' } }),
-    labelWrap: f.Switch(),
-    wrapperWrap: f.Switch(),
-    fullness: f.Switch(),
-    inset: f.Switch(),
-    shallow: f.Switch({ componentProps: { defaultChecked: true } }),
-    bordered: f.Switch({ componentProps: { defaultChecked: true } }),
-  })
-)
+export const schema = createVoidFieldSchema(f.Object({ ...formLayoutFields }))

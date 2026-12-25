@@ -29,16 +29,14 @@ const Resource = createResource('Inputs', {
       props: {
         component: 'TreeSelect',
         title: '树选择',
-        componentProps: {
-          placeholder: '请选择',
-          treeData: [
-            {
-              value: 'parent',
-              title: '父节点',
-              children: [{ value: 'child', title: '子节点' }],
-            },
-          ],
-        },
+        enum: [
+          {
+            value: 'parent',
+            title: '父节点',
+            children: [{ value: 'child', title: '子节点' }],
+          },
+        ],
+        componentProps: { placeholder: '请选择' },
       },
     },
   ],

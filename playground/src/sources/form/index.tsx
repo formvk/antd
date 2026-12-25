@@ -2,7 +2,7 @@ import { FormLayoutShallowProvider } from '@formvk/antd'
 import { createBehavior } from '@formvk/designable-core'
 import { observer } from '@formvk/designable-react'
 import { createForm, FormProvider } from '@formvk/react'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 
 import { cx, pickDataAttributes } from '../shared/primitives'
 import type { MaterialCanvasProps } from '../shared/primitives'
@@ -38,7 +38,7 @@ const FORM_LAYOUT_KEYS = [
 /** 设计器根节点：对应 FormVK SchemaForm / Form，props 存放表单级配置。 */
 const InnerForm = observer((props: MaterialCanvasProps) => {
   // 不使用 designable: true：该模式会跳过 schema reactions，RecursionField 依赖 reactions 写入字段状态
-  const form = useMemo(() => createForm(), [])
+  const [form] = useState(() => createForm())
   const layout = (props.layout as string | undefined) ?? 'vertical'
   const layoutKey = JSON.stringify(FORM_LAYOUT_KEYS.map(key => props[key]))
   const layoutContext = useMemo(() => {

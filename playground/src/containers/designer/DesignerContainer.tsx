@@ -34,7 +34,6 @@ import { normalizeImportedJson, transformToTreeNode } from './transforms'
 import type { IFormDesignerPayload } from './transforms'
 import { JsonView } from './widgets/JsonView'
 import { Preview } from './widgets/Preview'
-import { DesignerRuntimeProvider } from './widgets/RuntimeForm'
 import { toolbarPlugin } from './widgets/Toolbar'
 
 // eslint-disable-next-line import/no-unassigned-import
@@ -166,9 +165,7 @@ export const DesignerContainer = ({ initialSchema, theme = 'light', locale = 'zh
               </WorkspacePanel>
 
               <SettingsPanel title="属性设置">
-                <DesignerRuntimeProvider>
-                  <SettingsForm />
-                </DesignerRuntimeProvider>
+                <SettingsForm />
               </SettingsPanel>
             </StudioPanel>
           </Workbench>

@@ -7,7 +7,6 @@ import { Alert } from 'antd'
 import { useState } from 'react'
 
 import { transformToSchema } from '../../transforms'
-import { DesignerRuntimeProvider } from '../RuntimeForm'
 
 // eslint-disable-next-line import/no-unassigned-import
 import './style.less'
@@ -57,38 +56,36 @@ export const Preview = observer(({ tree }: { tree: TreeNode }) => {
     formProps.size === 'middle' ? 'default' : (formProps.size as 'small' | 'default' | 'large' | undefined)
 
   return (
-    <DesignerRuntimeProvider>
-      <div className="df-preview">
-        <div className="df-preview-form">
-          <SchemaForm
-            form={form}
-            schema={runtimeSchema}
-            layout={(formProps.layout as 'vertical' | 'horizontal' | 'inline') ?? 'vertical'}
-            size={formSize}
-            colon={formProps.colon as boolean | undefined}
-            labelCol={formProps.labelCol as { span?: number } | undefined}
-            wrapperCol={formProps.wrapperCol as { span?: number } | undefined}
-          >
-            <div className="df-preview-actions">
-              <Submit type="primary" onSubmit={(values: unknown) => setResult(JSON.stringify(values, null, 2))}>
-                提交
-              </Submit>
-              <Reset>重置</Reset>
-            </div>
-          </SchemaForm>
-        </div>
-        {result ? (
-          <Alert
-            className="df-preview-result"
-            type="success"
-            showIcon
-            message="表单提交值"
-            description={<pre className="df-preview-json">{result}</pre>}
-            closable
-            onClose={() => setResult('')}
-          />
-        ) : null}
+    <div className="df-preview">
+      <div className="df-preview-form">
+        <SchemaForm
+          form={form}
+          schema={runtimeSchema}
+          layout={(formProps.layout as 'vertical' | 'horizontal' | 'inline') ?? 'vertical'}
+          size={formSize}
+          colon={formProps.colon as boolean | undefined}
+          labelCol={formProps.labelCol as { span?: number } | undefined}
+          wrapperCol={formProps.wrapperCol as { span?: number } | undefined}
+        >
+          <div className="df-preview-actions">
+            <Submit type="primary" onSubmit={(values: unknown) => setResult(JSON.stringify(values, null, 2))}>
+              提交
+            </Submit>
+            <Reset>重置</Reset>
+          </div>
+        </SchemaForm>
       </div>
-    </DesignerRuntimeProvider>
+      {result ? (
+        <Alert
+          className="df-preview-result"
+          type="success"
+          showIcon
+          message="表单提交值"
+          description={<pre className="df-preview-json">{result}</pre>}
+          closable
+          onClose={() => setResult('')}
+        />
+      ) : null}
+    </div>
   )
 })
