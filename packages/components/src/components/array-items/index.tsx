@@ -51,7 +51,7 @@ export interface IArrayItemsProps extends Omit<HTMLAttributes<HTMLDivElement>, k
   itemSchemaMode?: ArrayItemSchemaMode
 }
 
-const InternalArrayItems: ReactFC<IArrayItemsProps> = observer(props => {
+const InternalArrayItems = observer<IArrayItemsProps>(props => {
   const { itemSchemaMode, disabled, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...restProps } = props
   const field = useField<ArrayField>()
   const prefixCls = usePrefixCls('formvk-array-items')

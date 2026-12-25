@@ -1,0 +1,50 @@
+{
+  "name": "@formvk/designable-antd-plugins",
+  "version": "0.1.0-beta.1",
+  "description": "Tree-shakeable generic Ant Design designer plugins for @formvk/designable-react",
+  "keywords": [
+    "antd",
+    "designable",
+    "designer",
+    "formvk",
+    "plugins",
+    "tree-shakeable"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "@ant-design/cssinjs": "2.1.2",
+    "@ant-design/icons": "^6.0.0",
+    "@formvk/designable-core": "0.1.0-beta.1",
+    "@formvk/designable-react": "0.1.0-beta.1",
+    "@formvk/designable-react-icons": "0.1.0-beta.1",
+    "classnames": "^2.5.1"
+  },
+  "peerDependencies": {
+    "antd": "^6.0.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

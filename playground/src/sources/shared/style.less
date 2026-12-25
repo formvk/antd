@@ -1,0 +1,167 @@
+/* 画布公用外壳、标签、数组、标记容器与操作按钮的预览样式 */
+
+.df-container {
+  &-node {
+    margin-bottom: 14px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &-label {
+    margin-bottom: 8px;
+  }
+}
+
+.df-node {
+  &-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 20px;
+    color: #1f2329;
+    font-weight: 500;
+  }
+
+  &-required {
+    color: #ff4d4f;
+    margin-right: 2px;
+  }
+
+  &-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.df-array {
+  border: 1px solid #e5e6eb;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+
+  &-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e6eb;
+  }
+
+  &-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2329;
+  }
+
+  &-tag {
+    font-size: 11px;
+    color: #8a919f;
+    background: #eef0f3;
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+
+  &-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.df-marker {
+  border: 1px dashed #c9cdd4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fbfcfe;
+
+  &-header {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4e5969;
+    background: #f2f4f8;
+    border-bottom: 1px dashed #e5e6eb;
+  }
+
+  &-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.df-op {
+  &-node {
+    display: inline-flex;
+    margin-bottom: 14px;
+  }
+
+  &-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px dashed #1677ff;
+    border-radius: 8px;
+    color: #1677ff;
+    font-size: 13px;
+    background: #f0f7ff;
+    cursor: default;
+  }
+
+  &-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 6px;
+    color: #4e5969;
+    background: #f2f4f8;
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  &-danger {
+    color: #ff4d4f;
+    background: #fff2f0;
+  }
+
+  &-text {
+    font-size: 12px;
+  }
+
+  &-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #f2f4f8;
+    color: #4e5969;
+    font-size: 12px;
+  }
+
+  &-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e8f3ff;
+    color: #1677ff;
+    font-size: 12px;
+    font-weight: 600;
+  }
+}

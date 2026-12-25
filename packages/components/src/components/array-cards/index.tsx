@@ -1,7 +1,6 @@
 import type { ArrayField } from '@formvk/core'
 import { RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
-import type { ReactFC } from '@formvk/reactive-react'
 import { Card, Empty } from 'antd'
 import type { CardProps } from 'antd/es/card'
 import cls from 'classnames'
@@ -23,7 +22,7 @@ export interface IArrayCardsProps extends Omit<CardProps, 'onCopy'>, IArrayBaseP
   renderTitle?: ArrayTitleRender
 }
 
-export const ArrayCards: ReactFC<IArrayCardsProps> = observer(props => {
+export const ArrayCards = observer<IArrayCardsProps>(props => {
   const { itemSchemaMode, renderTitle, disabled, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...restProps } = props
   const field = useField<ArrayField>()
   const schema = useFieldSchema()

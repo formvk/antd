@@ -3,7 +3,7 @@ import { useParentForm } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
 import { Button } from 'antd'
 import type { ButtonProps } from 'antd/es/button'
-import type { FC, MouseEvent, PropsWithChildren } from 'react'
+import type { MouseEvent } from 'react'
 
 export interface ISubmitProps extends ButtonProps {
   onClick?: (e: MouseEvent<Element>) => any
@@ -12,7 +12,7 @@ export interface ISubmitProps extends ButtonProps {
   onSubmitFailed?: (feedbacks: IFormFeedback[]) => void
 }
 
-export const Submit: FC<PropsWithChildren<ISubmitProps>> = observer(
+export const Submit = observer<ISubmitProps>(
   (props: ISubmitProps) => {
     const { onSubmit, onSubmitFailed, onSubmitSuccess, ...restProps } = props
     const form = useParentForm()

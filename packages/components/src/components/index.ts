@@ -3,7 +3,9 @@ export * from './array-components'
 export * from './field-components'
 export * from './ellipsis-text'
 
-// 受控实例工厂不属于组件映射，单独从包根导出
+// 受控实例工厂与数组上下文基座不属于字段组件映射，单独从包根导出
+export { ArrayBase } from './array-base'
+export type { IArrayBaseProps } from './array-base'
 export { createFormCollapse } from './form-collapse'
 export { createFormGrid } from './form-grid'
 export { createFormStep } from './form-step'

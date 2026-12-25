@@ -1,11 +1,10 @@
 import type { ArrayField } from '@formvk/core'
 import { RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
-import type { ReactFC } from '@formvk/reactive-react'
 import { Badge, Tabs } from 'antd'
 import type { TabsProps } from 'antd/es/tabs'
 import { useState } from 'react'
-import type { FC, PropsWithChildren, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 import type { ArrayItemSchemaMode, ArrayTitleRender } from '../../shared'
 import { getArrayItemSchema, isArrayItemAddress } from '../../shared'
@@ -27,7 +26,7 @@ interface IFeedbackBadgeProps {
   title?: ReactNode
 }
 
-const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
+const FeedbackBadge = observer<IFeedbackBadgeProps>(props => {
   const field = useField<ArrayField>()
   if (!field) return null
   const tab = props.title === undefined ? `${field.title || 'Untitled'} ${props.index + 1}` : props.title
@@ -44,7 +43,7 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer(props => {
   return tab
 })
 
-export const ArrayTabs: FC<PropsWithChildren<IArrayTabsProps>> = observer(props => {
+export const ArrayTabs = observer<IArrayTabsProps>(props => {
   const {
     itemSchemaMode,
     renderTitle,

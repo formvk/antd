@@ -7,6 +7,9 @@
   "scripts": {
     "build": "pnpm --filter @formvk/antd build",
     "dev": "pnpm --filter @formvk/antd dev",
+    "designer": "pnpm --filter @formvk/designer-playground dev",
+    "designer:build": "pnpm --filter @formvk/designable-antd-settings build && pnpm --filter @formvk/designable-antd-plugins build",
+    "designer:playground": "pnpm --filter @formvk/designer-playground build",
     "typecheck": "pnpm --filter @formvk/antd typecheck",
     "test": "vitest run",
     "test:watch": "vitest",

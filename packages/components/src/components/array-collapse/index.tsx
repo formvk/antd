@@ -1,7 +1,6 @@
 import type { ArrayField } from '@formvk/core'
 import { RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
-import type { ReactFC } from '@formvk/reactive-react'
 import { toArr } from '@formvk/shared'
 import { Card, Collapse, Empty } from 'antd'
 import type { CollapseProps } from 'antd/es/collapse'
@@ -49,7 +48,7 @@ const insertActiveKeys = (activeKeys: string[], index: number) => {
   }, [])
 }
 
-const InternalArrayCollapse: ReactFC<IArrayCollapseProps> = observer(props => {
+const InternalArrayCollapse = observer<IArrayCollapseProps>(props => {
   const {
     itemSchemaMode,
     renderTitle,

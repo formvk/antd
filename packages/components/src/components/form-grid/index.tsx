@@ -1,7 +1,7 @@
 import { observer } from '@formvk/reactive-react'
 import cls from 'classnames'
 import { useLayoutEffect, useRef, useState } from 'react'
-import type { CSSProperties, FC, PropsWithChildren } from 'react'
+import type { CSSProperties, PropsWithChildren } from 'react'
 
 import { FormGridProvider, usePrefixCls } from '../../hooks'
 import { pickDataProps } from '../../shared'
@@ -84,7 +84,7 @@ const InternalFormGrid = observer(
   }
 )
 
-export const GridColumn: FC<PropsWithChildren<IGridColumnProps>> = observer(props => {
+export const GridColumn = observer<IGridColumnProps>(props => {
   const { gridSpan = 1, children, ...restProps } = props
   return (
     <div {...restProps} style={props.style} data-grid-span={gridSpan}>

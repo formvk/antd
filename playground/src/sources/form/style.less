@@ -1,0 +1,50 @@
+.df-form {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 32px 40px;
+  background: #ffffff;
+  border-radius: 10px;
+  min-height: calc(100vh - 170px);
+  box-shadow: 0 1px 4px rgba(31, 35, 41, 0.06);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* 画布字段由 RecursionField + FormItem 渲染，仅展示、不响应控件交互，避免抢走画布选中/拖拽 */
+  .ant-input,
+  .ant-input-affix-wrapper,
+  .ant-input-number,
+  .ant-input-number-affix-wrapper,
+  .ant-mentions,
+  .ant-select,
+  .ant-select-selector,
+  .ant-picker,
+  .ant-picker-input,
+  .ant-cascader,
+  .ant-cascader-picker,
+  .ant-radio,
+  .ant-radio-wrapper,
+  .ant-radio-group,
+  .ant-checkbox,
+  .ant-checkbox-wrapper,
+  .ant-checkbox-group,
+  .ant-switch,
+  .ant-slider,
+  .ant-rate,
+  .ant-upload,
+  .ant-transfer,
+  .ant-segmented,
+  .ant-color-picker-trigger,
+  .ant-input input,
+  .ant-input-number input,
+  .ant-picker input,
+  .ant-radio input,
+  .ant-checkbox input {
+    pointer-events: none !important;
+  }
+}

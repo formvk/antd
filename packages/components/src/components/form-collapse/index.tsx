@@ -1,7 +1,6 @@
 import { RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observable } from '@formvk/reactive'
 import { observer } from '@formvk/reactive-react'
-import type { ReactFC } from '@formvk/reactive-react'
 import type { Schema, SchemaKey } from '@formvk/schema'
 import { toArr } from '@formvk/shared'
 import { Collapse } from 'antd'
@@ -91,7 +90,7 @@ export const createFormCollapse = (defaultActiveKeys?: ActiveKeys): IFormCollaps
   return formCollapse
 }
 
-const InternalFormCollapse: ReactFC<IFormCollapseProps> = observer(props => {
+const InternalFormCollapse = observer<IFormCollapseProps>(props => {
   const { formCollapse, children: _children, ...rest } = props
   const panels = usePanels()
   const prefixCls = usePrefixCls('formvk-collapse', rest)

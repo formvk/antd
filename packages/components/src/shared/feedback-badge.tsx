@@ -1,6 +1,5 @@
 import { useField } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
-import type { ReactFC } from '@formvk/reactive-react'
 import type { SchemaKey } from '@formvk/schema'
 import { Badge } from 'antd'
 import type { ReactNode } from 'react'
@@ -17,7 +16,7 @@ export interface FeedbackBadgeProps {
  * 按子级地址查询 error 反馈：有错误时在内容上叠加数量徽标。
  * FormTab / FormCollapse / ArrayCollapse 的表头错误提示共用。
  */
-export const FeedbackBadge: ReactFC<FeedbackBadgeProps> = observer(props => {
+export const FeedbackBadge = observer<FeedbackBadgeProps>(props => {
   const field = useField()
   if (!field) return <>{props.children}</>
   const errors = field.form.queryFeedbacks({

@@ -1,6 +1,5 @@
 import { RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
-import type { ReactFC } from '@formvk/reactive-react'
 import { isArr, isBool, isFn } from '@formvk/shared'
 import { Input, Table } from 'antd'
 import type { SearchProps } from 'antd/es/input'
@@ -42,7 +41,7 @@ const addPrimaryKey = (dataSource: any[], rowKey: (record: any) => string, prima
     [primaryKey]: rowKey(item),
   }))
 
-const InternalSelectTable: ReactFC<ISelectTableProps> = observer(props => {
+const InternalSelectTable = observer<ISelectTableProps>(props => {
   const {
     mode = 'multiple',
     optionAsValue,

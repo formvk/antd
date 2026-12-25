@@ -1,7 +1,6 @@
 import { RecursionField, useField, useFieldSchema } from '@formvk/react'
 import { observable } from '@formvk/reactive'
 import { observer } from '@formvk/reactive-react'
-import type { ReactFC } from '@formvk/reactive-react'
 import type { Schema, SchemaKey } from '@formvk/schema'
 import { Tabs } from 'antd'
 import type { TabsProps } from 'antd/es/tabs'
@@ -56,7 +55,7 @@ export const createFormTab = (defaultActiveKey?: string): IFormTab => {
   return formTab
 }
 
-export const FormTab: ReactFC<IFormTabProps> = observer(props => {
+export const FormTab = observer<IFormTabProps>(props => {
   const { formTab, children: _children, ...rest } = props
   const tabs = useTabs()
   // 对齐参考实现 useMemo 惰性创建：仅在外部未传入 formTab 时使用内部兜底实例

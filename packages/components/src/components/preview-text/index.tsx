@@ -69,7 +69,7 @@ const ReadPrettyTags: FC<ReadPrettyTagsProps> = props => {
   )
 }
 
-export const TextInput: FC<PropsWithChildren<InputProps>> = observer(props => {
+export const TextInput = observer<InputProps>(props => {
   const prefixCls = usePrefixCls('form-text', props)
   const [hashId, cssVarCls] = useStyle(prefixCls)
   return (
@@ -83,6 +83,7 @@ export const TextInput: FC<PropsWithChildren<InputProps>> = observer(props => {
   )
 })
 
+// antd InputNumberProps 引用内部不可命名类型，声明产物需要显式组件类型避免 TS2883
 export const TextInputNumber: FC<PropsWithChildren<InputNumberProps>> = observer(props => {
   const prefixCls = usePrefixCls('form-text', props)
   const [hashId, cssVarCls] = useStyle(prefixCls)
@@ -106,7 +107,7 @@ export const TextInputNumber: FC<PropsWithChildren<InputNumberProps>> = observer
   )
 })
 
-export const TextSelect: FC<PropsWithChildren<SelectProps<any>>> = observer(props => {
+export const TextSelect = observer<SelectProps<any>>(props => {
   const field = useField<Field>()
   const prefixCls = usePrefixCls('form-text', props)
   const [hashId, cssVarCls] = useStyle(prefixCls)
@@ -162,6 +163,7 @@ export const TextSelect: FC<PropsWithChildren<SelectProps<any>>> = observer(prop
   )
 })
 
+// antd TreeSelectProps 引用内部不可命名类型，声明产物需要显式组件类型避免 TS2883
 export const TextTreeSelect: FC<PropsWithChildren<TreeSelectProps<any>>> = observer(props => {
   const field = useField<Field>()
   const placeholder = usePlaceholder()
@@ -220,7 +222,7 @@ export const TextTreeSelect: FC<PropsWithChildren<TreeSelectProps<any>>> = obser
   )
 })
 
-export const TextCascader: FC<PropsWithChildren<CascaderProps<any>>> = observer(props => {
+export const TextCascader = observer<CascaderProps<any>>(props => {
   const field = useField<Field>()
   const placeholder = usePlaceholder()
   const prefixCls = usePrefixCls('form-text', props)
@@ -346,7 +348,7 @@ export interface ITextProps extends HTMLAttributes<HTMLDivElement> {
   value?: any
 }
 
-const InternalText: ReactFC<ITextProps> = observer((props: PropsWithChildren<ITextProps>) => {
+const InternalText = observer<ITextProps>(props => {
   const prefixCls = usePrefixCls('form-text', props)
   const [hashId, cssVarCls] = useStyle(prefixCls)
 

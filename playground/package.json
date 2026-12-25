@@ -1,0 +1,32 @@
+{
+  "name": "@formvk/designer-playground",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "description": "Top-level playground and reference project for @formvk/designable-antd-settings / @formvk/designable-antd-plugins",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "@ant-design/icons": "~6.3.4",
+    "@formvk/antd": "workspace:*",
+    "@formvk/designable-antd-plugins": "workspace:*",
+    "@formvk/designable-antd-settings": "workspace:*",
+    "@formvk/designable-core": "0.1.0-beta.1",
+    "@formvk/designable-react": "0.1.0-beta.1",
+    "@formvk/designable-react-icons": "0.1.0-beta.1",
+    "@formvk/react": "catalog:",
+    "@formvk/schema": "catalog:"
+  },
+  "devDependencies": {
+    "less": "^4.2.2"
+  },
+  "peerDependencies": {
+    "antd": "^6.0.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

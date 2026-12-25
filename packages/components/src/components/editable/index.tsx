@@ -3,7 +3,6 @@ import { isVoidField } from '@formvk/core'
 import type { Field } from '@formvk/core'
 import { useField } from '@formvk/react'
 import { observer } from '@formvk/reactive-react'
-import type { ReactFC } from '@formvk/reactive-react'
 import { Popover as AntdPopover } from 'antd'
 import type { PopoverProps } from 'antd/es/popover'
 import cls from 'classnames'
@@ -54,7 +53,7 @@ const useFormItemProps = (): IFormItemProps => {
   }
 }
 
-const InternalEditable: ReactFC<IFormItemProps> = observer(props => {
+const InternalEditable = observer<IFormItemProps>(props => {
   const [editable, setEditable] = useEditable()
   const pattern = useParentPattern()
   const itemProps = useFormItemProps()

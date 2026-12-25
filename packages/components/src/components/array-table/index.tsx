@@ -68,7 +68,7 @@ const useAddition = () => {
   }, null)
 }
 
-const StatusSelect: ReactFC<IStatusSelectProps> = observer(
+const StatusSelect = observer<IStatusSelectProps>(
   props => {
     const field = useField<ArrayField>()
     const prefixCls = usePrefixCls('formvk-array-table')
@@ -242,7 +242,7 @@ const RowComp: ReactFC<HTMLAttributes<HTMLTableRowElement>> = props => {
 export type IArrayTableProps = Omit<TableProps<any>, 'onChange' | 'columns' | 'dataSource' | 'components' | 'rowKey'> &
   IArrayBaseProps
 
-const InternalArrayTable: ReactFC<IArrayTableProps> = observer((props: IArrayTableProps) => {
+const InternalArrayTable = observer<IArrayTableProps>(props => {
   const { disabled, onAdd, onCopy, onRemove, onMoveUp, onMoveDown, ...restProps } = props
   const [tbodyEl, setTbodyEl] = useState<HTMLTableSectionElement | null>(null)
   const field = useField<ArrayField>()
